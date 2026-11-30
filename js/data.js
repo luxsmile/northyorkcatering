@@ -137,7 +137,7 @@ const ITEMS = [
   item('juice', 'Bottled Juice', 'drinks', 'cold', 'item-juice.jpg', 'Juice by the bottle.', { sizes: bottle(3.50), addons: [] }),
   item('water', 'Bottled Water', 'drinks', 'cold', 'item-water.jpg', 'Water by the bottle.', { sizes: bottle(2.49), addons: [] }),
   item('pop', 'Bottled Pop', 'drinks', 'cold', 'item-pop.jpg', 'Pop by the bottle.', { sizes: bottle(2.49), addons: [] }),
-  item('lemonade', 'Basil Lemonade', 'drinks', 'cold', 'colddrinks.jpg', 'Fresh basil lemonade, priced per person.', { sizes: perPerson(3.99), addons: [] })
+  item('lemonade', 'Basil Lemonade', 'drinks', 'cold', 'item-basil-lemonade.jpg', 'Fresh basil lemonade, priced per person.', { sizes: perPerson(3.99), addons: [] })
 ];
 
 const CATALOG = { categories: CATEGORIES, items: ITEMS, addons: ADDONS, diets: DIETS, allergenNote: ALLERGEN_NOTE };
