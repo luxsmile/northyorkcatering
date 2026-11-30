@@ -28,7 +28,7 @@
       steps: [
         { name: 'Salads', desc: 'Individual containers or bowls.', items: ['caesar', 'greek', 'garden', 'kale-beet', 'pasta-pesto-salad', 'pizza-salad', 'thai-salad', 'coleslaw', 'potato-egg'] },
         { name: 'Sandwiches and wraps', desc: 'Sandwiches and wraps.', items: ['chicken-pesto', 'spicy-chicken', 'ham-brie', 'turkey-swiss', 'chicken-avocado', 'chicken-bacon', 'tuna-salad-sandwich', 'beef-pepper', 'tomato-bocconcini', 'asian-chicken', 'chicken-salad-wrap', 'chicken-caesar-wrap'] },
-        { name: 'Hot food', desc: 'Salmon, pasta, Italian, French and Mediterranean dishes, pizza and wings.', items: ['salmon', 'pasta-meatball', 'pasta-ravioli', 'pasta-tortellini', 'lasagna', 'mac-cheese', 'chicken-parm', 'risotto', 'eggplant-parm', 'beef-bourguignon', 'ratatouille', 'quiche', 'souvlaki', 'moussaka', 'falafel', 'pizza', 'wings'] },
+        { name: 'Hot food', desc: 'Salmon, pasta, Italian, French and Mediterranean dishes, pizza and wings.', items: ['salmon', 'pasta-meatball', 'pasta-ravioli', 'pasta-tortellini', 'lasagna', 'mac-cheese', 'chicken-parm', 'quiche', 'falafel', 'pizza', 'wings'] },
         { name: 'Platters', desc: 'Cheese, charcuterie and fruit.', items: ['cheese', 'charcuterie', 'cheese-fruit', 'fruit-p'] },
         { name: 'Drinks', desc: 'Hot and cold drinks.', items: ['coffee-carafe', 'tea-carafe', 'coffee-thermos', 'juice', 'water', 'pop', 'lemonade'] }
       ]
@@ -39,7 +39,7 @@
       steps: [
         { name: 'Platters', desc: 'Cheese, charcuterie and fruit.', items: ['cheese', 'charcuterie', 'cheese-fruit', 'fruit-p'] },
         { name: 'Salads', desc: 'Individual containers or bowls.', items: ['caesar', 'greek', 'garden', 'kale-beet', 'pasta-pesto-salad', 'pizza-salad', 'thai-salad', 'coleslaw', 'potato-egg'] },
-        { name: 'Hot food', desc: 'Salmon, pasta, Italian, French and Mediterranean dishes, pizza and wings.', items: ['salmon', 'pasta-meatball', 'pasta-ravioli', 'pasta-tortellini', 'lasagna', 'mac-cheese', 'chicken-parm', 'risotto', 'eggplant-parm', 'beef-bourguignon', 'ratatouille', 'quiche', 'souvlaki', 'moussaka', 'falafel', 'pizza', 'wings'] },
+        { name: 'Hot food', desc: 'Salmon, pasta, Italian, French and Mediterranean dishes, pizza and wings.', items: ['salmon', 'pasta-meatball', 'pasta-ravioli', 'pasta-tortellini', 'lasagna', 'mac-cheese', 'chicken-parm', 'quiche', 'falafel', 'pizza', 'wings'] },
         { name: 'Pastries', desc: 'Fresh-baked pastries.', items: ['pastry-box'] },
         { name: 'Drinks', desc: 'Hot and cold drinks.', items: ['coffee-carafe', 'tea-carafe', 'coffee-thermos', 'juice', 'water', 'pop', 'lemonade'] }
       ]

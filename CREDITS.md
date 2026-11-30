@@ -30,7 +30,6 @@ They are placeholders and should be replaced with North York Catering's own food
 - images/banner-locations-toronto.jpg: https://images.unsplash.com/photo-1543962226-818f4301073f
 - images/item-mac-cheese.jpg: https://images.unsplash.com/photo-1770351203577-501cf0b074f9
 - images/item-pasta-meatball-v2.jpg: https://images.unsplash.com/photo-1515516969-d4008cc6241a
-- images/item-pasta-ravioli-v2.jpg: https://images.unsplash.com/photo-1628885363743-fbf9c98d4196
 - images/item-chicken-avocado-v2.jpg: https://images.unsplash.com/photo-1620088576661-a9b87230af67
 - images/banner-drinks-cold.jpg: https://images.unsplash.com/photo-1769777112218-1e750d182693
 - images/banner-drinks-hot.jpg: https://images.unsplash.com/photo-1742569737446-a7406e362998
@@ -39,12 +38,7 @@ They are placeholders and should be replaced with North York Catering's own food
 - images/item-pastries-v2.jpg: https://images.unsplash.com/photo-1515823662972-da6a2e4d3002
 - images/item-chicken-avocado-v4.jpg: https://images.unsplash.com/photo-1620088576661-a9b87230af67
 - images/item-chicken-parm.jpg: https://images.unsplash.com/photo-1632778149955-e80f8ceca2e8
-- images/item-risotto.jpg: https://images.unsplash.com/photo-1680420574628-225def8eea0a
-- images/item-eggplant-parm.jpg: https://images.unsplash.com/photo-1632229095740-8c75082087c5
-- images/item-beef-bourguignon.jpg: https://images.unsplash.com/photo-1608500218861-01091cdc501e
-- images/item-ratatouille.jpg: https://images.unsplash.com/photo-1652622550740-f90d03edfbf0
-- images/item-quiche.jpg: https://images.unsplash.com/photo-1767065584177-9ceb902eec7a
-- images/item-souvlaki.jpg: https://images.unsplash.com/photo-1717250180256-2cedbc62180d
-- images/item-moussaka.jpg: https://images.unsplash.com/photo-1777199311086-ec5ff230aefd
 - images/item-falafel.jpg: https://images.unsplash.com/photo-1701688596783-231b3764ef67
 - images/item-salmon-v3.jpg: crop of images/slide-salmon.jpg
+- images/item-pasta-ravioli-v3.jpg: https://images.unsplash.com/photo-1778850620699-79ba3ff60bf0
+- images/item-quiche-v2.jpg: https://images.unsplash.com/photo-1591985666643-1ecc67616216

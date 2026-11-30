@@ -49,3 +49,4 @@ Plain HTML, JavaScript and CSS. No build step. Styling uses Tailwind (loaded fro
 - **30 Nov 2026:** owner added a Chicken & Avocado Wrap ($13.99, same as the other wraps). The Chicken & Avocado Sandwich has no photo until the owner supplies one.
 - **30 Nov 2026 (later):** owner chose a stock photo for the Chicken & Avocado Sandwich again, until their own photo is ready.
 - **30 Nov 2026 (hot food):** owner asked for Italian, French and Mediterranean hot dishes. Nine tray dishes added with prices left as "$" until the owner confirms which dishes they serve and the prices.
+- **30 Nov 2026 (hot food, later):** owner removed risotto, eggplant parmigiana, beef bourguignon, ratatouille, souvlaki and moussaka; kept chicken parmigiana, quiche (new photo) and falafel.
