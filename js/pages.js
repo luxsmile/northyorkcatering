@@ -13,13 +13,27 @@
     return '<nav class="text-xs sm:text-sm text-mute flex flex-wrap gap-2 items-center" aria-label="Breadcrumb">' +
       list.map(function (c, i) { return c[1] ? '<a class="hover:text-coral underline-offset-2 hover:underline" href="' + c[1] + '">' + c[0] + '</a>' : '<span class="text-ink font-semibold">' + c[0] + '</span>'; }).join('<span>&rsaquo;</span>') + '</nav>';
   }
-  var CAT_BANNER = { breakfast: 'slide-brunch.jpg', salads: 'slide-salads.jpg', sandwiches: 'sandwiches.jpg', hot: 'slide-salmon.jpg', platters: 'slide-platter.jpg', drinks: 'champagne.jpg' };
+  var CAT_BANNER = { breakfast: 'slide-brunch.jpg', salads: 'slide-salads.jpg', sandwiches: 'sandwiches.jpg', hot: 'slide-salmon.jpg', platters: 'slide-platter.jpg', drinks: 'banner-drinks-hot.jpg' };
   // Pages without their own photo get an elegant one chosen for the page.
   var BANNER_FOR = { 'Your cart': 'banner-cart.jpg', 'Checkout': 'banner-checkout.jpg', 'Thank you!': 'banner-thanks.jpg', 'Login': 'banner-login.jpg', 'Create account': 'banner-login.jpg', 'Search results': 'banner-search.jpg' };
   function bannerFor(title) { return String(title).indexOf('Hello') === 0 ? 'banner-account.jpg' : (BANNER_FOR[title] || 'banner-login.jpg'); }
   // Every page uses the same small header strip: photo, title and one short line.
   function banner(title, line, image) { return plainBanner(title, line, image || bannerFor(title)); }
   function plainBanner(title, line, image) {
+    // The drinks header shows a hot drink on one side of the title and cold drinks on the other.
+    var drinks = image === 'banner-drinks-hot.jpg';
+    if (drinks) {
+      var cup = function (file, side) {
+        return '<img src="images/' + file + '" alt="" class="h-16 sm:h-full w-auto object-cover shrink-0" style="max-width:' + side + '">';
+      };
+      return '<section class="lux-banner relative overflow-hidden text-white bg-ink">' +
+        '<div class="flex items-stretch justify-center gap-2 sm:gap-8 h-28 md:h-36 p-2 sm:p-3">' +
+        '<div class="flex items-center">' + cup('banner-drinks-hot.jpg', '22vw') + '</div>' +
+        '<div class="flex flex-col justify-center text-center min-w-0"><h1 class="font-head font-semibold uppercase text-3xl md:text-4xl tracking-[.08em] leading-tight">' + title + '</h1>' +
+        '<p class="mt-1 text-white/85 text-[.65rem] sm:text-xs uppercase tracking-[.2em]">' + line + '</p></div>' +
+        '<div class="flex items-center">' + cup('banner-drinks-cold.jpg', '22vw') + '</div></div>' +
+        '<div class="pointer-events-none absolute inset-1 border border-sun/50"></div></section>';
+    }
     return '<section class="lux-banner relative overflow-hidden text-white"><img src="images/' + image + '" alt="" class="absolute inset-0 w-full h-full object-cover"><div class="absolute inset-0 bg-gradient-to-b from-black/80 via-black/55 to-black/85"></div>' +
       '<div class="pointer-events-none absolute inset-2 border border-sun/50"></div>' +
       '<div class="relative max-w-5xl mx-auto px-6 py-5 text-center"><h1 class="font-head font-semibold uppercase text-3xl md:text-4xl tracking-[.08em] leading-tight">' + title + '</h1>' +

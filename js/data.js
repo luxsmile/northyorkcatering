@@ -105,7 +105,7 @@ const ITEMS = [
   item('spicy-chicken', 'Spicy Chicken Sandwich', 'sandwiches', 'sand', 'item-spicy-chicken.jpg', 'Freshly prepared and ready to enjoy.', { sizes: each(13.99), addons: ['cutlery'] }),
   item('ham-brie', 'Ham & Brie Sandwich', 'sandwiches', 'sand', 'item-ham-brie.jpg', 'Freshly prepared and ready to enjoy.', { sizes: each(13.99), addons: ['cutlery'] }),
   item('turkey-swiss', 'Turkey & Swiss Sandwich', 'sandwiches', 'sand', 'item-turkey-swiss.jpg', 'Freshly prepared and ready to enjoy.', { sizes: each(13.99), addons: ['cutlery'] }),
-  item('chicken-avocado', 'Chicken & Avocado Sandwich', 'sandwiches', 'sand', 'item-chicken-avocado.jpg', 'Freshly prepared and ready to enjoy.', { sizes: each(13.99), popular: true, addons: ['cutlery'] }),
+  item('chicken-avocado', 'Chicken & Avocado Sandwich', 'sandwiches', 'sand', 'item-chicken-avocado-v2.jpg', 'Freshly prepared and ready to enjoy.', { sizes: each(13.99), popular: true, addons: ['cutlery'] }),
   item('chicken-bacon', 'Chicken & Bacon Sandwich', 'sandwiches', 'sand', 'item-chicken-bacon.jpg', 'Freshly prepared and ready to enjoy.', { sizes: each(13.99), addons: ['cutlery'] }),
   item('tuna-salad-sandwich', 'Tuna Salad Sandwich', 'sandwiches', 'sand', 'item-tuna-salad-sandwich.jpg', 'Freshly prepared and ready to enjoy.', { sizes: each(13.99), addons: ['cutlery'] }),
   item('beef-pepper', 'Roast Beef & Grilled Pepper Sandwich', 'sandwiches', 'sand', 'item-beef-pepper.jpg', 'Freshly prepared and ready to enjoy.', { sizes: each(13.99), addons: ['cutlery'] }),
@@ -116,11 +116,11 @@ const ITEMS = [
 
   // ---- Hot food ----
   item('salmon', 'Grilled Salmon & Vegetables', 'hot', 'mains', 'salmon.jpg', 'Grilled salmon served with vegetables.', { sizes: perPerson(15.99), popular: true, addons: ['cutlery'], includes: ['Grilled salmon', 'Vegetables'] }),
-  item('pasta-meatball', 'Spaghetti & Meatballs', 'hot', 'pasta', 'italian.jpg', 'A tray of spaghetti and meatballs that serves 10 people.', { sizes: PASTA, addons: ['cutlery'] }),
-  item('pasta-ravioli', 'Ravioli', 'hot', 'pasta', 'slide-pasta.jpg', 'A tray of ravioli that serves 10 people.', { sizes: PASTA, addons: ['cutlery'] }),
+  item('pasta-meatball', 'Spaghetti & Meatballs', 'hot', 'pasta', 'item-pasta-meatball-v2.jpg', 'A tray of spaghetti and meatballs that serves 10 people.', { sizes: PASTA, addons: ['cutlery'] }),
+  item('pasta-ravioli', 'Ravioli', 'hot', 'pasta', 'item-pasta-ravioli-v2.jpg', 'A tray of ravioli that serves 10 people.', { sizes: PASTA, addons: ['cutlery'] }),
   item('pasta-tortellini', 'Tortellini', 'hot', 'pasta', 'item-pasta-tortellini.jpg', 'A tray of tortellini that serves 10 people.', { sizes: PASTA, addons: ['cutlery'] }),
   item('lasagna', 'Lasagna', 'hot', 'pasta', 'lasagna.jpg', 'A tray of lasagna that serves 10 people.', { sizes: PASTA, popular: true, addons: ['cutlery'] }),
-  item('mac-cheese', 'Mac & Cheese', 'hot', 'pasta', 'slide-lasagna.jpg', 'A tray of mac and cheese that serves 10 people.', { sizes: PASTA, diet: ['vegetarian'], addons: ['cutlery'] }),
+  item('mac-cheese', 'Mac & Cheese', 'hot', 'pasta', 'item-mac-cheese.jpg', 'A tray of mac and cheese that serves 10 people.', { sizes: PASTA, diet: ['vegetarian'], addons: ['cutlery'] }),
   item('pizza', 'Party-Size Pizza', 'hot', 'party', 'pizza.jpg', 'A party-size pizza, made for sharing.', { sizes: one('Party size', '', 40), popular: true, addons: ['cutlery'] }),
   item('wings', 'Tray of Wings', 'hot', 'party', 'wings.jpg', 'A tray of wings that serves 10 people.', { sizes: one('Tray', 'Serves 10 people', 49.99), popular: true, addons: ['cutlery'] }),
 

@@ -28,3 +28,9 @@ They are placeholders and should be replaced with North York Catering's own food
 - images/item-pop.jpg: https://images.unsplash.com/photo-1568657624422-1b8713e79461
 
 - images/banner-locations-toronto.jpg: https://images.unsplash.com/photo-1543962226-818f4301073f
+- images/item-mac-cheese.jpg: https://images.unsplash.com/photo-1770351203577-501cf0b074f9
+- images/item-pasta-meatball-v2.jpg: https://images.unsplash.com/photo-1515516969-d4008cc6241a
+- images/item-pasta-ravioli-v2.jpg: https://images.unsplash.com/photo-1628885363743-fbf9c98d4196
+- images/item-chicken-avocado-v2.jpg: https://images.unsplash.com/photo-1620088576661-a9b87230af67
+- images/banner-drinks-cold.jpg: https://images.unsplash.com/photo-1769777112218-1e750d182693
+- images/banner-drinks-hot.jpg: https://images.unsplash.com/photo-1742569737446-a7406e362998
