@@ -69,7 +69,7 @@ function item(id, name, cat, group, image, desc, opts) {
   var diet = opts.diet || [];
   return {
     id: id, name: name, cat: cat, group: group, image: image ? 'images/' + image : '', desc: desc,
-    lunch: opts.sizes.some(function (s) { return s.kind === 'single'; }),
+    lunch: cat === 'drinks' || opts.sizes.some(function (s) { return s.kind === 'single'; }), // every drink shows on both menus
     sizes: opts.sizes,
     addons: opts.addons || [],
     diet: diet, tags: diet.map(function (d) { return DIETS[d]; }),
