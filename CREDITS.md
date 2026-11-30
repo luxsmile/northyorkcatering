@@ -44,4 +44,4 @@ They are placeholders and should be replaced with North York Catering's own food
 - images/item-ham-muffin.jpg: https://www.pexels.com/photo/12261092/
 - images/item-spinach-croissant-v2.jpg: https://www.pexels.com/photo/27426626/
 - images/item-cheese-croissant-v2.jpg: https://www.pexels.com/photo/29215602/
-- images/item-bacon-cheese-croissant-v2.jpg: https://images.unsplash.com/photo-1771285119308-c1222ed84022
+- images/item-bacon-cheese-croissant-v3.jpg: https://www.pexels.com/photo/33654347/
