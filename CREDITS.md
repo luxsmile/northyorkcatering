@@ -38,3 +38,13 @@ They are placeholders and should be replaced with North York Catering's own food
 - images/item-chicken-avocado-v3.jpg: https://cdn.pixabay.com/photo/2018/03/29/20/05/food-3273532_1280.jpg (Pixabay free licence)
 - images/item-pastries-v2.jpg: https://images.unsplash.com/photo-1515823662972-da6a2e4d3002
 - images/item-chicken-avocado-v4.jpg: https://images.unsplash.com/photo-1620088576661-a9b87230af67
+- images/item-chicken-parm.jpg: https://images.unsplash.com/photo-1632778149955-e80f8ceca2e8
+- images/item-risotto.jpg: https://images.unsplash.com/photo-1680420574628-225def8eea0a
+- images/item-eggplant-parm.jpg: https://images.unsplash.com/photo-1632229095740-8c75082087c5
+- images/item-beef-bourguignon.jpg: https://images.unsplash.com/photo-1608500218861-01091cdc501e
+- images/item-ratatouille.jpg: https://images.unsplash.com/photo-1652622550740-f90d03edfbf0
+- images/item-quiche.jpg: https://images.unsplash.com/photo-1767065584177-9ceb902eec7a
+- images/item-souvlaki.jpg: https://images.unsplash.com/photo-1717250180256-2cedbc62180d
+- images/item-moussaka.jpg: https://images.unsplash.com/photo-1777199311086-ec5ff230aefd
+- images/item-falafel.jpg: https://images.unsplash.com/photo-1701688596783-231b3764ef67
+- images/item-salmon-v3.jpg: crop of images/slide-salmon.jpg

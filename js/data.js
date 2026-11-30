@@ -58,8 +58,8 @@ const CATEGORIES = [
     groups: [['sand', 'Sandwiches'], ['wraps', 'Wraps']] },
   { id: 'platters',   name: 'Platters',           image: 'platters.jpg',    blurb: 'Cheese, charcuterie and fruit, arranged with care for meetings and celebrations.',
     groups: [['cheese', 'Cheese, Charcuterie and Fruit']] },
-  { id: 'hot',        name: 'Hot Food',           image: 'salmon.jpg',      blurb: 'Grilled salmon, pasta trays, party-size pizza and wings, delivered hot.',
-    groups: [['mains', 'Salmon'], ['pasta', 'Pasta Trays'], ['party', 'Pizza and Wings']] },
+  { id: 'hot',        name: 'Hot Food',           image: 'item-salmon-v3.jpg', blurb: 'Grilled salmon, pasta trays, Italian, French and Mediterranean dishes, pizza and wings.',
+    groups: [['mains', 'Salmon'], ['pasta', 'Pasta Trays'], ['italian', 'Italian'], ['french', 'French'], ['med', 'Mediterranean'], ['party', 'Pizza and Wings']] },
   { id: 'drinks',     name: 'Drinks',             image: 'colddrinks.jpg',  blurb: 'Coffee, tea, juice, water, pop and basil lemonade.',
     groups: [['hotd', 'Hot Drinks'], ['cold', 'Cold Drinks']] }
 ];
@@ -116,12 +116,21 @@ const ITEMS = [
   item('chicken-avocado-wrap', 'Chicken & Avocado Wrap', 'sandwiches', 'wraps', 'item-chicken-avocado-v3.jpg', 'Freshly prepared and ready to enjoy.', { sizes: each(13.99), addons: ['cutlery'] }),
 
   // ---- Hot food ----
-  item('salmon', 'Grilled Salmon & Vegetables', 'hot', 'mains', 'salmon.jpg', 'Grilled salmon served with vegetables.', { sizes: perPerson(15.99), popular: true, addons: ['cutlery'], includes: ['Grilled salmon', 'Vegetables'] }),
+  item('salmon', 'Grilled Salmon & Vegetables', 'hot', 'mains', 'item-salmon-v3.jpg', 'Grilled salmon served with vegetables.', { sizes: perPerson(15.99), popular: true, addons: ['cutlery'], includes: ['Grilled salmon', 'Vegetables'] }),
   item('pasta-meatball', 'Spaghetti & Meatballs', 'hot', 'pasta', 'item-pasta-meatball-v2.jpg', 'A tray of spaghetti and meatballs that serves 10 people.', { sizes: PASTA, addons: ['cutlery'] }),
   item('pasta-ravioli', 'Ravioli', 'hot', 'pasta', 'item-pasta-ravioli-v2.jpg', 'A tray of ravioli that serves 10 people.', { sizes: PASTA, addons: ['cutlery'] }),
   item('pasta-tortellini', 'Tortellini', 'hot', 'pasta', 'item-pasta-tortellini.jpg', 'A tray of tortellini that serves 10 people.', { sizes: PASTA, addons: ['cutlery'] }),
   item('lasagna', 'Lasagna', 'hot', 'pasta', 'lasagna.jpg', 'A tray of lasagna that serves 10 people.', { sizes: PASTA, popular: true, addons: ['cutlery'] }),
   item('mac-cheese', 'Mac & Cheese', 'hot', 'pasta', 'item-mac-cheese.jpg', 'A tray of mac and cheese that serves 10 people.', { sizes: PASTA, diet: ['vegetarian'], addons: ['cutlery'] }),
+  item('chicken-parm', 'Chicken Parmigiana', 'hot', 'italian', 'item-chicken-parm.jpg', 'A tray of breaded chicken baked with tomato sauce and cheese. Serves 10 people.', { sizes: PASTA, addons: ['cutlery'] }),
+  item('risotto', 'Mushroom Risotto', 'hot', 'italian', 'item-risotto.jpg', 'A tray of creamy mushroom risotto. Serves 10 people.', { sizes: PASTA, addons: ['cutlery'] }),
+  item('eggplant-parm', 'Eggplant Parmigiana', 'hot', 'italian', 'item-eggplant-parm.jpg', 'A tray of eggplant baked with tomato sauce and cheese. Serves 10 people.', { sizes: PASTA, addons: ['cutlery'] }),
+  item('beef-bourguignon', 'Beef Bourguignon', 'hot', 'french', 'item-beef-bourguignon.jpg', 'A tray of slow-cooked beef with carrots and mushrooms. Serves 10 people.', { sizes: PASTA, addons: ['cutlery'] }),
+  item('ratatouille', 'Ratatouille', 'hot', 'french', 'item-ratatouille.jpg', 'A tray of baked eggplant, zucchini and tomato. Serves 10 people.', { sizes: PASTA, addons: ['cutlery'] }),
+  item('quiche', 'Quiche', 'hot', 'french', 'item-quiche.jpg', 'Quiche for 10 people.', { sizes: PASTA, addons: ['cutlery'] }),
+  item('souvlaki', 'Chicken Souvlaki', 'hot', 'med', 'item-souvlaki.jpg', 'A tray of grilled chicken skewers. Serves 10 people.', { sizes: PASTA, addons: ['cutlery'] }),
+  item('moussaka', 'Moussaka', 'hot', 'med', 'item-moussaka.jpg', 'A tray of baked moussaka with a creamy topping. Serves 10 people.', { sizes: PASTA, addons: ['cutlery'] }),
+  item('falafel', 'Falafel Platter', 'hot', 'med', 'item-falafel.jpg', 'A platter of falafel with sides. Serves 10 people.', { sizes: PASTA, addons: ['cutlery'] }),
   item('pizza', 'Party-Size Pizza', 'hot', 'party', 'pizza.jpg', 'A party-size pizza, made for sharing.', { sizes: one('Party size', '', 40), popular: true, addons: ['cutlery'] }),
   item('wings', 'Tray of Wings', 'hot', 'party', 'wings.jpg', 'A tray of wings that serves 10 people.', { sizes: one('Tray', 'Serves 10 people', 49.99), popular: true, addons: ['cutlery'] }),
 
