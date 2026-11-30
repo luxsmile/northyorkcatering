@@ -66,7 +66,7 @@
       : ['Select your menu and finishing touches, such as fruit platters and drinks.', 'Confirm your date, time and guest count.', 'We prepare everything fresh and deliver with care.'];
     var state = { cat: 'all' };
     // Catering has a plain heading: title and one short line (owner's request).
-    app.innerHTML = !isL ? plainBanner('Catering', 'Office &amp; corporate catering', 'slide-office.jpg') +
+    app.innerHTML = !isL ? plainBanner('Catering', 'Office &middot; Corporate &middot; Private Parties', 'slide-office.jpg') +
       shopBody() : shopTop() + shopBody();
     function shopTop() { return banner(isL ? 'bg-ink' : 'bg-brand', isL ? 'Signature Lunch' : 'Catering',
         isL ? 'Individually presented lunches for private tables and close-knit teams, effortless to order.' : 'Boardroom luncheons, celebrations and private events, with beautifully presented trays and platters delivered to your door.',
