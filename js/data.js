@@ -87,7 +87,7 @@ const ITEMS = [
   item('cheese-croissant', 'Cheese Omelette Croissant', 'breakfast', 'sandwiches', 'item-cheese-croissant.jpg', 'Cheese omelette on a butter croissant.', { sizes: each(9.99), diet: ['vegetarian'], addons: ['cutlery'] }),
   item('salmon-danish', 'Smoked Salmon Multigrain Danish', 'breakfast', 'sandwiches', 'item-salmon-danish.jpg', 'Smoked salmon on a multigrain danish.', { sizes: each(11.99), addons: ['cutlery'] }),
   item('bagel-box', 'Assorted Bagels', 'breakfast', 'bakery', 'bagels.jpg', 'Assorted bagels with butter, cream cheese and jam on the side.', { sizes: each(4.99), diet: ['vegetarian'], popular: true, addons: ['cutlery'], includes: ['Assorted bagels', 'Butter, cream cheese and jam on the side'] }),
-  item('pastry-box', 'Assorted Fresh-Baked Pastries', 'breakfast', 'bakery', 'item-pastries-v2.jpg', 'Croissants, raisin and cinnamon roll danishes, and savoury bistro muffins.', { sizes: each(4.99), popular: true, addons: ['cutlery'], includes: ['Croissants', 'Raisin and cinnamon roll danishes', 'Savoury bistro muffins'] }),
+  item('pastry-box', 'Assorted Fresh-Baked Pastries', 'breakfast', 'bakery', 'item-pastries-v3.jpg', 'Croissants, raisin and cinnamon roll danishes, and savoury bistro muffins.', { sizes: each(4.99), popular: true, addons: ['cutlery'], includes: ['Croissants', 'Raisin and cinnamon roll danishes', 'Savoury bistro muffins'] }),
 
   // ---- Salads (individual container, or a bowl for 10, 15 or 20) ----
   item('caesar', 'Classic Caesar Salad', 'salads', 'classic', 'sal-caesar.jpg', 'Crisp romaine, crunchy croutons, parmesan and creamy dressing.', { sizes: SALAD, popular: true, addons: ['chicken', 'salmonadd', 'dressing', 'cutlery'] }),
