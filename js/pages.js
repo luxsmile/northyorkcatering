@@ -34,9 +34,9 @@
 
   function plainBanner(title, line, image) {
     return '<section class="lux-banner relative overflow-hidden text-white"><img src="images/' + image + '" alt="" class="absolute inset-0 w-full h-full object-cover"><div class="absolute inset-0 bg-gradient-to-b from-black/80 via-black/55 to-black/85"></div>' +
-      '<div class="pointer-events-none absolute inset-3 sm:inset-5 border border-sun/60"></div><div class="pointer-events-none absolute inset-4 sm:inset-7 border border-sun/20"></div>' +
-      '<div class="relative max-w-5xl mx-auto px-8 sm:px-12 py-16 md:py-24 text-center"><h1 class="font-head font-semibold uppercase text-5xl md:text-7xl tracking-[.08em] leading-tight">' + title + '</h1>' +
-      '<p class="mt-4 text-xs sm:text-sm uppercase tracking-[.25em] text-white/85">' + line + '</p></div></section>';
+      '<div class="pointer-events-none absolute inset-2 border border-sun/50"></div>' +
+      '<div class="relative max-w-5xl mx-auto px-6 py-5 text-center"><h1 class="font-head font-semibold uppercase text-3xl md:text-4xl tracking-[.08em] leading-tight">' + title + '</h1>' +
+      '<p class="mt-1 text-[.65rem] sm:text-xs uppercase tracking-[.25em] text-white/85">' + line + '</p></div></section>';
   }
 
   // =================== SHOP (catering / signature lunch) ===================
@@ -72,8 +72,8 @@
         isL ? 'Individually presented lunches for private tables and close-knit teams, effortless to order.' : 'Boardroom luncheons, celebrations and private events, with beautifully presented trays and platters delivered to your door.',
         '<ol class="mt-10 grid sm:grid-cols-3 gap-4 text-sm text-white/95">' + how.map(function (h, i) { return '<li class="flex gap-3 items-start text-left border border-white/25 bg-white/10 backdrop-blur-sm p-4"><span class="shrink-0 w-7 h-7 rounded-full bg-sun text-ink font-bold flex items-center justify-center">' + (i + 1) + '</span><span>' + h + '</span></li>'; }).join('') + '</ol>', isL ? 'slide-lunch.jpg' : 'slide-office.jpg', isL ? 'For intimate gatherings' : 'For grand occasions'); }
     function shopBody() { return ''+
-      '<section class="max-w-7xl mx-auto px-6 pt-8">' + crumbs([['Home', 'home.html'], [modeName(mode)]]) + '</section>' +
-      '<section class="max-w-7xl mx-auto px-6 py-10"><h2 class="font-head uppercase font-semibold text-3xl tracking-wide mb-6">Browse the collections</h2>' +
+      '<section class="max-w-7xl mx-auto px-6 ' + (isL ? 'pt-8' : 'pt-3') + '">' + crumbs([['Home', 'home.html'], [modeName(mode)]]) + '</section>' +
+      '<section class="max-w-7xl mx-auto px-6 ' + (isL ? 'py-10' : 'pt-4 pb-10') + '"><h2 class="font-head uppercase font-semibold ' + (isL ? 'text-3xl mb-6' : 'text-2xl mb-4') + ' tracking-wide">Browse the collections</h2>' +
         '<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">' + cats.map(function (c) {
           var n = items.filter(function (i) { return i.cat === c.id; }).length;
           return '<a href="category.html?c=' + c.id + '&mode=' + mode + '" class="zoom card relative block rounded-3xl overflow-hidden h-56">' +
