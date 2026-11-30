@@ -141,7 +141,7 @@ const ITEMS = [
   item('coffee-thermos', 'Catering Coffee Thermos', 'drinks', 'hotd', 'item-coffee-thermos.jpg', 'Coffee in a catering thermos for groups of 20 or more.', { sizes: one('Per person', 'Minimum 20 people', 3.50, 20), addons: [] }),
   item('juice', 'Bottled Juice', 'drinks', 'cold', 'item-juice.jpg', 'Juice by the bottle.', { sizes: bottle(3.50), addons: [] }),
   item('water', 'Bottled Water', 'drinks', 'cold', 'item-water.jpg', 'Water by the bottle.', { sizes: bottle(2.49), addons: [] }),
-  item('pop', 'Bottled Pop', 'drinks', 'cold', 'item-pop.jpg', 'Pop by the bottle.', { sizes: bottle(2.49), addons: [] }),
+  item('pop', 'Bottled Pop', 'drinks', 'cold', 'item-pop-v2.jpg', 'Pop by the bottle.', { sizes: bottle(2.49), addons: [] }),
   item('lemonade', 'Basil Lemonade', 'drinks', 'cold', 'item-basil-lemonade.jpg', 'Fresh basil lemonade, priced per person.', { sizes: perPerson(3.99), addons: [] })
 ];
 
