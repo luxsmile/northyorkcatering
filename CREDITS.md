@@ -27,4 +27,4 @@ They are placeholders and should be replaced with North York Catering's own food
 - images/item-water.jpg: https://images.unsplash.com/photo-1616118132534-381148898bb4
 - images/item-pop.jpg: https://images.unsplash.com/photo-1568657624422-1b8713e79461
 
-- images/banner-locations.jpg: https://images.unsplash.com/photo-1758810743028-6b8e150ec98f
+- images/banner-locations-garden.jpg: https://images.unsplash.com/photo-1561593367-66c79c2294e6
