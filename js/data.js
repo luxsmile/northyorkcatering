@@ -58,8 +58,8 @@ const CATEGORIES = [
     groups: [['sand', 'Sandwiches'], ['wraps', 'Wraps']] },
   { id: 'platters',   name: 'Platters',           image: 'platters.jpg',    blurb: 'Cheese, charcuterie and fruit, arranged with care for meetings and celebrations.',
     groups: [['cheese', 'Cheese, Charcuterie and Fruit']] },
-  { id: 'hot',        name: 'Hot Food',           image: 'item-salmon-v3.jpg', blurb: 'Grilled salmon, pasta trays, Italian, French and Mediterranean dishes, pizza and wings.',
-    groups: [['mains', 'Salmon'], ['pasta', 'Pasta Trays'], ['italian', 'Italian'], ['french', 'French'], ['med', 'Mediterranean'], ['party', 'Pizza and Wings']] },
+  { id: 'hot',        name: 'Hot Food',           image: 'item-salmon-v3.jpg', blurb: 'Pizza, wings, burgers and fries, grilled salmon, pasta trays, and Italian, French and Mediterranean dishes.',
+    groups: [['party', 'Pizza, Wings, Burgers and Fries'], ['mains', 'Salmon'], ['pasta', 'Pasta Trays'], ['italian', 'Italian'], ['french', 'French'], ['med', 'Mediterranean']] },
   { id: 'drinks',     name: 'Drinks',             image: 'colddrinks.jpg',  blurb: 'Coffee, tea, juice, water, pop and basil lemonade.',
     groups: [['hotd', 'Hot Drinks'], ['cold', 'Cold Drinks']] }
 ];
@@ -127,6 +127,7 @@ const ITEMS = [
   item('falafel', 'Falafel Platter', 'hot', 'med', 'item-falafel.jpg', 'A platter of falafel with sides. Serves 10 people.', { sizes: PASTA, addons: ['cutlery'] }),
   item('pizza', 'Party-Size Pizza', 'hot', 'party', 'pizza.jpg', 'A party-size pizza, made for sharing.', { sizes: one('Party size', '', 40), popular: true, addons: ['cutlery'] }),
   item('wings', 'Tray of Wings', 'hot', 'party', 'wings.jpg', 'A tray of wings that serves 10 people.', { sizes: one('Tray', 'Serves 10 people', 49.99), popular: true, addons: ['cutlery'] }),
+  item('burgers', 'Burgers & Fries', 'hot', 'party', 'burgers.jpg', 'Juicy burgers with all the toppings, served with fries.', { sizes: perPerson(null), popular: true, addons: ['cutlery'], includes: ['Burgers with toppings', 'Fries'] }),
 
   // ---- Platters ----
   item('cheese', 'Fine Cheese Platter', 'platters', 'cheese', 'cheese.jpg', 'A selection of fine cheeses, beautifully arranged.', { sizes: perPerson(6.99), popular: true, addons: ['cutlery'] }),

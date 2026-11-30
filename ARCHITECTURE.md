@@ -51,3 +51,4 @@ Plain HTML, JavaScript and CSS. No build step. Styling uses Tailwind (loaded fro
 - **30 Nov 2026 (hot food):** owner asked for Italian, French and Mediterranean hot dishes. Nine tray dishes added with prices left as "$" until the owner confirms which dishes they serve and the prices.
 - **30 Nov 2026 (hot food, later):** owner removed risotto, eggplant parmigiana, beef bourguignon, ratatouille, souvlaki and moussaka; kept chicken parmigiana, quiche (new photo) and falafel.
 - **30 Nov 2026 (drinks):** all drinks, hot drinks and basil lemonade included, now show on Signature Lunch as well as Catering (owner thought they had disappeared).
+- **Hot food** (owner, 30 Nov 2026): pizza, wings and burgers with fries are main dishes and are listed first. Burgers had been dropped by the 25 Nov menu update and were restored; price still to be given. Do not drop an existing dish just because a new menu list leaves it out: ask first.
