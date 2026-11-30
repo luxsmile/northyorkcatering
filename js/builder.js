@@ -121,7 +121,7 @@
       var sz = sizesOf(it), cur = state.sel[it.id] || { qty: 0, size: 0 };
       var tags = it.tags.map(function (t) { return '<span class="text-[.6rem] font-semibold uppercase tracking-wider bg-mint text-ink rounded-full px-2 py-0.5">' + t + '</span>'; }).join(' ');
       return '<div class="pick bg-white border ' + (cur.qty ? 'border-ink shadow-md' : 'border-line') + ' overflow-hidden flex flex-col" data-id="' + it.id + '" data-diet="' + it.diet.join(' ') + '">' +
-        (it.image ? '<div class="overflow-hidden aspect-[4/3]"><img src="' + it.image + '" alt="' + it.name + '" class="w-full h-full object-cover" loading="lazy" onerror="this.onerror=null;this.src=\'images/placeholder.svg\'"></div>' : '') +
+        (it.image ? '<div class="overflow-hidden aspect-[4/3]"><img src="' + it.image + '" alt="' + it.name + '" class="w-full h-full object-cover" onerror="this.onerror=null;this.src=\'images/placeholder.svg\'"></div>' : '') +
         '<div class="p-4 flex-1 flex flex-col"><h3 class="font-head uppercase font-semibold text-lg tracking-wide leading-snug">' + it.name + '</h3>' +
         '<p class="text-mute text-sm mt-1">' + it.desc + '</p><div class="mt-2 flex flex-wrap gap-1">' + tags + '</div>' +
         '<div class="mt-auto pt-4"><select data-size class="field !py-2 !text-xs" aria-label="Size for ' + it.name + '">' +

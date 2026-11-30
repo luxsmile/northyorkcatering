@@ -40,7 +40,7 @@
   NYC.card = function (it, mode) {
     var tags = it.tags.map(function (t) { return '<span class="text-[.6rem] font-semibold uppercase tracking-wider bg-mint text-branddk rounded-full px-2 py-0.5">' + t + '</span>'; }).join(' ');
     return '<a href="product.html?id=' + it.id + '&mode=' + mode + '" class="zoom card block bg-white rounded-2xl overflow-hidden shadow-sm">' +
-      (it.image ? '<div class="overflow-hidden aspect-square"><img src="' + it.image + '" alt="' + it.name + '" class="w-full h-full object-cover" loading="lazy" onerror="this.onerror=null;this.src=\'images/placeholder.svg\'"></div>' : '') +
+      (it.image ? '<div class="overflow-hidden aspect-square"><img src="' + it.image + '" alt="' + it.name + '" class="w-full h-full object-cover" onerror="this.onerror=null;this.src=\'images/placeholder.svg\'"></div>' : '') +
       '<div class="p-4"><h3 class="font-head uppercase font-semibold text-lg tracking-wide leading-snug">' + it.name + '</h3>' +
       '<p class="text-xs text-coral font-semibold mt-1">' + NYC.serves(it, mode) + '</p>' +
       '<p class="text-mute text-sm mt-1 line-clamp-2">' + it.desc + '</p>' +
