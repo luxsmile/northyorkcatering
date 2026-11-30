@@ -47,3 +47,4 @@ Plain HTML, JavaScript and CSS. No build step. Styling uses Tailwind (loaded fro
 - **Photos** (owner, 29 Nov 2026): no photo may appear on two menu items; an item without its own photo shows none.
 - **Headers** (owner, 29 Nov 2026): every page uses the small header strip; no large banners or numbered steps.
 - **30 Nov 2026:** owner added a Chicken & Avocado Wrap ($13.99, same as the other wraps). The Chicken & Avocado Sandwich has no photo until the owner supplies one.
+- **30 Nov 2026 (later):** owner chose a stock photo for the Chicken & Avocado Sandwich again, until their own photo is ready.
