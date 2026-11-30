@@ -27,12 +27,12 @@
         return '<img src="images/' + file + '" alt="" class="h-16 sm:h-full w-auto object-cover shrink-0" style="max-width:' + side + '">';
       };
       return '<section class="lux-banner relative overflow-hidden text-white bg-ink">' +
-        '<div class="flex items-stretch justify-center gap-2 sm:gap-8 h-28 md:h-36 p-2 sm:p-3">' +
+        '<div class="flex items-stretch justify-center gap-2 sm:gap-8 h-32 md:h-40 p-4 sm:p-5">' +
         '<div class="flex items-center">' + cup('banner-drinks-hot.jpg', '22vw') + '</div>' +
         '<div class="flex flex-col justify-center text-center min-w-0"><h1 class="font-head font-semibold uppercase text-3xl md:text-4xl tracking-[.08em] leading-tight">' + title + '</h1>' +
         '<p class="mt-1 text-white/85 text-[.65rem] sm:text-xs uppercase tracking-[.2em]">' + line + '</p></div>' +
         '<div class="flex items-center">' + cup('banner-drinks-cold.jpg', '22vw') + '</div></div>' +
-        '<div class="pointer-events-none absolute inset-1 border border-sun/50"></div></section>';
+        '<div class="pointer-events-none absolute inset-2 border border-sun/50"></div></section>';
     }
     return '<section class="lux-banner relative overflow-hidden text-white"><img src="images/' + image + '" alt="" class="absolute inset-0 w-full h-full object-cover"><div class="absolute inset-0 bg-gradient-to-b from-black/80 via-black/55 to-black/85"></div>' +
       '<div class="pointer-events-none absolute inset-2 border border-sun/50"></div>' +
