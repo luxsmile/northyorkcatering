@@ -44,3 +44,4 @@ They are placeholders and should be replaced with North York Catering's own food
 - images/item-water-v2.jpg: https://www.pexels.com/photo/1540235/
 - images/item-pop-v3.jpg: cans cut out of https://images.unsplash.com/photo-1761281137117-42da05306117 and set on a white backdrop
 - images/item-ham-cheese-croissant-v3.jpg: https://www.pexels.com/photo/13803804/
+- images/item-ham-muffin.jpg: https://www.pexels.com/photo/12261092/
