@@ -40,5 +40,5 @@ They are placeholders and should be replaced with North York Catering's own food
 - images/item-falafel.jpg: https://images.unsplash.com/photo-1701688596783-231b3764ef67
 - images/item-salmon-v3.jpg: crop of images/slide-salmon.jpg
 - images/item-pasta-ravioli-v3.jpg: https://images.unsplash.com/photo-1778850620699-79ba3ff60bf0
-- images/item-quiche-v2.jpg: https://images.unsplash.com/photo-1591985666643-1ecc67616216
 - images/item-pastries-v3.jpg: https://images.unsplash.com/photo-1652914407211-ff710f91b732
+- images/item-quiche-v3.jpg: https://images.unsplash.com/photo-1608855238293-a8853e7f7c98
