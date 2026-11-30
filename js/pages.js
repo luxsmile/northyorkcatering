@@ -32,6 +32,13 @@
         '<p class="max-w-2xl mx-auto font-head italic text-2xl md:text-3xl text-white/90 leading-snug">' + sub + '</p>' + (extra || '') + '</div></section>';
   }
 
+  function plainBanner(title, line, image) {
+    return '<section class="lux-banner relative overflow-hidden text-white"><img src="images/' + image + '" alt="" class="absolute inset-0 w-full h-full object-cover"><div class="absolute inset-0 bg-gradient-to-b from-black/80 via-black/55 to-black/85"></div>' +
+      '<div class="pointer-events-none absolute inset-3 sm:inset-5 border border-sun/60"></div><div class="pointer-events-none absolute inset-4 sm:inset-7 border border-sun/20"></div>' +
+      '<div class="relative max-w-5xl mx-auto px-8 sm:px-12 py-16 md:py-24 text-center"><h1 class="font-head font-semibold uppercase text-5xl md:text-7xl tracking-[.08em] leading-tight">' + title + '</h1>' +
+      '<p class="mt-4 text-xs sm:text-sm uppercase tracking-[.25em] text-white/85">' + line + '</p></div></section>';
+  }
+
   // =================== SHOP (catering / signature lunch) ===================
   // ---- shared filter helpers ----
   function selectedDiets() { return Array.prototype.map.call(document.querySelectorAll('[data-diet]:checked'), function (x) { return x.getAttribute('data-diet'); }); }
@@ -58,10 +65,13 @@
       ? ['Select the dishes you desire, one or several.', 'Tell us where and when to arrive.', 'Savour fresh, beautifully packed lunches.']
       : ['Select your menu and finishing touches, such as fruit platters and drinks.', 'Confirm your date, time and guest count.', 'We prepare everything fresh and deliver with care.'];
     var state = { cat: 'all' };
-    app.innerHTML =
-      banner(isL ? 'bg-ink' : 'bg-brand', isL ? 'Signature Lunch' : 'Catering',
+    // Catering has a plain heading: title and one short line (owner's request).
+    app.innerHTML = !isL ? plainBanner('Catering', 'Office &amp; corporate catering', 'slide-office.jpg') +
+      shopBody() : shopTop() + shopBody();
+    function shopTop() { return banner(isL ? 'bg-ink' : 'bg-brand', isL ? 'Signature Lunch' : 'Catering',
         isL ? 'Individually presented lunches for private tables and close-knit teams, effortless to order.' : 'Boardroom luncheons, celebrations and private events, with beautifully presented trays and platters delivered to your door.',
-        '<ol class="mt-10 grid sm:grid-cols-3 gap-4 text-sm text-white/95">' + how.map(function (h, i) { return '<li class="flex gap-3 items-start text-left border border-white/25 bg-white/10 backdrop-blur-sm p-4"><span class="shrink-0 w-7 h-7 rounded-full bg-sun text-ink font-bold flex items-center justify-center">' + (i + 1) + '</span><span>' + h + '</span></li>'; }).join('') + '</ol>', isL ? 'slide-lunch.jpg' : 'slide-office.jpg', isL ? 'For intimate gatherings' : 'For grand occasions') +
+        '<ol class="mt-10 grid sm:grid-cols-3 gap-4 text-sm text-white/95">' + how.map(function (h, i) { return '<li class="flex gap-3 items-start text-left border border-white/25 bg-white/10 backdrop-blur-sm p-4"><span class="shrink-0 w-7 h-7 rounded-full bg-sun text-ink font-bold flex items-center justify-center">' + (i + 1) + '</span><span>' + h + '</span></li>'; }).join('') + '</ol>', isL ? 'slide-lunch.jpg' : 'slide-office.jpg', isL ? 'For intimate gatherings' : 'For grand occasions'); }
+    function shopBody() { return ''+
       '<section class="max-w-7xl mx-auto px-6 pt-8">' + crumbs([['Home', 'home.html'], [modeName(mode)]]) + '</section>' +
       '<section class="max-w-7xl mx-auto px-6 py-10"><h2 class="font-head uppercase font-semibold text-3xl tracking-wide mb-6">Browse the collections</h2>' +
         '<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">' + cats.map(function (c) {
@@ -73,7 +83,7 @@
         }).join('') + '</div></section>' +
       '<section id="all" class="bg-white border-y border-line"><div class="max-w-7xl mx-auto px-6 py-12"><h2 class="font-head uppercase font-semibold text-3xl tracking-wide mb-6">The full collection</h2>' +
         '<div class="grid lg:grid-cols-[260px_1fr] gap-8"><div id="side"></div><div id="results"></div></div></div></section>' +
-      '<section class="max-w-4xl mx-auto px-6 py-14 text-center"><h2 class="font-head uppercase font-semibold text-3xl tracking-wide">Dreaming of something else?</h2><p class="text-mute mt-3 mb-6">Compose your own menu, dish by dish, or call us and we will create it for you.</p><a href="build.html" class="btn btn-coral">Build Your Own Menu</a></section>';
+      '<section class="max-w-4xl mx-auto px-6 py-14 text-center"><h2 class="font-head uppercase font-semibold text-3xl tracking-wide">Dreaming of something else?</h2><p class="text-mute mt-3 mb-6">Compose your own menu, dish by dish, or call us and we will create it for you.</p><a href="build.html" class="btn btn-coral">Build Your Own Menu</a></section>'; }
 
     function drawSide() {
       var sel = selectedDiets();
