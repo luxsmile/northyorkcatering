@@ -55,14 +55,11 @@
     return CATALOG.categories.map(function (c) { return { name: c.name, desc: c.blurb, items: CATALOG.items.filter(function (i) { return i.cat === c.id; }).map(function (i) { return i.id; }) }; });
   }
 
-  function banner(title, sub, image, kicker) {
-    return '<section class="lux-banner relative overflow-hidden text-white">' +
-      '<img src="images/' + image + '" alt="" class="absolute inset-0 w-full h-full object-cover"><div class="absolute inset-0 bg-gradient-to-b from-black/80 via-black/55 to-black/85"></div>' +
-      '<div class="pointer-events-none absolute inset-3 sm:inset-5 border border-sun/60"></div><div class="pointer-events-none absolute inset-4 sm:inset-7 border border-sun/20"></div>' +
-      '<div class="relative max-w-5xl mx-auto px-8 sm:px-12 py-16 md:py-24 text-center"><p class="label !text-sun mb-4">' + kicker + '</p>' +
-      '<h1 class="font-head font-semibold uppercase text-5xl md:text-7xl tracking-[.08em] leading-tight">' + title + '</h1>' +
-      '<div class="flex items-center justify-center gap-3 my-6"><span class="h-px w-16 sm:w-24 bg-sun"></span><span class="text-sun text-sm">&#9670;</span><span class="h-px w-16 sm:w-24 bg-sun"></span></div>' +
-      '<p class="max-w-2xl mx-auto font-head italic text-2xl md:text-3xl text-white/90 leading-snug">' + sub + '</p></div></section>';
+  // The same small header strip as the Catering page.
+  function banner(title, line, image) {
+    return '<section class="lux-banner relative overflow-hidden text-white"><img src="images/' + image + '" alt="" class="absolute inset-0 w-full h-full object-cover"><div class="absolute inset-0 bg-gradient-to-b from-black/80 via-black/55 to-black/85"></div>' +
+      '<div class="pointer-events-none absolute inset-2 border border-sun/50"></div><div class="relative max-w-5xl mx-auto px-6 py-5 text-center"><h1 class="font-head font-semibold uppercase text-3xl md:text-4xl tracking-[.08em] leading-tight">' + title + '</h1>' +
+      '<p class="mt-1 text-xs sm:text-sm text-white/85">' + line + '</p></div></section>';
   }
   function crumbs(list) {
     return '<nav class="text-xs sm:text-sm text-mute flex flex-wrap gap-2 items-center" aria-label="Breadcrumb">' +
@@ -73,8 +70,8 @@
   function home() {
     var order = ['breakfast', 'lunch', 'party', 'full'];
     app.innerHTML =
-      banner('Build Your Menu', 'Choose what you would like, dish by dish. Your menu, entirely your way.', 'slide-meze.jpg', 'Compose it yourself') +
-      '<section class="max-w-7xl mx-auto px-6 pt-8">' + crumbs([['Home', 'home.html'], ['Build Your Menu']]) + '</section>' +
+      banner('Build Your Menu', 'Choose what you would like, dish by dish. Your menu, entirely your way.', 'slide-meze.jpg') +
+      '<section class="max-w-7xl mx-auto px-6 pt-3">' + crumbs([['Home', 'home.html'], ['Build Your Menu']]) + '</section>' +
       '<section class="max-w-7xl mx-auto px-6 py-12">' +
         '<div class="grid md:grid-cols-3 gap-6 text-center mb-14">' +
           [['1', 'Choose your occasion', 'Breakfast, lunch, a celebration, or the full menu.'], ['2', 'Pick your dishes', 'Go step by step and choose exactly what you want, in the size you want.'], ['3', 'Order it', 'Add your menu to the cart and check out. We prepare it fresh and deliver.']].map(function (s) {
@@ -104,9 +101,9 @@
     var total = steps.reduce(function (n, s) { return n + s.items.length; }, 0);
 
     app.innerHTML =
-      banner(b.title, b.blurb, b.image, 'Step by step') +
-      '<section class="max-w-7xl mx-auto px-6 pt-8">' + crumbs([['Home', 'home.html'], ['Build Your Menu', 'build.html'], [b.short]]) + '</section>' +
-      '<section class="max-w-7xl mx-auto px-6 py-8">' +
+      banner(b.title, b.blurb, b.image) +
+      '<section class="max-w-7xl mx-auto px-6 pt-3">' + crumbs([['Home', 'home.html'], ['Build Your Menu', 'build.html'], [b.short]]) + '</section>' +
+      '<section class="max-w-7xl mx-auto px-6 py-4">' +
         '<div class="bg-peach border border-line p-5 grid sm:grid-cols-2 lg:grid-cols-[1fr_1fr_2fr] gap-5 items-end">' +
           '<label class="block"><span class="label block mb-1">Number of guests</span><input id="g" type="number" min="1" class="field" placeholder="e.g. 25" value="' + state.guests + '"></label>' +
           '<label class="block"><span class="label block mb-1">Date</span><input id="d" type="date" min="' + tomorrow + '" class="field" value="' + state.date + '"></label>' +
@@ -128,7 +125,7 @@
       var sz = sizesOf(it), cur = state.sel[it.id] || { qty: 0, size: 0 };
       var tags = it.tags.map(function (t) { return '<span class="text-[.6rem] font-semibold uppercase tracking-wider bg-mint text-ink rounded-full px-2 py-0.5">' + t + '</span>'; }).join(' ');
       return '<div class="pick bg-white border ' + (cur.qty ? 'border-ink shadow-md' : 'border-line') + ' overflow-hidden flex flex-col" data-id="' + it.id + '" data-diet="' + it.diet.join(' ') + '">' +
-        '<div class="overflow-hidden aspect-[4/3]"><img src="' + it.image + '" alt="' + it.name + '" class="w-full h-full object-cover" loading="lazy" onerror="this.onerror=null;this.src=\'images/placeholder.svg\'"></div>' +
+        (it.image ? '<div class="overflow-hidden aspect-[4/3]"><img src="' + it.image + '" alt="' + it.name + '" class="w-full h-full object-cover" loading="lazy" onerror="this.onerror=null;this.src=\'images/placeholder.svg\'"></div>' : '') +
         '<div class="p-4 flex-1 flex flex-col"><h3 class="font-head uppercase font-semibold text-lg tracking-wide leading-snug">' + it.name + '</h3>' +
         '<p class="text-mute text-sm mt-1">' + it.desc + '</p><div class="mt-2 flex flex-wrap gap-1">' + tags + '</div>' +
         '<div class="mt-auto pt-4"><select data-size class="field !py-2 !text-xs" aria-label="Size for ' + it.name + '">' +

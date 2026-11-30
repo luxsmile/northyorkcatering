@@ -3,7 +3,8 @@
 //
 //  * prices: each item says how it is sold (see "Sizes" below).
 //    A price of null shows just "$" (price not set yet).
-//  * image: a file inside the "images" folder. Replace the file with
+//  * image: a file inside the "images" folder, or '' for no photo. Use each photo once.
+//    Replace the file with
 //    your own photo (same name) or change the name here.
 //  * note: the short line under a size, e.g. "Serves 10 people".
 //  * diet: which dietary labels the item can carry. Please check each
@@ -44,7 +45,7 @@ const ADDONS = {
   chicken:   { name: 'Add grilled chicken',         price: null },
   salmonadd: { name: 'Add grilled salmon',          price: null },
   dressing:  { name: 'Extra dressing on the side',  price: null },
-  cutlery:   { name: 'Plates, cutlery and napkins', price: null }
+  cutlery:   { name: 'Plates, cutlery and napkins (free)', price: 0 }
 };
 
 // Main sections of the shop.
@@ -67,7 +68,7 @@ const CATEGORIES = [
 function item(id, name, cat, group, image, desc, opts) {
   var diet = opts.diet || [];
   return {
-    id: id, name: name, cat: cat, group: group, image: 'images/' + image, desc: desc,
+    id: id, name: name, cat: cat, group: group, image: image ? 'images/' + image : '', desc: desc,
     lunch: opts.sizes.some(function (s) { return s.kind === 'single'; }),
     sizes: opts.sizes,
     addons: opts.addons || [],
@@ -78,13 +79,13 @@ function item(id, name, cat, group, image, desc, opts) {
 
 const ITEMS = [
   // ---- Breakfast ----
-  item('egg-salad-wrap', 'Egg Salad Wrap', 'breakfast', 'sandwiches', 'wraps.jpg', 'Creamy egg salad rolled in a soft wrap.', { sizes: each(9.99), diet: ['vegetarian'], addons: ['cutlery'] }),
+  item('egg-salad-wrap', 'Egg Salad Wrap', 'breakfast', 'sandwiches', 'item-egg-salad-wrap.jpg', 'Creamy egg salad rolled in a soft wrap.', { sizes: each(9.99), diet: ['vegetarian'], addons: ['cutlery'] }),
   item('ham-muffin', 'Ham English Muffin', 'breakfast', 'sandwiches', 'breakfast.jpg', 'Ham on a toasted English muffin.', { sizes: each(7.99), addons: ['cutlery'] }),
   item('ham-cheese-croissant', 'Ham & Cheese Omelette Croissant', 'breakfast', 'sandwiches', 'croissant.jpg', 'Ham and cheese omelette on a butter croissant.', { sizes: each(9.99), popular: true, addons: ['cutlery'] }),
-  item('bacon-cheese-croissant', 'Bacon & Cheese Omelette Croissant', 'breakfast', 'sandwiches', 'croissant.jpg', 'Bacon and cheese omelette on a butter croissant.', { sizes: each(9.99), addons: ['cutlery'] }),
-  item('spinach-croissant', 'Spinach Omelette Croissant', 'breakfast', 'sandwiches', 'croissant.jpg', 'Spinach omelette on a butter croissant.', { sizes: each(9.99), diet: ['vegetarian'], addons: ['cutlery'] }),
-  item('cheese-croissant', 'Cheese Omelette Croissant', 'breakfast', 'sandwiches', 'croissant.jpg', 'Cheese omelette on a butter croissant.', { sizes: each(9.99), diet: ['vegetarian'], addons: ['cutlery'] }),
-  item('salmon-danish', 'Smoked Salmon Multigrain Danish', 'breakfast', 'sandwiches', 'bagels.jpg', 'Smoked salmon on a multigrain danish.', { sizes: each(11.99), addons: ['cutlery'] }),
+  item('bacon-cheese-croissant', 'Bacon & Cheese Omelette Croissant', 'breakfast', 'sandwiches', 'item-bacon-cheese-croissant.jpg', 'Bacon and cheese omelette on a butter croissant.', { sizes: each(9.99), addons: ['cutlery'] }),
+  item('spinach-croissant', 'Spinach Omelette Croissant', 'breakfast', 'sandwiches', 'item-spinach-croissant.jpg', 'Spinach omelette on a butter croissant.', { sizes: each(9.99), diet: ['vegetarian'], addons: ['cutlery'] }),
+  item('cheese-croissant', 'Cheese Omelette Croissant', 'breakfast', 'sandwiches', 'item-cheese-croissant.jpg', 'Cheese omelette on a butter croissant.', { sizes: each(9.99), diet: ['vegetarian'], addons: ['cutlery'] }),
+  item('salmon-danish', 'Smoked Salmon Multigrain Danish', 'breakfast', 'sandwiches', 'item-salmon-danish.jpg', 'Smoked salmon on a multigrain danish.', { sizes: each(11.99), addons: ['cutlery'] }),
   item('bagel-box', 'Assorted Bagels', 'breakfast', 'bakery', 'bagels.jpg', 'Assorted bagels with butter, cream cheese and jam on the side.', { sizes: each(4.99), diet: ['vegetarian'], popular: true, addons: ['cutlery'], includes: ['Assorted bagels', 'Butter, cream cheese and jam on the side'] }),
   item('pastry-box', 'Assorted Fresh-Baked Pastries', 'breakfast', 'bakery', 'slide-coffee.jpg', 'Croissants, raisin and cinnamon roll danishes, and savoury bistro muffins.', { sizes: each(4.99), popular: true, addons: ['cutlery'], includes: ['Croissants', 'Raisin and cinnamon roll danishes', 'Savoury bistro muffins'] }),
 
@@ -96,28 +97,28 @@ const ITEMS = [
   item('pasta-pesto-salad', 'Pasta, Kale & Pesto Salad', 'salads', 'signature', 'sal-grain.jpg', 'Pasta tossed with kale and pesto.', { sizes: SALAD, addons: ['chicken', 'salmonadd', 'dressing', 'cutlery'] }),
   item('pizza-salad', 'Pizza Salad', 'salads', 'signature', 'sal-caprese.jpg', 'Our pizza salad.', { sizes: SALAD, addons: ['chicken', 'salmonadd', 'dressing', 'cutlery'] }),
   item('thai-salad', 'Thai Salad', 'salads', 'signature', 'sal-rainbow.jpg', 'Our Thai salad.', { sizes: SALAD, addons: ['chicken', 'salmonadd', 'dressing', 'cutlery'] }),
-  item('coleslaw', 'Coleslaw Salad', 'salads', 'signature', 'sal-garden.jpg', 'Crisp, creamy coleslaw.', { sizes: SALAD, addons: ['chicken', 'salmonadd', 'dressing', 'cutlery'] }),
+  item('coleslaw', 'Coleslaw Salad', 'salads', 'signature', 'item-coleslaw.jpg', 'Crisp, creamy coleslaw.', { sizes: SALAD, addons: ['chicken', 'salmonadd', 'dressing', 'cutlery'] }),
   item('potato-egg', 'Potato & Egg Salad', 'salads', 'signature', 'sal-cobb.jpg', 'A hearty potato and egg salad.', { sizes: SALAD, addons: ['chicken', 'salmonadd', 'dressing', 'cutlery'] }),
 
   // ---- Sandwiches and wraps ----
   item('chicken-pesto', 'Chicken Pesto Sandwich', 'sandwiches', 'sand', 'sandwiches.jpg', 'Freshly prepared and ready to enjoy.', { sizes: each(13.99), popular: true, addons: ['cutlery'] }),
-  item('spicy-chicken', 'Spicy Chicken Sandwich', 'sandwiches', 'sand', 'sandwiches.jpg', 'Freshly prepared and ready to enjoy.', { sizes: each(13.99), addons: ['cutlery'] }),
-  item('ham-brie', 'Ham & Brie Sandwich', 'sandwiches', 'sand', 'sandwiches.jpg', 'Freshly prepared and ready to enjoy.', { sizes: each(13.99), addons: ['cutlery'] }),
-  item('turkey-swiss', 'Turkey & Swiss Sandwich', 'sandwiches', 'sand', 'sandwiches.jpg', 'Freshly prepared and ready to enjoy.', { sizes: each(13.99), addons: ['cutlery'] }),
-  item('chicken-avocado', 'Chicken & Avocado Sandwich', 'sandwiches', 'sand', 'sandwiches.jpg', 'Freshly prepared and ready to enjoy.', { sizes: each(13.99), popular: true, addons: ['cutlery'] }),
-  item('chicken-bacon', 'Chicken & Bacon Sandwich', 'sandwiches', 'sand', 'sandwiches.jpg', 'Freshly prepared and ready to enjoy.', { sizes: each(13.99), addons: ['cutlery'] }),
-  item('tuna-salad-sandwich', 'Tuna Salad Sandwich', 'sandwiches', 'sand', 'sandwiches.jpg', 'Freshly prepared and ready to enjoy.', { sizes: each(13.99), addons: ['cutlery'] }),
-  item('beef-pepper', 'Roast Beef & Grilled Pepper Sandwich', 'sandwiches', 'sand', 'sandwiches.jpg', 'Freshly prepared and ready to enjoy.', { sizes: each(13.99), addons: ['cutlery'] }),
-  item('tomato-bocconcini', 'Tomato Bocconcini Sandwich', 'sandwiches', 'sand', 'sandwiches.jpg', 'Freshly prepared and ready to enjoy.', { sizes: each(13.99), diet: ['vegetarian'], addons: ['cutlery'] }),
-  item('asian-chicken', 'Asian Chicken Sandwich', 'sandwiches', 'sand', 'sandwiches.jpg', 'Freshly prepared and ready to enjoy.', { sizes: each(13.99), addons: ['cutlery'] }),
-  item('chicken-salad-wrap', 'Chicken Salad Wrap', 'sandwiches', 'wraps', 'wraps.jpg', 'Freshly prepared and ready to enjoy.', { sizes: each(13.99), addons: ['cutlery'] }),
+  item('spicy-chicken', 'Spicy Chicken Sandwich', 'sandwiches', 'sand', 'item-spicy-chicken.jpg', 'Freshly prepared and ready to enjoy.', { sizes: each(13.99), addons: ['cutlery'] }),
+  item('ham-brie', 'Ham & Brie Sandwich', 'sandwiches', 'sand', 'item-ham-brie.jpg', 'Freshly prepared and ready to enjoy.', { sizes: each(13.99), addons: ['cutlery'] }),
+  item('turkey-swiss', 'Turkey & Swiss Sandwich', 'sandwiches', 'sand', 'item-turkey-swiss.jpg', 'Freshly prepared and ready to enjoy.', { sizes: each(13.99), addons: ['cutlery'] }),
+  item('chicken-avocado', 'Chicken & Avocado Sandwich', 'sandwiches', 'sand', 'item-chicken-avocado.jpg', 'Freshly prepared and ready to enjoy.', { sizes: each(13.99), popular: true, addons: ['cutlery'] }),
+  item('chicken-bacon', 'Chicken & Bacon Sandwich', 'sandwiches', 'sand', 'item-chicken-bacon.jpg', 'Freshly prepared and ready to enjoy.', { sizes: each(13.99), addons: ['cutlery'] }),
+  item('tuna-salad-sandwich', 'Tuna Salad Sandwich', 'sandwiches', 'sand', 'item-tuna-salad-sandwich.jpg', 'Freshly prepared and ready to enjoy.', { sizes: each(13.99), addons: ['cutlery'] }),
+  item('beef-pepper', 'Roast Beef & Grilled Pepper Sandwich', 'sandwiches', 'sand', 'item-beef-pepper.jpg', 'Freshly prepared and ready to enjoy.', { sizes: each(13.99), addons: ['cutlery'] }),
+  item('tomato-bocconcini', 'Tomato Bocconcini Sandwich', 'sandwiches', 'sand', 'item-tomato-bocconcini.jpg', 'Freshly prepared and ready to enjoy.', { sizes: each(13.99), diet: ['vegetarian'], addons: ['cutlery'] }),
+  item('asian-chicken', 'Asian Chicken Sandwich', 'sandwiches', 'sand', 'item-asian-chicken.jpg', 'Freshly prepared and ready to enjoy.', { sizes: each(13.99), addons: ['cutlery'] }),
+  item('chicken-salad-wrap', 'Chicken Salad Wrap', 'sandwiches', 'wraps', 'item-chicken-salad-wrap.jpg', 'Freshly prepared and ready to enjoy.', { sizes: each(13.99), addons: ['cutlery'] }),
   item('chicken-caesar-wrap', 'Chicken Caesar Wrap', 'sandwiches', 'wraps', 'wraps.jpg', 'Freshly prepared and ready to enjoy.', { sizes: each(13.99), popular: true, addons: ['cutlery'] }),
 
   // ---- Hot food ----
   item('salmon', 'Grilled Salmon & Vegetables', 'hot', 'mains', 'salmon.jpg', 'Grilled salmon served with vegetables.', { sizes: perPerson(15.99), popular: true, addons: ['cutlery'], includes: ['Grilled salmon', 'Vegetables'] }),
   item('pasta-meatball', 'Spaghetti & Meatballs', 'hot', 'pasta', 'italian.jpg', 'A tray of spaghetti and meatballs that serves 10 people.', { sizes: PASTA, addons: ['cutlery'] }),
   item('pasta-ravioli', 'Ravioli', 'hot', 'pasta', 'slide-pasta.jpg', 'A tray of ravioli that serves 10 people.', { sizes: PASTA, addons: ['cutlery'] }),
-  item('pasta-tortellini', 'Tortellini', 'hot', 'pasta', 'italian.jpg', 'A tray of tortellini that serves 10 people.', { sizes: PASTA, addons: ['cutlery'] }),
+  item('pasta-tortellini', 'Tortellini', 'hot', 'pasta', 'item-pasta-tortellini.jpg', 'A tray of tortellini that serves 10 people.', { sizes: PASTA, addons: ['cutlery'] }),
   item('lasagna', 'Lasagna', 'hot', 'pasta', 'lasagna.jpg', 'A tray of lasagna that serves 10 people.', { sizes: PASTA, popular: true, addons: ['cutlery'] }),
   item('mac-cheese', 'Mac & Cheese', 'hot', 'pasta', 'slide-lasagna.jpg', 'A tray of mac and cheese that serves 10 people.', { sizes: PASTA, diet: ['vegetarian'], addons: ['cutlery'] }),
   item('pizza', 'Party-Size Pizza', 'hot', 'party', 'pizza.jpg', 'A party-size pizza, made for sharing.', { sizes: one('Party size', '', 40), popular: true, addons: ['cutlery'] }),
@@ -131,11 +132,11 @@ const ITEMS = [
 
   // ---- Drinks ----
   item('coffee-carafe', 'Carafe of Coffee', 'drinks', 'hotd', 'hotdrinks.jpg', 'A carafe of fresh coffee.', { sizes: one('Carafe', '', 25.99), addons: [] }),
-  item('tea-carafe', 'Carafe of Tea', 'drinks', 'hotd', 'hotdrinks.jpg', 'A carafe of tea.', { sizes: one('Carafe', '', 27.99), addons: [] }),
-  item('coffee-thermos', 'Catering Coffee Thermos', 'drinks', 'hotd', 'slide-coffee.jpg', 'Coffee in a catering thermos for groups of 20 or more.', { sizes: one('Per person', 'Minimum 20 people', 3.50, 20), addons: [] }),
-  item('juice', 'Bottled Juice', 'drinks', 'cold', 'colddrinks.jpg', 'Juice by the bottle.', { sizes: bottle(3.50), addons: [] }),
-  item('water', 'Bottled Water', 'drinks', 'cold', 'colddrinks.jpg', 'Water by the bottle.', { sizes: bottle(2.49), addons: [] }),
-  item('pop', 'Bottled Pop', 'drinks', 'cold', 'colddrinks.jpg', 'Pop by the bottle.', { sizes: bottle(2.49), addons: [] }),
+  item('tea-carafe', 'Carafe of Tea', 'drinks', 'hotd', 'item-tea-carafe.jpg', 'A carafe of tea.', { sizes: one('Carafe', '', 27.99), addons: [] }),
+  item('coffee-thermos', 'Catering Coffee Thermos', 'drinks', 'hotd', 'item-coffee-thermos.jpg', 'Coffee in a catering thermos for groups of 20 or more.', { sizes: one('Per person', 'Minimum 20 people', 3.50, 20), addons: [] }),
+  item('juice', 'Bottled Juice', 'drinks', 'cold', 'item-juice.jpg', 'Juice by the bottle.', { sizes: bottle(3.50), addons: [] }),
+  item('water', 'Bottled Water', 'drinks', 'cold', 'item-water.jpg', 'Water by the bottle.', { sizes: bottle(2.49), addons: [] }),
+  item('pop', 'Bottled Pop', 'drinks', 'cold', 'item-pop.jpg', 'Pop by the bottle.', { sizes: bottle(2.49), addons: [] }),
   item('lemonade', 'Basil Lemonade', 'drinks', 'cold', 'colddrinks.jpg', 'Fresh basil lemonade, priced per person.', { sizes: perPerson(3.99), addons: [] })
 ];
 

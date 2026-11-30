@@ -44,3 +44,5 @@ Plain HTML, JavaScript and CSS. No build step. Styling uses Tailwind (loaded fro
 - **Bank account details** are never put on the site or in these files.
 - **Delivery fee** (owner, 25 Nov 2026): 10% of the food subtotal, capped at $50; pickup free. HST is charged on food plus delivery. Rates are at the top of `js/app.js`.
 - **Order rules** (owner, 25 Nov 2026): delivery minimum $200 on food (none for pickup); 24 hours notice (date and time window at checkout); cancellation free 4 or more days before, 30% within 4 days; 13% HST added to prices. Settings and wording are at the top of `js/app.js`; the same wording is repeated in the questions on `home.html`.
+- **Photos** (owner, 29 Nov 2026): no photo may appear on two menu items; an item without its own photo shows none.
+- **Headers** (owner, 29 Nov 2026): every page uses the small header strip; no large banners or numbered steps.

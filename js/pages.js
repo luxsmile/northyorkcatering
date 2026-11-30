@@ -14,29 +14,16 @@
       list.map(function (c, i) { return c[1] ? '<a class="hover:text-coral underline-offset-2 hover:underline" href="' + c[1] + '">' + c[0] + '</a>' : '<span class="text-ink font-semibold">' + c[0] + '</span>'; }).join('<span>&rsaquo;</span>') + '</nav>';
   }
   var CAT_BANNER = { breakfast: 'slide-brunch.jpg', salads: 'slide-salads.jpg', sandwiches: 'sandwiches.jpg', hot: 'slide-salmon.jpg', platters: 'slide-platter.jpg', drinks: 'champagne.jpg' };
-  // Elegant page banner: photo (optional), soft dark veil, thin gold frame, ornament line.
   // Pages without their own photo get an elegant one chosen for the page.
   var BANNER_FOR = { 'Your cart': 'banner-cart.jpg', 'Checkout': 'banner-checkout.jpg', 'Thank you!': 'banner-thanks.jpg', 'Login': 'banner-login.jpg', 'Create account': 'banner-login.jpg', 'Search results': 'banner-search.jpg' };
   function bannerFor(title) { return String(title).indexOf('Hello') === 0 ? 'banner-account.jpg' : (BANNER_FOR[title] || 'banner-login.jpg'); }
-  function banner(color, title, sub, extra, image, kicker) {
-    image = image || bannerFor(title);
-    return '<section class="lux-banner ' + (image ? '' : 'lux-plain') + ' relative overflow-hidden text-white">' +
-      (image ? '<img src="images/' + image + '" alt="" class="absolute inset-0 w-full h-full object-cover">' +
-        '<div class="absolute inset-0 bg-gradient-to-b from-black/80 via-black/55 to-black/85"></div>' : '') +
-      '<div class="pointer-events-none absolute inset-3 sm:inset-5 border border-sun/60"></div>' +
-      '<div class="pointer-events-none absolute inset-4 sm:inset-7 border border-sun/20"></div>' +
-      '<div class="relative max-w-5xl mx-auto px-8 sm:px-12 py-16 md:py-24 text-center">' +
-        '<p class="label !text-sun mb-4">' + (kicker || 'North York Catering') + '</p>' +
-        '<h1 class="font-head font-semibold uppercase text-5xl md:text-7xl tracking-[.08em] leading-tight">' + title + '</h1>' +
-        '<div class="flex items-center justify-center gap-3 my-6"><span class="h-px w-16 sm:w-24 bg-sun"></span><span class="text-sun text-sm">&#9670;</span><span class="h-px w-16 sm:w-24 bg-sun"></span></div>' +
-        '<p class="max-w-2xl mx-auto font-head italic text-2xl md:text-3xl text-white/90 leading-snug">' + sub + '</p>' + (extra || '') + '</div></section>';
-  }
-
+  // Every page uses the same small header strip: photo, title and one short line.
+  function banner(title, line, image) { return plainBanner(title, line, image || bannerFor(title)); }
   function plainBanner(title, line, image) {
     return '<section class="lux-banner relative overflow-hidden text-white"><img src="images/' + image + '" alt="" class="absolute inset-0 w-full h-full object-cover"><div class="absolute inset-0 bg-gradient-to-b from-black/80 via-black/55 to-black/85"></div>' +
       '<div class="pointer-events-none absolute inset-2 border border-sun/50"></div>' +
       '<div class="relative max-w-5xl mx-auto px-6 py-5 text-center"><h1 class="font-head font-semibold uppercase text-3xl md:text-4xl tracking-[.08em] leading-tight">' + title + '</h1>' +
-      '<p class="mt-1 text-[.65rem] sm:text-xs uppercase tracking-[.25em] text-white/85">' + line + '</p></div></section>';
+      '<p class="mt-1 text-white/85 ' + (line.length > 70 || line.indexOf('@') !== -1 ? 'text-xs sm:text-sm' : 'text-[.65rem] sm:text-xs uppercase tracking-[.25em]') + '">' + line + '</p></div></section>';
   }
 
   // =================== SHOP (catering / signature lunch) ===================
@@ -61,19 +48,12 @@
     var mode = document.body.getAttribute('data-mode');
     var items = itemsFor(mode), isL = mode === 'lunch';
     var cats = CATALOG.categories.filter(function (c) { return items.some(function (i) { return i.cat === c.id; }); });
-    var how = isL
-      ? ['Select the dishes you desire, one or several.', 'Tell us where and when to arrive.', 'Savour fresh, beautifully packed lunches.']
-      : ['Select your menu and finishing touches, such as fruit platters and drinks.', 'Confirm your date, time and guest count.', 'We prepare everything fresh and deliver with care.'];
     var state = { cat: 'all' };
-    // Catering has a plain heading: title and one short line (owner's request).
-    app.innerHTML = !isL ? plainBanner('Catering', 'Office &middot; Corporate &middot; Meetings &middot; Events &middot; Parties &middot; Gatherings', 'slide-office.jpg') +
-      shopBody() : shopTop() + shopBody();
-    function shopTop() { return banner(isL ? 'bg-ink' : 'bg-brand', isL ? 'Signature Lunch' : 'Catering',
-        isL ? 'Individually presented lunches for private tables and close-knit teams, effortless to order.' : 'Boardroom luncheons, celebrations and private events, with beautifully presented trays and platters delivered to your door.',
-        '<ol class="mt-10 grid sm:grid-cols-3 gap-4 text-sm text-white/95">' + how.map(function (h, i) { return '<li class="flex gap-3 items-start text-left border border-white/25 bg-white/10 backdrop-blur-sm p-4"><span class="shrink-0 w-7 h-7 rounded-full bg-sun text-ink font-bold flex items-center justify-center">' + (i + 1) + '</span><span>' + h + '</span></li>'; }).join('') + '</ol>', isL ? 'slide-lunch.jpg' : 'slide-office.jpg', isL ? 'For intimate gatherings' : 'For grand occasions'); }
+    app.innerHTML = (isL ? plainBanner('Signature Lunch', 'Individually packed lunches', 'slide-lunch.jpg')
+      : plainBanner('Catering', 'Office &middot; Corporate &middot; Meetings &middot; Events &middot; Parties &middot; Gatherings', 'slide-office.jpg')) + shopBody();
     function shopBody() { return ''+
-      '<section class="max-w-7xl mx-auto px-6 ' + (isL ? 'pt-8' : 'pt-3') + '">' + crumbs([['Home', 'home.html'], [modeName(mode)]]) + '</section>' +
-      '<section class="max-w-7xl mx-auto px-6 ' + (isL ? 'py-10' : 'pt-4 pb-10') + '"><h2 class="font-head uppercase font-semibold ' + (isL ? 'text-3xl mb-6' : 'text-2xl mb-4') + ' tracking-wide">Browse the collections</h2>' +
+      '<section class="max-w-7xl mx-auto px-6 ' + 'pt-3' + '">' + crumbs([['Home', 'home.html'], [modeName(mode)]]) + '</section>' +
+      '<section class="max-w-7xl mx-auto px-6 ' + 'pt-4 pb-10"><h2 class="font-head uppercase font-semibold ' + 'text-2xl mb-4' + ' tracking-wide">Browse the collections</h2>' +
         '<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">' + cats.map(function (c) {
           var n = items.filter(function (i) { return i.cat === c.id; }).length;
           return '<a href="category.html?c=' + c.id + '&mode=' + mode + '" class="zoom card relative block rounded-3xl overflow-hidden h-56">' +
@@ -123,7 +103,7 @@
     var q = (params.get('q') || '').trim().toLowerCase();
     if (q) {
       var res = CATALOG.items.filter(function (i) { return (i.name + ' ' + i.desc + ' ' + i.tags.join(' ') + ' ' + i.includes.join(' ')).toLowerCase().indexOf(q) !== -1; });
-      app.innerHTML = banner('bg-navy', 'Search results', res.length + ' result' + (res.length === 1 ? '' : 's') + ' for &ldquo;' + q.replace(/</g, '') + '&rdquo;') +
+      app.innerHTML = banner('Search results', res.length + ' result' + (res.length === 1 ? '' : 's') + ' for &ldquo;' + q.replace(/</g, '') + '&rdquo;') +
         '<section class="max-w-7xl mx-auto px-6 py-10">' + (res.length ? '<div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">' + res.map(function (i) { return NYC.card(i, 'catering'); }).join('') + '</div>' :
           '<p class="text-mute">Nothing matched. Try another word, or <a class="text-coral underline" href="build.html">tell us what you would like</a> and we will make it.</p>') + '</section>';
       return;
@@ -133,9 +113,9 @@
     var groups = cat.groups.filter(function (g) { return items.some(function (i) { return i.group === g[0]; }); });
     var others = CATALOG.categories.filter(function (c) { return c.id !== cat.id; });
     app.innerHTML =
-      banner('', cat.name, cat.blurb, '', CAT_BANNER[cat.id], 'A collection') +
-      '<section class="max-w-7xl mx-auto px-6 pt-8">' + crumbs([['Home', 'home.html'], [modeName(mode), modeHref(mode)], [cat.name]]) + '</section>' +
-      '<section class="max-w-7xl mx-auto px-6 py-8 grid lg:grid-cols-[260px_1fr] gap-8"><div id="side"></div><div id="results"></div></section>';
+      banner(cat.name, cat.blurb, CAT_BANNER[cat.id]) +
+      '<section class="max-w-7xl mx-auto px-6 pt-3">' + crumbs([['Home', 'home.html'], [modeName(mode), modeHref(mode)], [cat.name]]) + '</section>' +
+      '<section class="max-w-7xl mx-auto px-6 py-4 grid lg:grid-cols-[260px_1fr] gap-8"><div id="side"></div><div id="results"></div></section>';
     $('#side').innerHTML = panel(
       '<div><p class="font-head uppercase font-semibold text-xl tracking-wide mb-2">In ' + cat.name + '</p><div class="space-y-1 text-sm">' +
         groups.map(function (g) { return '<a href="#g-' + g[0] + '" class="block py-1 hover:text-coral">' + g[1] + '</a>'; }).join('') + '</div></div>' +
@@ -167,20 +147,20 @@
     var acc = function (title, body, open) { return '<details ' + (open ? 'open' : '') + ' class="group border-b-2 border-line py-4"><summary class="cursor-pointer font-head uppercase font-semibold text-xl tracking-wide flex justify-between items-center">' + title + ' <span class="text-coral text-2xl group-open:rotate-45 transition">+</span></summary><div class="mt-3 text-mute text-sm leading-relaxed">' + body + '</div></details>'; };
     var dietBody = (it.tags.length ? '<div class="flex flex-wrap gap-2 mb-3">' + it.tags.map(badge).join('') + '</div><p class="mb-3">Labels are a guide only. Please confirm with us if you have a strict dietary need.</p>' : '<p class="mb-3">This item has no dietary labels. Ask us about adjustments for your guests.</p>') + '<p>' + CATALOG.allergenNote + '</p>';
     app.innerHTML =
-      '<section class="max-w-7xl mx-auto px-6 pt-8">' + crumbs([['Home', 'home.html'], [modeName(mode), modeHref(mode)], [cat.name, 'category.html?c=' + cat.id + '&mode=' + mode], [it.name]]) + '</section>' +
-      '<section class="max-w-7xl mx-auto px-6 py-8 grid lg:grid-cols-2 gap-10">' +
-        '<div class="lg:sticky lg:top-32 self-start"><div class="rounded-3xl overflow-hidden shadow-lg bg-white aspect-square lg:aspect-[4/3]"><img src="' + it.image + '" alt="' + it.name + '" class="w-full h-full object-cover" onerror="this.onerror=null;this.src=\'images/placeholder.svg\'"></div>' +
+      '<section class="max-w-7xl mx-auto px-6 pt-3">' + crumbs([['Home', 'home.html'], [modeName(mode), modeHref(mode)], [cat.name, 'category.html?c=' + cat.id + '&mode=' + mode], [it.name]]) + '</section>' +
+      '<section class="max-w-7xl mx-auto px-6 py-4 grid lg:grid-cols-2 gap-10">' +
+        '<div class="lg:sticky lg:top-32 self-start">' + (it.image ? '<div class="rounded-3xl overflow-hidden shadow-lg bg-white aspect-square lg:aspect-[4/3]"><img src="' + it.image + '" alt="' + it.name + '" class="w-full h-full object-cover" onerror="this.onerror=null;this.src=\'images/placeholder.svg\'"></div>' : '') +
           '<div class="mt-6">' + acc('What’s included', it.includes.length ? '<ul class="list-disc pl-5 space-y-1">' + it.includes.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : 'Ask us for details.', true) +
             acc('Dietary &amp; allergens', dietBody) +
             acc('Serving guide', '<table class="w-full text-left"><tbody>' + sizes.map(function (s) { return '<tr class="border-b border-line"><td class="py-2 font-semibold text-ink">' + s.name + '</td><td class="py-2">' + (s.note || 'Ask us') + '</td></tr>'; }).join('') + '</tbody></table><p class="mt-2">Serving sizes are a guide. If your guests have big appetites, choose the next size up.</p>') +
-            acc('Good to know', '<ul class="list-disc pl-5 space-y-1"><li>Please order at least 24 hours ahead.</li><li>Delivery: 10% of your order, up to a maximum of $50. The minimum for delivery is $200. Pickup has no fee and no minimum.</li><li>' + NYC.CANCEL + '</li><li>Served fresh. Cutlery and plates can be added as an extra.</li><li>Prices, taxes and delivery are confirmed on your order.</li></ul>') + '</div></div>' +
+            acc('Good to know', '<ul class="list-disc pl-5 space-y-1"><li>Please order at least 24 hours ahead.</li><li>Delivery: order at least $200 of food. The delivery fee is 10% of your food total, and never more than $50. Pickup: any order size, with no fee.</li><li>' + NYC.CANCEL + '</li><li>Served fresh. Plates, cutlery and napkins are free: just tick the box.</li><li>Prices, taxes and delivery are confirmed on your order.</li></ul>') + '</div></div>' +
         '<form id="pf" class="space-y-7"><div><p class="label mb-2">' + cat.name + ' &nbsp;·&nbsp; ' + modeName(mode) + '</p><h1 class="font-head uppercase font-semibold text-4xl md:text-5xl tracking-wide leading-tight">' + it.name + '</h1>' +
           '<div class="mt-3 flex flex-wrap gap-2">' + it.tags.map(badge).join('') + '</div>' +
           '<p class="text-mute mt-4 text-lg">' + it.desc + '</p></div>' +
           '<div><h2 class="font-head uppercase font-semibold text-xl tracking-wide mb-3">1. Select your size</h2><div class="space-y-2" id="sizes">' +
             sizes.map(function (s, n) { return '<label class="opt"><span class="flex items-center gap-3"><input type="radio" name="size" value="' + n + '" ' + (n === 0 ? 'checked' : '') + ' class="accent-[#9C7424] w-5 h-5"><span><span class="font-medium block">' + s.name + '</span><span class="text-xs text-mute">' + s.note + '</span></span></span><span class="font-head font-semibold text-xl text-coral">' + money(s.price) + '</span></label>'; }).join('') + '</div></div>' +
           '<div class="' + (it.addons.length ? '' : 'hidden') + '"><h2 class="font-head uppercase font-semibold text-xl tracking-wide mb-3">2. Add extras <span class="text-sm text-mute normal-case tracking-normal font-sans">(optional)</span></h2><div class="space-y-2" id="addons">' +
-            it.addons.map(function (a) { var ad = CATALOG.addons[a]; return '<label class="opt"><span class="flex items-center gap-3"><input type="checkbox" value="' + a + '" class="accent-[#9C7424] w-5 h-5"><span class="font-medium">' + ad.name + '</span></span><span class="font-head font-semibold text-xl text-coral">+ ' + money(ad.price) + '</span></label>'; }).join('') + '</div></div>' +
+            it.addons.map(function (a) { var ad = CATALOG.addons[a]; return '<label class="opt"><span class="flex items-center gap-3"><input type="checkbox" value="' + a + '" class="accent-[#9C7424] w-5 h-5"><span class="font-medium">' + ad.name + '</span></span><span class="font-head font-semibold text-xl text-coral">' + (ad.price === 0 ? '' : '+ ' + money(ad.price)) + '</span></label>'; }).join('') + '</div></div>' +
           '<div><h2 class="font-head uppercase font-semibold text-xl tracking-wide mb-3">' + (it.addons.length ? '3' : '2') + '. Special requests</h2><textarea id="note" rows="3" class="field" placeholder="Dietary needs, labels with names, or anything we should know."></textarea></div>' +
           '<div class="flex flex-wrap items-center gap-4 border-t-2 border-line pt-6"><div class="flex items-center border-2 border-line rounded-full bg-white"><button type="button" id="minus" class="w-11 h-11 text-2xl font-bold" aria-label="Fewer">&minus;</button><input id="qty" type="number" min="1" value="1" class="w-14 text-center font-semibold outline-none bg-transparent" aria-label="Quantity"><button type="button" id="plus" class="w-11 h-11 text-2xl font-bold" aria-label="More">+</button></div>' +
             '<button class="btn btn-coral flex-1 min-w-[220px]" type="submit">Add to cart &nbsp;·&nbsp; <span id="lineTotal">$</span></button></div>' +
@@ -216,15 +196,15 @@
     function draw() {
       var lines = NYC.cart.get(), t = NYC.cart.totals();
       if (!lines.length) {
-        app.innerHTML = banner('bg-brand', 'Your cart', 'Nothing here yet.') +
+        app.innerHTML = banner('Your cart', 'Nothing here yet.') +
           '<section class="max-w-3xl mx-auto px-6 py-16 text-center"><p class="text-mute mb-6">Your cart is empty. Add a salad, a platter or something for breakfast to begin.</p><a href="catering.html" class="btn btn-coral">Shop Catering</a> <a href="takeout.html" class="btn btn-line">Shop Signature Lunch</a></section>';
         return;
       }
-      app.innerHTML = banner('bg-brand', 'Your cart', NYC.cart.count() + ' item' + (NYC.cart.count() === 1 ? '' : 's') + ' ready to order.') +
+      app.innerHTML = banner('Your cart', NYC.cart.count() + ' item' + (NYC.cart.count() === 1 ? '' : 's') + ' ready to order.') +
         '<section class="max-w-6xl mx-auto px-6 py-10 grid lg:grid-cols-[1fr_360px] gap-8">' +
           '<div class="space-y-4">' + lines.map(function (l) {
             var u = NYC.cart.unit(l);
-            return '<div class="bg-white rounded-2xl shadow-sm p-4 flex gap-4"><img src="' + l.image + '" alt="" class="w-24 h-24 sm:w-28 sm:h-28 rounded-xl object-cover" onerror="this.onerror=null;this.src=\'images/placeholder.svg\'">' +
+            return '<div class="bg-white rounded-2xl shadow-sm p-4 flex gap-4">' + (l.image ? '<img src="' + l.image + '" alt="" class="w-24 h-24 sm:w-28 sm:h-28 rounded-xl object-cover" onerror="this.onerror=null;this.src=\'images/placeholder.svg\'">' : '') +
               '<div class="flex-1 min-w-0"><div class="flex justify-between gap-3"><div><a href="product.html?id=' + l.id + '&mode=' + l.mode + '" class="font-head uppercase font-semibold text-lg tracking-wide hover:text-coral">' + l.name + '</a><p class="text-xs text-mute">' + (l.mode === 'lunch' ? 'Signature Lunch' : 'Catering') + ' &nbsp;·&nbsp; ' + l.size + '</p></div><p class="font-head text-xl text-coral">' + (u > 0 ? money(u * l.qty) : '$') + '</p></div>' +
               (l.addons.length ? '<p class="text-sm text-mute mt-1">+ ' + l.addons.map(function (a) { return a.name; }).join(', ') + '</p>' : '') +
               (l.note ? '<p class="text-sm text-mute mt-1 italic">&ldquo;' + l.note.replace(/</g, '') + '&rdquo;</p>' : '') +
@@ -252,7 +232,7 @@
   function checkout() {
     var lines = NYC.cart.get(), t = NYC.cart.totals(), u = NYC.user.get() || {};
     if (!lines.length) {
-      app.innerHTML = banner('bg-brand', 'Checkout', 'Your cart is empty.') + '<section class="max-w-3xl mx-auto px-6 py-16 text-center"><a href="catering.html" class="btn btn-coral">Shop Catering</a></section>'; return;
+      app.innerHTML = banner('Checkout', 'Your cart is empty.') + '<section class="max-w-3xl mx-auto px-6 py-16 text-center"><a href="catering.html" class="btn btn-coral">Shop Catering</a></section>'; return;
     }
     // 24 hours notice: find the first date that still has a time window far enough ahead
     var WINDOWS = [['7:30 am to 9:00 am', 7.5], ['9:00 am to 11:00 am', 9], ['11:00 am to 12:30 pm', 11], ['12:30 pm to 2:00 pm', 12.5], ['2:00 pm to 4:00 pm', 14]];
@@ -261,7 +241,7 @@
     var soonestHour = soonest.getHours() + soonest.getMinutes() / 60;
     if (soonestHour > WINDOWS[WINDOWS.length - 1][1]) { soonest.setDate(soonest.getDate() + 1); soonestHour = 0; }
     var tomorrow = ymd(soonest); // earliest date that can be chosen
-    app.innerHTML = banner('bg-brand', 'Checkout', 'Just a few details and your order is on its way.') +
+    app.innerHTML = banner('Checkout', 'Just a few details and your order is on its way.') +
       '<section class="max-w-6xl mx-auto px-6 pt-8"><div class="bg-sun/30 border-2 border-sun rounded-2xl px-5 py-4 text-sm"><b>Demonstration only.</b> This checkout is a practice run. No payment is taken and nothing is sent to a bank. Please do not type real card numbers.</div></section>' +
       '<section class="max-w-6xl mx-auto px-6 py-8 grid lg:grid-cols-[1fr_360px] gap-8">' +
       '<form id="cf" class="space-y-6">' +
@@ -328,7 +308,7 @@
           delivery: { method: t.method, address: t.method === 'pickup' ? '' : f.get('address'), postal: f.get('postal'), date: f.get('date'), window: f.get('window'), guests: f.get('guests'), notes: f.get('notes') },
           payment: f.get('pay') };
         NYC.orders.add(order); NYC.cart.clear();
-        app.innerHTML = banner('bg-brand', 'Thank you!', 'Your demo order has been placed.') +
+        app.innerHTML = banner('Thank you!', 'Your demo order has been placed.') +
           '<section class="max-w-3xl mx-auto px-6 py-12"><div class="bg-white rounded-3xl shadow-md p-8 text-center"><p class="label mb-1">Order number</p><p class="font-head text-4xl tracking-wide">' + order.id + '</p>' +
             '<p class="text-mute mt-4">A confirmation would be emailed to <b>' + order.contact.email + '</b>. ' + (t.method === 'pickup' ? 'Pickup at <b>5650 Yonge Street, North York' : 'Delivery to <b>' + order.delivery.address) + '</b> on <b>' + order.delivery.date + '</b>, ' + order.delivery.window + '.</p>' +
             '<p class="mt-4 text-sm bg-sun/30 border border-sun rounded-xl px-4 py-3">This was a demonstration. No payment was taken and no food has been ordered.</p>' +
@@ -344,7 +324,7 @@
       var u = NYC.user.get();
       if (u) {
         var orders = NYC.orders.get();
-        app.innerHTML = banner('bg-brand', 'Hello, ' + (u.name || 'friend'), u.email) +
+        app.innerHTML = banner('Hello, ' + (u.name || 'friend'), u.email) +
           '<section class="max-w-4xl mx-auto px-6 py-10"><div class="flex items-center justify-between mb-6"><h2 class="font-head uppercase text-3xl tracking-wide">Your orders</h2><button id="out" class="btn btn-line !py-2 !px-5">Log out</button></div>' +
           (orders.length ? orders.map(function (o) { return '<div class="bg-white rounded-2xl shadow-sm p-5 mb-4"><div class="flex flex-wrap justify-between gap-2"><b class="font-head text-xl tracking-wide">' + o.id + '</b><span class="text-sm text-mute">' + o.placed + '</span></div><p class="text-sm text-mute mt-1">' + o.lines.length + ' item' + (o.lines.length === 1 ? '' : 's') + ' &nbsp;·&nbsp; ' + (o.delivery.method === 'pickup' ? 'Pickup ' : 'Delivery ') + o.delivery.date + ' &nbsp;·&nbsp; ' + o.payment + '</p></div>'; }).join('') : '<p class="text-mute">No orders yet. <a class="text-coral underline" href="catering.html">Start shopping</a>.</p>') +
           '<p class="text-xs text-mute mt-6">This account is a demonstration and is saved only in this browser.</p></section>';
@@ -352,7 +332,7 @@
         return;
       }
       var signup = tab === 'signup';
-      app.innerHTML = banner('bg-brand', signup ? 'Create account' : 'Login', 'Keep your details and past orders in one place.') +
+      app.innerHTML = banner(signup ? 'Create account' : 'Login', 'Keep your details and past orders in one place.') +
         '<section class="max-w-md mx-auto px-6 py-12"><div class="flex mb-6 bg-white rounded-full p-1 shadow-sm"><button data-t="login" class="flex-1 py-2 rounded-full font-head uppercase tracking-wide ' + (!signup ? 'bg-coral text-white' : '') + '">Login</button><button data-t="signup" class="flex-1 py-2 rounded-full font-head uppercase tracking-wide ' + (signup ? 'bg-coral text-white' : '') + '">Create account</button></div>' +
         '<form id="lf" class="bg-white rounded-3xl shadow-md p-6 space-y-4">' + (signup ? '<label class="block"><span class="label block mb-1">Full name</span><input required name="name" class="field" autocomplete="name"></label>' : '') +
           '<label class="block"><span class="label block mb-1">Email</span><input required type="email" name="email" class="field" autocomplete="email"></label>' +

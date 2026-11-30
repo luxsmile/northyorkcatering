@@ -40,7 +40,7 @@
   NYC.card = function (it, mode) {
     var tags = it.tags.map(function (t) { return '<span class="text-[.6rem] font-semibold uppercase tracking-wider bg-mint text-branddk rounded-full px-2 py-0.5">' + t + '</span>'; }).join(' ');
     return '<a href="product.html?id=' + it.id + '&mode=' + mode + '" class="zoom card block bg-white rounded-2xl overflow-hidden shadow-sm">' +
-      '<div class="overflow-hidden aspect-square"><img src="' + it.image + '" alt="' + it.name + '" class="w-full h-full object-cover" loading="lazy" onerror="this.onerror=null;this.src=\'images/placeholder.svg\'"></div>' +
+      (it.image ? '<div class="overflow-hidden aspect-square"><img src="' + it.image + '" alt="' + it.name + '" class="w-full h-full object-cover" loading="lazy" onerror="this.onerror=null;this.src=\'images/placeholder.svg\'"></div>' : '') +
       '<div class="p-4"><h3 class="font-head uppercase font-semibold text-lg tracking-wide leading-snug">' + it.name + '</h3>' +
       '<p class="text-xs text-coral font-semibold mt-1">' + NYC.serves(it, mode) + '</p>' +
       '<p class="text-mute text-sm mt-1 line-clamp-2">' + it.desc + '</p>' +
@@ -86,7 +86,7 @@
     var t = NYC.cart.totals();
     // an item without a price yet cannot be counted, so we confirm those orders ourselves
     if (t.method === 'pickup' || NYC.cart.get().some(function (l) { return !l.sizePrice; })) return '';
-    return t.sub < DELIVERY_MIN ? 'Delivery needs a minimum order of ' + NYC.money(DELIVERY_MIN) + '. Add ' + NYC.money(DELIVERY_MIN - t.sub) + ' more, or choose pickup.' : '';
+    return t.sub < DELIVERY_MIN ? 'We deliver orders of ' + NYC.money(DELIVERY_MIN) + ' or more. Add ' + NYC.money(DELIVERY_MIN - t.sub) + ' more to your order, or choose pickup.' : '';
   };
 
   // ---------- delivery or pickup ----------
@@ -97,8 +97,8 @@
   NYC.fulfilPicker = function () {
     var cur = NYC.fulfil.get();
     return '<fieldset class="space-y-2"><legend class="label mb-1">Delivery or pickup</legend>' +
-      [['delivery', 'Delivery', '$200 minimum · fee 10%, max $50'], ['pickup', 'Pickup', 'No fee, no minimum']].map(function (o) {
-        return '<label class="opt"><span class="flex items-center gap-3"><input type="radio" name="fulfil" value="' + o[0] + '" ' + (cur === o[0] ? 'checked' : '') + ' class="accent-[#9C7424] w-5 h-5"> ' + o[1] + '</span><span class="text-xs text-mute">' + o[2] + '</span></label>';
+      [['delivery', 'Delivery', 'Orders of $200 or more. Fee: 10% of your food, never more than $50.'], ['pickup', 'Pickup', 'Any order size. No fee.']].map(function (o) {
+        return '<label class="opt"><span class="flex items-center gap-3"><input type="radio" name="fulfil" value="' + o[0] + '" ' + (cur === o[0] ? 'checked' : '') + ' class="accent-[#9C7424] w-5 h-5"> <span><span class="font-medium block">' + o[1] + '</span><span class="text-xs text-mute">' + o[2] + '</span></span></span></label>';
       }).join('') + '</fieldset>';
   };
   NYC.badge = function () {
