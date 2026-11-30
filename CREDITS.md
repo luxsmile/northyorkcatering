@@ -36,3 +36,4 @@ They are placeholders and should be replaced with North York Catering's own food
 - images/banner-drinks-hot.jpg: https://images.unsplash.com/photo-1742569737446-a7406e362998
 - images/item-basil-lemonade.jpg: https://images.unsplash.com/photo-1595864816539-b186b403f06b
 - images/item-chicken-avocado-v3.jpg: https://cdn.pixabay.com/photo/2018/03/29/20/05/food-3273532_1280.jpg (Pixabay free licence)
+- images/item-pastries-v2.jpg: https://images.unsplash.com/photo-1515823662972-da6a2e4d3002
