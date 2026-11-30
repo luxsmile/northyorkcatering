@@ -6,7 +6,6 @@ They are placeholders and should be replaced with North York Catering's own food
 ## Menu item photos added 29 Nov 2026 (Unsplash)
 - images/item-egg-salad-wrap.jpg: https://images.unsplash.com/photo-1626700051175-6818013e1d4f
 - images/item-chicken-salad-wrap.jpg: https://images.unsplash.com/photo-1666819615040-eff5e52c778a
-- images/item-bacon-cheese-croissant.jpg: https://images.unsplash.com/photo-1639088705893-e2fe5972a343
 - images/item-salmon-danish.jpg: https://images.unsplash.com/photo-1676798088371-858393f11f88
 - images/item-coleslaw.jpg: https://images.unsplash.com/photo-1573403707491-38a4ea19edc1
 - images/item-spicy-chicken.jpg: https://images.unsplash.com/photo-1700768400970-428c50bffc11
@@ -45,3 +44,4 @@ They are placeholders and should be replaced with North York Catering's own food
 - images/item-ham-muffin.jpg: https://www.pexels.com/photo/12261092/
 - images/item-spinach-croissant-v2.jpg: https://www.pexels.com/photo/27426626/
 - images/item-cheese-croissant-v2.jpg: https://www.pexels.com/photo/29215602/
+- images/item-bacon-cheese-croissant-v2.jpg: https://images.unsplash.com/photo-1771285119308-c1222ed84022
