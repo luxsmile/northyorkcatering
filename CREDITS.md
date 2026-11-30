@@ -40,7 +40,7 @@ They are placeholders and should be replaced with North York Catering's own food
 - images/item-pastries-v3.jpg: https://images.unsplash.com/photo-1652914407211-ff710f91b732
 - images/item-quiche-v3.jpg: https://images.unsplash.com/photo-1608855238293-a8853e7f7c98
 - images/item-house-juice.jpg: https://images.unsplash.com/photo-1767065703276-8b0daa52a531
-- images/item-ham-cheese-croissant.jpg: https://images.unsplash.com/photo-1695304777030-167556e5ecf3
 - images/item-potato-egg.jpg: https://www.pexels.com/photo/39470258/
 - images/item-water-v2.jpg: https://www.pexels.com/photo/1540235/
 - images/item-pop-v3.jpg: cans cut out of https://images.unsplash.com/photo-1761281137117-42da05306117 and set on a white backdrop
+- images/item-ham-cheese-croissant-v3.jpg: https://www.pexels.com/photo/13803804/
