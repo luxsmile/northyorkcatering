@@ -7,7 +7,6 @@ They are placeholders and should be replaced with North York Catering's own food
 - images/item-egg-salad-wrap.jpg: https://images.unsplash.com/photo-1626700051175-6818013e1d4f
 - images/item-chicken-salad-wrap.jpg: https://images.unsplash.com/photo-1666819615040-eff5e52c778a
 - images/item-bacon-cheese-croissant.jpg: https://images.unsplash.com/photo-1639088705893-e2fe5972a343
-- images/item-spinach-croissant.jpg: https://images.unsplash.com/photo-1560016326-f0631999d9a4
 - images/item-cheese-croissant.jpg: https://images.unsplash.com/photo-1639667851375-49c6c8c04b1c
 - images/item-salmon-danish.jpg: https://images.unsplash.com/photo-1676798088371-858393f11f88
 - images/item-coleslaw.jpg: https://images.unsplash.com/photo-1573403707491-38a4ea19edc1
@@ -45,3 +44,4 @@ They are placeholders and should be replaced with North York Catering's own food
 - images/item-pop-v3.jpg: cans cut out of https://images.unsplash.com/photo-1761281137117-42da05306117 and set on a white backdrop
 - images/item-ham-cheese-croissant-v3.jpg: https://www.pexels.com/photo/13803804/
 - images/item-ham-muffin.jpg: https://www.pexels.com/photo/12261092/
+- images/item-spinach-croissant-v2.jpg: https://www.pexels.com/photo/27426626/
