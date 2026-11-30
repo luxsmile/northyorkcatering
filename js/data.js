@@ -81,7 +81,7 @@ const ITEMS = [
   // ---- Breakfast ----
   item('egg-salad-wrap', 'Egg Salad Wrap', 'breakfast', 'sandwiches', 'item-egg-salad-wrap.jpg', 'Creamy egg salad rolled in a soft wrap.', { sizes: each(9.99), diet: ['vegetarian'], addons: ['cutlery'] }),
   item('ham-muffin', 'Ham English Muffin', 'breakfast', 'sandwiches', 'breakfast.jpg', 'Ham on a toasted English muffin.', { sizes: each(7.99), addons: ['cutlery'] }),
-  item('ham-cheese-croissant', 'Ham & Cheese Omelette Croissant', 'breakfast', 'sandwiches', 'croissant.jpg', 'Ham and cheese omelette on a butter croissant.', { sizes: each(9.99), popular: true, addons: ['cutlery'] }),
+  item('ham-cheese-croissant', 'Ham & Cheese Omelette Croissant', 'breakfast', 'sandwiches', 'item-ham-cheese-croissant.jpg', 'Ham and cheese omelette on a butter croissant.', { sizes: each(9.99), popular: true, addons: ['cutlery'] }),
   item('bacon-cheese-croissant', 'Bacon & Cheese Omelette Croissant', 'breakfast', 'sandwiches', 'item-bacon-cheese-croissant.jpg', 'Bacon and cheese omelette on a butter croissant.', { sizes: each(9.99), addons: ['cutlery'] }),
   item('spinach-croissant', 'Spinach Omelette Croissant', 'breakfast', 'sandwiches', 'item-spinach-croissant.jpg', 'Spinach omelette on a butter croissant.', { sizes: each(9.99), diet: ['vegetarian'], addons: ['cutlery'] }),
   item('cheese-croissant', 'Cheese Omelette Croissant', 'breakfast', 'sandwiches', 'item-cheese-croissant.jpg', 'Cheese omelette on a butter croissant.', { sizes: each(9.99), diet: ['vegetarian'], addons: ['cutlery'] }),
@@ -139,7 +139,7 @@ const ITEMS = [
   item('coffee-carafe', 'Carafe of Coffee', 'drinks', 'hotd', 'hotdrinks.jpg', 'A carafe of fresh coffee.', { sizes: one('Carafe', '', 25.99), addons: [] }),
   item('tea-carafe', 'Carafe of Tea', 'drinks', 'hotd', 'item-tea-carafe.jpg', 'A carafe of tea.', { sizes: one('Carafe', '', 27.99), addons: [] }),
   item('coffee-thermos', 'Catering Coffee Thermos', 'drinks', 'hotd', 'item-coffee-thermos.jpg', 'Coffee in a catering thermos for groups of 20 or more.', { sizes: one('Per person', 'Minimum 20 people', 3.50, 20), addons: [] }),
-  item('juice', 'Bottled Juice', 'drinks', 'cold', 'item-juice.jpg', 'Juice by the bottle.', { sizes: bottle(3.50), addons: [] }),
+  item('juice', 'House Blend Juice', 'drinks', 'cold', 'item-house-juice.jpg', 'Our house blend juices in different flavours.', { sizes: bottle(3.50), addons: [] }),
   item('water', 'Bottled Water', 'drinks', 'cold', 'item-water.jpg', 'Water by the bottle.', { sizes: bottle(2.49), addons: [] }),
   item('pop', 'Bottled Pop', 'drinks', 'cold', 'item-pop-v2.jpg', 'Pop by the bottle.', { sizes: bottle(2.49), addons: [] }),
   item('lemonade', 'Basil Lemonade', 'drinks', 'cold', 'item-basil-lemonade.jpg', 'Fresh basil lemonade, priced per person.', { sizes: perPerson(3.99), addons: [] })

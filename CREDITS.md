@@ -23,7 +23,6 @@ They are placeholders and should be replaced with North York Catering's own food
 - images/item-pasta-tortellini.jpg: https://images.unsplash.com/photo-1628885405379-5d58de03edb0
 - images/item-tea-carafe.jpg: https://images.unsplash.com/photo-1766232574096-4c4380105cc7
 - images/item-coffee-thermos.jpg: https://images.unsplash.com/photo-1769812343266-323d6b508f24
-- images/item-juice.jpg: https://images.unsplash.com/photo-1613637069737-2cce919a4ab7
 - images/item-water.jpg: https://images.unsplash.com/photo-1616118132534-381148898bb4
 
 - images/banner-locations-toronto.jpg: https://images.unsplash.com/photo-1543962226-818f4301073f
@@ -42,3 +41,5 @@ They are placeholders and should be replaced with North York Catering's own food
 - images/item-pastries-v3.jpg: https://images.unsplash.com/photo-1652914407211-ff710f91b732
 - images/item-quiche-v3.jpg: https://images.unsplash.com/photo-1608855238293-a8853e7f7c98
 - images/item-pop-v2.jpg: https://images.unsplash.com/photo-1527960471264-932f39eb5846
+- images/item-house-juice.jpg: https://images.unsplash.com/photo-1767065703276-8b0daa52a531
+- images/item-ham-cheese-croissant.jpg: https://images.unsplash.com/photo-1695304777030-167556e5ecf3
