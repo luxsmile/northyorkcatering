@@ -54,3 +54,6 @@ details summary::-webkit-details-marker { display: none; }
 @keyframes pageIn { from { opacity: 0; } to { opacity: 1; } }
 body { animation: pageIn .5s ease; }
 @media (prefers-reduced-motion: reduce) { body { animation: none; } }
+
+/* Wide screens: the left-hand menu scrolls on its own, without moving the page */
+@media (min-width: 1024px) { .side-scroll { max-height: calc(100vh - 9rem); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; } }

@@ -52,7 +52,7 @@
       }).join('') + '</div></fieldset>';
   }
   function panel(inner) {
-    return '<aside class="lg:sticky lg:top-32 self-start"><details id="fpanel" open class="bg-white rounded-3xl shadow-sm p-5"><summary class="cursor-pointer font-head uppercase font-semibold text-2xl tracking-wide flex justify-between items-center">Filters <span class="text-coral text-sm font-sans font-medium normal-case tracking-normal lg:hidden">Show / hide</span></summary><div class="mt-4 space-y-6">' + inner + '<button type="button" id="clear" class="text-sm text-coral underline">Clear all filters</button></div></details></aside>';
+    return '<aside class="side-scroll lg:sticky lg:top-32 self-start"><details id="fpanel" open class="bg-white rounded-3xl shadow-sm p-5"><summary class="cursor-pointer font-head uppercase font-semibold text-2xl tracking-wide flex justify-between items-center">Filters <span class="text-coral text-sm font-sans font-medium normal-case tracking-normal lg:hidden">Show / hide</span></summary><div class="mt-4 space-y-6">' + inner + '<button type="button" id="clear" class="text-sm text-coral underline">Clear all filters</button></div></details></aside>';
   }
   function collapseOnPhones() { var d = document.getElementById('fpanel'); if (d && window.innerWidth < 1024) d.removeAttribute('open'); }
   function count(n) { return n + ' item' + (n === 1 ? '' : 's'); }
