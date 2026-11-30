@@ -98,7 +98,7 @@ const ITEMS = [
   item('pizza-salad', 'Pizza Salad', 'salads', 'signature', 'sal-caprese.jpg', 'Our pizza salad.', { sizes: SALAD, addons: ['chicken', 'salmonadd', 'dressing', 'cutlery'] }),
   item('thai-salad', 'Thai Salad', 'salads', 'signature', 'sal-rainbow.jpg', 'Our Thai salad.', { sizes: SALAD, addons: ['chicken', 'salmonadd', 'dressing', 'cutlery'] }),
   item('coleslaw', 'Coleslaw Salad', 'salads', 'signature', 'item-coleslaw.jpg', 'Crisp, creamy coleslaw.', { sizes: SALAD, addons: ['chicken', 'salmonadd', 'dressing', 'cutlery'] }),
-  item('potato-egg', 'Potato & Egg Salad', 'salads', 'signature', 'sal-cobb.jpg', 'A hearty potato and egg salad.', { sizes: SALAD, addons: ['chicken', 'salmonadd', 'dressing', 'cutlery'] }),
+  item('potato-egg', 'Potato & Egg Salad', 'salads', 'signature', 'item-potato-egg.jpg', 'A hearty potato and egg salad.', { sizes: SALAD, addons: ['chicken', 'salmonadd', 'dressing', 'cutlery'] }),
 
   // ---- Sandwiches and wraps ----
   item('chicken-pesto', 'Chicken Pesto Sandwich', 'sandwiches', 'sand', 'sandwiches.jpg', 'Freshly prepared and ready to enjoy.', { sizes: each(13.99), popular: true, addons: ['cutlery'] }),

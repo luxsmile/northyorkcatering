@@ -43,3 +43,4 @@ They are placeholders and should be replaced with North York Catering's own food
 - images/item-pop-v2.jpg: https://images.unsplash.com/photo-1527960471264-932f39eb5846
 - images/item-house-juice.jpg: https://images.unsplash.com/photo-1767065703276-8b0daa52a531
 - images/item-ham-cheese-croissant.jpg: https://images.unsplash.com/photo-1695304777030-167556e5ecf3
+- images/item-potato-egg.jpg: https://www.pexels.com/photo/39470258/
