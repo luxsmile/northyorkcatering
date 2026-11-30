@@ -72,14 +72,10 @@
     app.innerHTML =
       banner('Build Your Menu', 'Choose what you would like, dish by dish. Your menu, entirely your way.', 'slide-meze.jpg') +
       '<section class="max-w-7xl mx-auto px-6 pt-3">' + crumbs([['Home', 'home.html'], ['Build Your Menu']]) + '</section>' +
-      '<section class="max-w-7xl mx-auto px-6 py-12">' +
-        '<div class="grid md:grid-cols-3 gap-6 text-center mb-14">' +
-          [['1', 'Choose your occasion', 'Breakfast, lunch, a celebration, or the full menu.'], ['2', 'Pick your dishes', 'Go step by step and choose exactly what you want, in the size you want.'], ['3', 'Order it', 'Add your menu to the cart and check out. We prepare it fresh and deliver.']].map(function (s) {
-            return '<div><p class="mx-auto w-14 h-14 rounded-full bg-ink text-white font-head font-semibold text-3xl flex items-center justify-center">' + s[0] + '</p><h2 class="font-head uppercase font-semibold text-2xl tracking-wide mt-3">' + s[1] + '</h2><p class="text-mute text-sm mt-1">' + s[2] + '</p></div>';
-          }).join('') + '</div>' +
+      '<section class="max-w-7xl mx-auto px-6 pt-4 pb-12">' +
         '<div class="grid sm:grid-cols-2 gap-6">' + order.map(function (k) {
           var b = BUILDERS[k], n = stepsFor(b).length;
-          return '<a href="' + b.file + '" class="zoom card relative block overflow-hidden h-72 sm:h-80 bg-ink">' +
+          return '<a href="' + b.file + '" class="zoom card relative block overflow-hidden h-60 bg-ink">' +
             '<img src="images/' + b.image + '" alt="" class="absolute inset-0 w-full h-full object-cover" loading="lazy"><div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/10"></div>' +
             '<div class="pointer-events-none absolute inset-3 border border-sun/50"></div>' +
             '<div class="absolute bottom-0 p-8 text-white"><p class="label !text-sun mb-2">' + n + ' steps</p><h3 class="font-head uppercase font-semibold text-3xl md:text-4xl tracking-wide">' + b.title + '</h3><p class="text-white/85 text-sm mt-2 max-w-md">' + b.blurb + '</p><span class="inline-block mt-4 text-xs uppercase tracking-[.2em] font-semibold border-b border-sun pb-1">Start building &rarr;</span></div></a>';
