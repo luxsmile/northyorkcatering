@@ -51,7 +51,17 @@
 
   // ---------- cart ----------
   NYC.cart = {
-    get: function () { return read(KEYS.cart, []); },
+    // A saved cart can be older than the menu: keep only what is still sold, at today's prices.
+    get: function () {
+      return read(KEYS.cart, []).filter(function (l) {
+        var it = NYC.item(l.id); if (!it) return false;
+        var size = NYC.sizesFor(it, l.mode).filter(function (s) { return s.name === l.size; })[0]; if (!size) return false;
+        l.sizePrice = size.price;
+        l.addons = (l.addons || []).filter(function (a) { return CATALOG.addons[a.id]; });
+        l.addons.forEach(function (a) { a.price = CATALOG.addons[a.id].price; });
+        return true;
+      });
+    },
     set: function (c) { write(KEYS.cart, c); NYC.badge(); },
     add: function (line) {
       var c = NYC.cart.get();
