@@ -1174,8 +1174,8 @@
    "name": "Basil Lemonade",
    "sizes": [
     {
-     "name": "Per person",
-     "price": 3.99,
+     "name": "Carafe",
+     "price": 36.0,
      "kind": "group",
      "min": 1
     }
