@@ -11,10 +11,10 @@
 const SITE = 'https://northyorkcatering.com';
 const ALLOWED = [SITE, 'https://www.northyorkcatering.com'];
 const SQUARE_VERSION = '2025-01-23';
-// 15-minute windows from 7:30 am to 4:00 pm, written the same way as on the checkout page
+// 15-minute windows from 7:00 am to 6:30 pm, written the same way as on the checkout page
 const clock = (m) => (Math.floor(m / 60) % 12 || 12) + ':' + String(m % 60).padStart(2, '0') + (m < 720 ? ' am' : ' pm');
 const WINDOWS = {};
-for (let m = 450; m < 960; m += 15) WINDOWS[clock(m) + ' to ' + clock(m + 15)] = [Math.floor(m / 60), m % 60];
+for (let m = 420; m < 1110; m += 15) WINDOWS[clock(m) + ' to ' + clock(m + 15)] = [Math.floor(m / 60), m % 60];
 
 class Refuse extends Error {} // a message that is safe to show the customer
 
