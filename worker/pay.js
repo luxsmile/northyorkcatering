@@ -59,7 +59,8 @@ export function buildOrder(body, prices, now) {
       if (!item.addons.includes(id)) throw new Refuse('Please choose the extras for ' + item.name + ' again.');
       const extra = prices.addons[id];
       if (typeof extra.price !== 'number') throw new Refuse(extra.name + ' does not have a price online yet. Please call us to order it.');
-      unit += cents(extra.price);
+      const people = extra.perPerson ? Number((/ for (\d+)/.exec(size.name) || [0, 1])[1]) : 1;
+      unit += cents(extra.price) * people;
       return extra.name;
     });
     subtotal += unit * qty;

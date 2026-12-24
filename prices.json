@@ -7,19 +7,23 @@
  "addons": {
   "chicken": {
    "name": "Add grilled chicken",
-   "price": null
+   "price": 3.99,
+   "perPerson": true
   },
   "salmonadd": {
    "name": "Add grilled salmon",
-   "price": null
+   "price": null,
+   "perPerson": false
   },
   "dressing": {
    "name": "Extra dressing on the side",
-   "price": 19.99
+   "price": 19.99,
+   "perPerson": false
   },
   "cutlery": {
    "name": "Plates, cutlery and napkins (free)",
-   "price": 0.0
+   "price": 0.0,
+   "perPerson": false
   }
  },
  "items": {

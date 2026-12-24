@@ -43,8 +43,8 @@ named = {'SALAD': [size(m[1], m[2], num(m[3]), m[4] or 'group')
                    for m in re.finditer(r'size\(' + STR + r',\s*' + STR + r",\s*(null|[\d.]+)(?:,\s*'(\w+)')?\)", salad)]}
 named['PASTA'] = parse_sizes(re.search(r'const PASTA = (.*?);', data)[1])
 
-addons = {m[1]: {'name': m[2], 'price': num(m[3])}
-          for m in re.finditer(r'^\s*(\w+):\s*\{ name: ' + STR + r',\s*price: (null|[\d.]+) \}', data, re.M)}
+addons = {m[1]: {'name': m[2], 'price': num(m[3]), 'perPerson': bool(m[4])}
+          for m in re.finditer(r'^\s*(\w+):\s*\{ name: ' + STR + r',\s*price: (null|[\d.]+)(, perPerson: true)? \}', data, re.M)}
 
 items = {}
 lines = [l for l in data.splitlines() if l.startswith("  item('")]

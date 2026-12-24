@@ -49,6 +49,12 @@
       '<span class="text-[.68rem] uppercase tracking-[.15em] font-semibold text-ink">Choose &rsaquo;</span></p></div></a>';
   };
 
+  // Some extras are priced per person: a bowl for 10 costs ten times as much as one container.
+  NYC.addonPrice = function (id, sizeName) {
+    var a = CATALOG.addons[id], m = / for (\d+)/.exec(sizeName);
+    return a.price !== null && a.perPerson ? Math.round(a.price * (m ? +m[1] : 1) * 100) / 100 : a.price;
+  };
+
   // ---------- cart ----------
   NYC.cart = {
     // A saved cart can be older than the menu: keep only what is still sold, at today's prices.
@@ -58,7 +64,7 @@
         var size = NYC.sizesFor(it, l.mode).filter(function (s) { return s.name === l.size; })[0]; if (!size) return false;
         l.sizePrice = size.price;
         l.addons = (l.addons || []).filter(function (a) { return CATALOG.addons[a.id]; });
-        l.addons.forEach(function (a) { a.price = CATALOG.addons[a.id].price; });
+        l.addons.forEach(function (a) { a.price = NYC.addonPrice(a.id, l.size); });
         return true;
       });
     },

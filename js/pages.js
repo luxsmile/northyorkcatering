@@ -174,7 +174,7 @@
           '<div><h2 class="font-head uppercase font-semibold text-xl tracking-wide mb-3">1. Select your size</h2><div class="space-y-2" id="sizes">' +
             sizes.map(function (s, n) { return '<label class="opt"><span class="flex items-center gap-3"><input type="radio" name="size" value="' + n + '" ' + (n === 0 ? 'checked' : '') + ' class="accent-[#9C7424] w-5 h-5"><span><span class="font-medium block">' + s.name + '</span><span class="text-xs text-mute">' + s.note + '</span></span></span><span class="font-head font-semibold text-xl text-coral">' + money(s.price) + '</span></label>'; }).join('') + '</div></div>' +
           '<div class="' + (it.addons.length ? '' : 'hidden') + '"><h2 class="font-head uppercase font-semibold text-xl tracking-wide mb-3">2. Add extras <span class="text-sm text-mute normal-case tracking-normal font-sans">(optional)</span></h2><div class="space-y-2" id="addons">' +
-            it.addons.map(function (a) { var ad = CATALOG.addons[a]; return '<label class="opt"><span class="flex items-center gap-3"><input type="checkbox" value="' + a + '" class="accent-[#9C7424] w-5 h-5"><span class="font-medium">' + ad.name + '</span></span><span class="font-head font-semibold text-xl text-coral">' + (ad.price === 0 ? '' : '+ ' + money(ad.price)) + '</span></label>'; }).join('') + '</div></div>' +
+            it.addons.map(function (a) { var ad = CATALOG.addons[a]; return '<label class="opt"><span class="flex items-center gap-3"><input type="checkbox" value="' + a + '" class="accent-[#9C7424] w-5 h-5"><span class="font-medium">' + ad.name + '</span></span><span data-extra="' + a + '" class="font-head font-semibold text-xl text-coral">' + (ad.price === 0 ? '' : '+ ' + money(ad.price)) + '</span></label>'; }).join('') + '</div></div>' +
           '<div><h2 class="font-head uppercase font-semibold text-xl tracking-wide mb-3">' + (it.addons.length ? '3' : '2') + '. Special requests</h2><textarea id="note" rows="3" class="field" placeholder="Dietary needs, labels with names, or anything we should know."></textarea></div>' +
           '<div class="flex flex-wrap items-center gap-4 border-t-2 border-line pt-6"><div class="flex items-center border-2 border-line rounded-full bg-white"><button type="button" id="minus" class="w-11 h-11 text-2xl font-bold" aria-label="Fewer">&minus;</button><input id="qty" type="number" min="1" value="1" class="w-14 text-center font-semibold outline-none bg-transparent" aria-label="Quantity"><button type="button" id="plus" class="w-11 h-11 text-2xl font-bold" aria-label="More">+</button></div>' +
             '<button class="btn btn-coral flex-1 min-w-[220px]" type="submit">Add to cart &nbsp;·&nbsp; <span id="lineTotal">$</span></button></div>' +
@@ -187,7 +187,8 @@
 
     function calc() {
       var s = sizes[+($('input[name=size]:checked').value)];
-      var adds = Array.prototype.map.call(document.querySelectorAll('#addons input:checked'), function (x) { var a = CATALOG.addons[x.value]; return { id: x.value, name: a.name, price: a.price }; });
+      var adds = Array.prototype.map.call(document.querySelectorAll('#addons input:checked'), function (x) { var a = CATALOG.addons[x.value]; return { id: x.value, name: a.name, price: NYC.addonPrice(x.value, s.name) }; });
+      document.querySelectorAll('[data-extra]').forEach(function (el) { var p = NYC.addonPrice(el.dataset.extra, s.name); el.textContent = p === 0 ? '' : '+ ' + money(p); });
       var q = Math.max(s.min, parseInt($('#qty').value, 10) || s.min);
       var unit = (s.price || 0) + adds.reduce(function (n, a) { return n + (a.price || 0); }, 0);
       $('#lineTotal').textContent = unit > 0 ? money(unit * q) : '$';

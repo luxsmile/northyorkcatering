@@ -42,7 +42,7 @@ const ALLERGEN_NOTE = 'Our food is prepared in a kitchen that also handles commo
 
 // Extras guests can add to an order.
 const ADDONS = {
-  chicken:   { name: 'Add grilled chicken',         price: null },
+  chicken:   { name: 'Add grilled chicken',         price: 3.99, perPerson: true },
   salmonadd: { name: 'Add grilled salmon',          price: null },
   dressing:  { name: 'Extra dressing on the side',  price: 19.99 },
   cutlery:   { name: 'Plates, cutlery and napkins (free)', price: 0 }
