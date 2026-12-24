@@ -921,7 +921,7 @@
    "sizes": [
     {
      "name": "Tray",
-     "price": 99.99,
+     "price": 149.9,
      "kind": "group",
      "min": 1
     }
@@ -949,7 +949,7 @@
    "sizes": [
     {
      "name": "Tray",
-     "price": 99.99,
+     "price": 59.9,
      "kind": "group",
      "min": 1
     }
@@ -991,7 +991,7 @@
    "sizes": [
     {
      "name": "Per person",
-     "price": null,
+     "price": 14.99,
      "kind": "group",
      "min": 1
     }

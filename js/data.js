@@ -122,12 +122,12 @@ const ITEMS = [
   item('pasta-tortellini', 'Tortellini', 'hot', 'pasta', 'item-pasta-tortellini.jpg', 'A tray of tortellini that serves 10 people.', { sizes: PASTA, addons: ['cutlery'] }),
   item('lasagna', 'Lasagna', 'hot', 'pasta', 'lasagna.jpg', 'A tray of lasagna that serves 10 people.', { sizes: PASTA, popular: true, addons: ['cutlery'] }),
   item('mac-cheese', 'Mac & Cheese', 'hot', 'pasta', 'item-mac-cheese.jpg', 'A tray of mac and cheese that serves 10 people.', { sizes: PASTA, diet: ['vegetarian'], addons: ['cutlery'] }),
-  item('chicken-parm', 'Chicken Parmigiana', 'hot', 'italian', 'item-chicken-parm.jpg', 'A tray of breaded chicken baked with tomato sauce and cheese. Serves 10 people.', { sizes: PASTA, addons: ['cutlery'] }),
-  item('quiche', 'Quiche', 'hot', 'french', 'item-quiche-v3.jpg', 'Quiche for 10 people.', { sizes: PASTA, addons: ['cutlery'] }),
-  item('falafel', 'Falafel Platter', 'hot', 'med', 'item-falafel.jpg', 'A platter of falafel with sides. Serves 10 people.', { sizes: PASTA, addons: ['cutlery'] }),
+  item('chicken-parm', 'Chicken Parmigiana', 'hot', 'italian', 'item-chicken-parm.jpg', 'A tray of breaded chicken baked with tomato sauce and cheese. Serves 10 people.', { sizes: one('Tray', 'Serves 10 people', 149.90), addons: ['cutlery'] }),
+  item('quiche', 'Quiche', 'hot', 'french', 'item-quiche-v3.jpg', 'Quiche for 10 people.', { sizes: one('Tray', 'Serves 10 people', 99.99), addons: ['cutlery'] }),
+  item('falafel', 'Falafel Platter', 'hot', 'med', 'item-falafel.jpg', 'A platter of falafel with sides. Serves 10 people.', { sizes: one('Tray', 'Serves 10 people', 59.90), addons: ['cutlery'] }),
   item('pizza', 'Party-Size Pizza', 'hot', 'party', 'pizza.jpg', 'A party-size pizza, made for sharing.', { sizes: one('Party size', '', 40), popular: true, addons: ['cutlery'] }),
   item('wings', 'Tray of Wings', 'hot', 'party', 'wings.jpg', 'A tray of wings that serves 10 people.', { sizes: one('Tray', 'Serves 10 people', 49.99), popular: true, addons: ['cutlery'] }),
-  item('burgers', 'Burgers & Fries', 'hot', 'party', 'burgers.jpg', 'Juicy burgers with all the toppings, served with fries.', { sizes: perPerson(null), popular: true, addons: ['cutlery'], includes: ['Burgers with toppings', 'Fries'] }),
+  item('burgers', 'Burgers & Fries', 'hot', 'party', 'burgers.jpg', 'Juicy burgers with all the toppings, served with fries.', { sizes: perPerson(14.99), popular: true, addons: ['cutlery'], includes: ['Burgers with toppings', 'Fries'] }),
 
   // ---- Platters ----
   item('cheese', 'Fine Cheese Platter', 'platters', 'cheese', 'cheese.jpg', 'A selection of fine cheeses, beautifully arranged.', { sizes: perPerson(6.99), popular: true, addons: ['cutlery'] }),
