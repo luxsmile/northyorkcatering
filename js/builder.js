@@ -17,7 +17,7 @@
       blurb: 'Omelette croissants, wraps, bagels, pastries and fresh coffee for early meetings. Choose every part of your morning.',
       steps: [
         { name: 'Something savoury', desc: 'Breakfast sandwiches, croissants and wraps.', items: ['egg-salad-wrap', 'ham-muffin', 'ham-cheese-croissant', 'bacon-cheese-croissant', 'spinach-croissant', 'cheese-croissant', 'salmon-danish'] },
-        { name: 'Bagels and bakery', desc: 'Fresh bagels and pastries.', items: ['bagel-box', 'pastry-box', 'parfait'] },
+        { name: 'Bagels and bakery', desc: 'Fresh bagels and pastries.', items: ['bagel-box', 'pastry-box', 'parfait', 'fruit-cup'] },
         { name: 'Fresh fruit', desc: 'Fruit platter.', items: ['fruit-p'] },
         { name: 'Drinks', desc: 'Coffee, tea, juice and more.', items: ['coffee-carafe', 'tea-carafe', 'coffee-thermos', 'juice', 'water', 'pop', 'lemonade'] }
       ]

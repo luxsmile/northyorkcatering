@@ -89,6 +89,7 @@ const ITEMS = [
   item('bagel-box', 'Assorted Bagels', 'breakfast', 'bakery', 'bagels.jpg', 'Assorted bagels with butter, cream cheese and jam on the side.', { sizes: each(4.99), diet: ['vegetarian'], popular: true, addons: ['cutlery'], includes: ['Assorted bagels', 'Butter, cream cheese and jam on the side'] }),
   item('pastry-box', 'Assorted Fresh-Baked Pastries', 'breakfast', 'bakery', 'item-pastries-v3.jpg', 'Croissants, raisin and cinnamon roll danishes, and savoury bistro muffins.', { sizes: each(4.99), popular: true, addons: ['cutlery'], includes: ['Croissants', 'Raisin and cinnamon roll danishes', 'Savoury bistro muffins'] }),
   item('parfait', 'Yogurt Parfait', 'breakfast', 'bakery', 'item-parfait.jpg', 'Berries at the bottom, topped with yogurt and granola, in a clear cup.', { sizes: each(5.49), diet: ['vegetarian'], addons: ['cutlery'] }),
+  item('fruit-cup', 'Fruit Cup', 'breakfast', 'bakery', 'item-fruit-cup.jpg', 'Fresh fruit in a clear cup.', { sizes: each(5.49), diet: ['vegan', 'gluten-free', 'dairy-free'], addons: ['cutlery'] }),
 
   // ---- Salads (individual container, or a bowl for 10, 15 or 20) ----
   item('caesar', 'Classic Caesar Salad', 'salads', 'classic', 'sal-caesar.jpg', 'Crisp romaine, crunchy croutons, parmesan and creamy dressing.', { sizes: SALAD, popular: true, addons: ['chicken', 'salmonadd', 'dressing', 'cutlery'] }),
