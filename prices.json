@@ -453,6 +453,47 @@
     "cutlery"
    ]
   },
+  "kale-tomato": {
+   "name": "Kale Tomato Salad",
+   "sizes": [
+    {
+     "name": "Individual container",
+     "price": 5.99,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Salad bowl for 10",
+     "price": 59.9,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Salad bowl for 15",
+     "price": 89.99,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Salad bowl for 20",
+     "price": 115.99,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Individual container",
+     "price": 5.99,
+     "kind": "single",
+     "min": 1
+    }
+   ],
+   "addons": [
+    "chicken",
+    "salmonadd",
+    "dressing",
+    "cutlery"
+   ]
+  },
   "pasta-pesto-salad": {
    "name": "Pasta, Kale & Pesto Salad",
    "sizes": [

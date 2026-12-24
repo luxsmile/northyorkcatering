@@ -48,3 +48,4 @@ They are placeholders and should be replaced with North York Catering's own food
 - images/item-juice-bottle-v2.jpg: https://www.pexels.com/photo/5946781/
 - images/sal-beet-goat.jpg: https://www.pexels.com/photo/10165790/
 - images/sal-lentil.jpg: https://www.pexels.com/photo/35763746/
+- images/sal-kale-tomato.jpg: https://www.pexels.com/photo/6671871/
