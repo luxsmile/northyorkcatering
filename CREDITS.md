@@ -11,7 +11,6 @@ They are placeholders and should be replaced with North York Catering's own food
 - images/item-ham-brie.jpg: https://images.unsplash.com/photo-1741414203946-9d8e45350f04
 - images/item-chicken-avocado.jpg: https://images.unsplash.com/photo-1712746784291-e29d5d2694d4
 - images/item-chicken-bacon.jpg: https://images.unsplash.com/photo-1676300184084-de35d56a9a70
-- images/item-tuna-salad-sandwich.jpg: https://images.unsplash.com/photo-1540713434306-58505cf1b6fc
 - images/item-beef-pepper.jpg: https://images.unsplash.com/photo-1614746526977-fac370353ae8
 - images/item-tomato-bocconcini.jpg: https://images.unsplash.com/photo-1539252554453-80ab65ce3586
 - images/item-cajun-chicken-v3.jpg: https://www.pexels.com/photo/7596517/ (cropped)
@@ -51,3 +50,4 @@ They are placeholders and should be replaced with North York Catering's own food
 - images/item-spicy-chicken-v2.jpg: https://www.pexels.com/photo/8946505/
 - images/item-turkey-swiss-v2.jpg: https://www.pexels.com/photo/17498983/
 - images/item-chicken-bacon-v2.jpg: https://www.pexels.com/photo/4117205/ (cropped and straightened)
+- images/item-tuna-v2.jpg: https://www.pexels.com/photo/30301904/ (cropped and straightened)
