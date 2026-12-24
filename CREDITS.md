@@ -16,7 +16,7 @@ They are placeholders and should be replaced with North York Catering's own food
 - images/item-tuna-salad-sandwich.jpg: https://images.unsplash.com/photo-1540713434306-58505cf1b6fc
 - images/item-beef-pepper.jpg: https://images.unsplash.com/photo-1614746526977-fac370353ae8
 - images/item-tomato-bocconcini.jpg: https://images.unsplash.com/photo-1539252554453-80ab65ce3586
-- images/item-asian-chicken.jpg: https://images.unsplash.com/photo-1710532774170-9844f837ae54
+- images/item-cajun-chicken.jpg: https://www.pexels.com/photo/5122952/
 - images/item-pasta-tortellini.jpg: https://images.unsplash.com/photo-1628885405379-5d58de03edb0
 - images/item-tea-carafe.jpg: https://images.unsplash.com/photo-1766232574096-4c4380105cc7
 - images/item-coffee-thermos.jpg: https://images.unsplash.com/photo-1769812343266-323d6b508f24
