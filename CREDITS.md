@@ -50,3 +50,4 @@ They are placeholders and should be replaced with North York Catering's own food
 - images/item-chicken-pesto.jpg: https://www.pexels.com/photo/10095837/ (cropped, side chips removed)
 - images/item-spicy-chicken-v2.jpg: https://www.pexels.com/photo/8946505/
 - images/item-turkey-swiss-v2.jpg: https://www.pexels.com/photo/17498983/
+- images/item-chicken-bacon-v2.jpg: https://www.pexels.com/photo/4117205/ (cropped and straightened)
