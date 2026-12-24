@@ -51,6 +51,7 @@ const ADDONS = {
 // Main sections of the shop.
 const CATEGORIES = [
   { id: 'breakfast',  name: 'Breakfast',          image: 'brunch.jpg',      blurb: 'Omelette croissants, wraps, bagels and fresh-baked pastries, for mornings begun beautifully.',
+    oneList: true, // show everything together, without smaller headings
     groups: [['sandwiches', 'Breakfast Sandwiches and Wraps'], ['bakery', 'Bagels and Pastries']] },
   { id: 'salads',     name: 'Salads',             image: 'sal-rainbow.jpg', blurb: 'Fresh salads in individual containers, or in bowls for 10, 15 or 20 people.',
     groups: [['classic', 'Classic Salads'], ['signature', 'Signature Salads']] },

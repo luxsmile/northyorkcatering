@@ -124,15 +124,15 @@
     }
     var cat = NYC.category(params.get('c')) || CATALOG.categories[0];
     var items = itemsFor(mode).filter(function (i) { return i.cat === cat.id; });
-    var groups = cat.groups.filter(function (g) { return items.some(function (i) { return i.group === g[0]; }); });
+    var groups = cat.oneList ? [['all', '']] : cat.groups.filter(function (g) { return items.some(function (i) { return i.group === g[0]; }); });
     var others = CATALOG.categories.filter(function (c) { return c.id !== cat.id; });
     app.innerHTML =
       banner(cat.name, cat.blurb, CAT_BANNER[cat.id]) +
       '<section class="max-w-7xl mx-auto px-6 pt-3">' + crumbs([['Home', 'home.html'], [modeName(mode), modeHref(mode)], [cat.name]]) + '</section>' +
       '<section class="max-w-7xl mx-auto px-6 py-4 grid lg:grid-cols-[260px_1fr] gap-8"><div id="side"></div><div id="results"></div></section>';
     $('#side').innerHTML = panel(
-      '<div><p class="font-head uppercase font-semibold text-xl tracking-wide mb-2">In ' + cat.name + '</p><div class="space-y-1 text-sm">' +
-        groups.map(function (g) { return '<a href="#g-' + g[0] + '" class="block py-1 hover:text-coral">' + g[1] + '</a>'; }).join('') + '</div></div>' +
+      (cat.oneList ? '' : '<div><p class="font-head uppercase font-semibold text-xl tracking-wide mb-2">In ' + cat.name + '</p><div class="space-y-1 text-sm">' +
+        groups.map(function (g) { return '<a href="#g-' + g[0] + '" class="block py-1 hover:text-coral">' + g[1] + '</a>'; }).join('') + '</div></div>') +
       dietBox(items, []) +
       '<div><p class="font-head uppercase font-semibold text-xl tracking-wide mb-2">Other collections</p><div class="space-y-1 text-sm">' +
         others.map(function (c) { return '<a href="category.html?c=' + c.id + '&mode=' + mode + '" class="block py-1 hover:text-coral">' + c.name + '</a>'; }).join('') + '</div></div>');
@@ -140,8 +140,8 @@
     function draw() {
       var sel = selectedDiets(), shown = 0;
       var html = groups.map(function (g) {
-        var l = items.filter(function (i) { return i.group === g[0] && matches(i, sel); }); if (!l.length) return ''; shown += l.length;
-        return '<section id="g-' + g[0] + '" class="mb-10"><h2 class="font-head uppercase font-semibold text-3xl tracking-wide mb-5 text-branddk">' + g[1] + ' <span class="text-base text-mute font-sans normal-case tracking-normal">' + count(l.length) + '</span></h2><div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-6">' + l.map(function (i) { return NYC.card(i, mode); }).join('') + '</div></section>';
+        var l = items.filter(function (i) { return (cat.oneList || i.group === g[0]) && matches(i, sel); }); if (!l.length) return ''; shown += l.length;
+        return '<section id="g-' + g[0] + '" class="mb-10">' + (g[1] ? '<h2 class="font-head uppercase font-semibold text-3xl tracking-wide mb-5 text-branddk">' + g[1] + ' <span class="text-base text-mute font-sans normal-case tracking-normal">' + count(l.length) + '</span></h2>' : '') + '<div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-6">' + l.map(function (i) { return NYC.card(i, mode); }).join('') + '</div></section>';
       }).join('');
       $('#results').innerHTML = shown ? html : empty();
     }
