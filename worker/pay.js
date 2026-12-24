@@ -102,7 +102,7 @@ export function buildOrder(body, prices, now) {
     taxes: [{ uid: 'hst', name: 'HST', percentage: String(Math.round(prices.hst * 10000) / 100), scope: 'ORDER' }],
     fulfillments: [fulfillment]
   };
-  const fee = pickup ? 0 : Math.min(Math.round(subtotal * prices.deliveryRate), cents(prices.deliveryMax));
+  const fee = pickup || subtotal >= cents(prices.deliveryFreeFrom) ? 0 : cents(prices.deliveryFee);
   if (fee) order.service_charges = [{ name: 'Delivery fee', amount_money: { amount: fee, currency: 'CAD' }, calculation_phase: 'SUBTOTAL_PHASE', taxable: true }];
 
   return { order, summary, email, subtotal, fee };

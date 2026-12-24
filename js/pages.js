@@ -167,7 +167,7 @@
           '<div class="mt-6">' + acc('What’s included', it.includes.length ? '<ul class="list-disc pl-5 space-y-1">' + it.includes.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : 'Ask us for details.', true) +
             acc('Dietary &amp; allergens', dietBody) +
             acc('Serving guide', '<table class="w-full text-left"><tbody>' + sizes.map(function (s) { return '<tr class="border-b border-line"><td class="py-2 font-semibold text-ink">' + s.name + '</td><td class="py-2">' + (s.note || 'Ask us') + '</td></tr>'; }).join('') + '</tbody></table><p class="mt-2">Serving sizes are a guide. If your guests have big appetites, choose the next size up.</p>') +
-            acc('Good to know', '<ul class="list-disc pl-5 space-y-1"><li>Please order at least 24 hours ahead.</li><li>Delivery: order at least $200 of food. The delivery fee is 10% of your food total, and never more than $50. Pickup: any order size, with no fee.</li><li>' + NYC.CANCEL + '</li><li>Served fresh. Plates, cutlery and napkins are free: just tick the box.</li><li>Prices, taxes and delivery are confirmed on your order.</li></ul>') + '</div></div>' +
+            acc('Good to know', '<ul class="list-disc pl-5 space-y-1"><li>Please order at least 24 hours ahead.</li><li>Delivery: order at least $200 of food. The delivery fee is $35, and delivery is free when your food comes to $650 or more before HST. We deliver in North York and Toronto. Pickup: any order size, with no fee.</li><li>' + NYC.CANCEL + '</li><li>Served fresh. Plates, cutlery and napkins are free: just tick the box.</li><li>Prices, taxes and delivery are confirmed on your order.</li></ul>') + '</div></div>' +
         '<form id="pf" class="space-y-7"><div><p class="label mb-2">' + cat.name + ' &nbsp;·&nbsp; ' + modeName(mode) + '</p><h1 class="font-head uppercase font-semibold text-4xl md:text-5xl tracking-wide leading-tight">' + it.name + '</h1>' +
           '<div class="mt-3 flex flex-wrap gap-2">' + it.tags.map(badge).join('') + '</div>' +
           '<p class="text-mute mt-4 text-lg">' + it.desc + '</p></div>' +
@@ -226,7 +226,7 @@
           }).join('') + '<a href="catering.html" class="inline-block text-coral underline mt-2">&larr; Keep shopping</a></div>' +
           '<aside class="bg-white rounded-3xl shadow-md p-6 h-fit lg:sticky lg:top-32"><h2 class="font-head uppercase text-2xl tracking-wide mb-4">Order summary</h2>' +
             '<div class="mb-4">' + NYC.fulfilPicker() + '</div>' +
-            '<dl class="space-y-2 text-sm"><div class="flex justify-between"><dt>Subtotal</dt><dd class="font-semibold">' + (t.priced ? money(t.sub) : '$') + '</dd></div><div class="flex justify-between"><dt>' + (t.method === 'pickup' ? 'Pickup' : 'Delivery fee') + '</dt><dd class="font-semibold">' + (t.method === 'pickup' ? 'No fee' : (t.priced ? money(t.fee) : '$')) + '</dd></div><div class="flex justify-between"><dt>HST (13%)</dt><dd class="font-semibold">' + (t.priced ? money(t.tax) : '$') + '</dd></div></dl>' +
+            '<dl class="space-y-2 text-sm"><div class="flex justify-between"><dt>Subtotal</dt><dd class="font-semibold">' + (t.priced ? money(t.sub) : '$') + '</dd></div><div class="flex justify-between"><dt>' + (t.method === 'pickup' ? 'Pickup' : 'Delivery fee') + '</dt><dd class="font-semibold">' + (t.method === 'pickup' ? 'No fee' : (t.priced ? (t.fee ? money(t.fee) : 'Free') : '$')) + '</dd></div><div class="flex justify-between"><dt>HST (13%)</dt><dd class="font-semibold">' + (t.priced ? money(t.tax) : '$') + '</dd></div></dl>' +
             '<div class="border-t-2 border-line mt-4 pt-4 flex justify-between font-head text-2xl"><span>Total</span><span class="text-coral">' + (t.priced ? money(t.total) : '$') + '</span></div>' +
             (NYC.shortfall() ? '<p class="mt-4 text-sm bg-sun/30 border border-sun rounded-xl px-4 py-3">' + NYC.shortfall() + '</p>' : '') +
             '<a href="checkout.html" class="btn btn-coral w-full mt-6">Checkout</a><p class="text-xs text-mute mt-3 text-center">Checkout here is a demonstration. No payment is taken.</p><div class="mt-5">' + NYC.help() + '</div></aside></section>';
@@ -301,7 +301,7 @@
       t = NYC.cart.totals();
       var pick = t.method === 'pickup';
       $('#sum-fee-label').textContent = pick ? 'Pickup' : 'Delivery fee';
-      $('#sum-fee').textContent = pick ? 'No fee' : (t.priced ? money(t.fee) : '$');
+      $('#sum-fee').textContent = pick ? 'No fee' : (t.priced ? (t.fee ? money(t.fee) : 'Free') : '$');
       $('#sum-tax').textContent = t.priced ? money(t.tax) : '$';
       $('#sum-total').textContent = t.priced ? money(t.total) : '$';
       $('#pickup-at').classList.toggle('hidden', !pick);

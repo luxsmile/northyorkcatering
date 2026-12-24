@@ -3,7 +3,7 @@
   var KEYS = { cart: 'nyc_cart', user: 'nyc_user', orders: 'nyc_orders', fulfil: 'nyc_fulfil' };
   var HST = 0.13; // Ontario sales tax
   var DELIVERY_MIN = 200; // smallest food order we deliver (pickup has no minimum)
-  var DELIVERY_RATE = 0.10, DELIVERY_MAX = 50; // delivery fee: 10% of the food, capped
+  var DELIVERY_FEE = 35, DELIVERY_FREE_FROM = 650; // flat delivery fee; free from this much food (before HST)
 
   function read(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v === null ? d : v; } catch (e) { return d; } }
   function write(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
@@ -82,7 +82,7 @@
       var c = NYC.cart.get(), sub = c.reduce(function (n, l) { return n + NYC.cart.unit(l) * l.qty; }, 0);
       var cents = function (n) { return Math.round(n * 100) / 100; };
       var method = NYC.fulfil.get();
-      var fee = method === 'pickup' ? 0 : cents(Math.min(sub * DELIVERY_RATE, DELIVERY_MAX));
+      var fee = method === 'pickup' || !sub || cents(sub) >= DELIVERY_FREE_FROM ? 0 : DELIVERY_FEE;
       var tax = cents((sub + fee) * HST);
       return { sub: sub, method: method, fee: fee, tax: tax, total: sub + fee + tax, priced: sub > 0 };
     }
@@ -107,7 +107,7 @@
   NYC.fulfilPicker = function () {
     var cur = NYC.fulfil.get();
     return '<fieldset class="space-y-2"><legend class="label mb-1">Delivery or pickup</legend>' +
-      [['delivery', 'Delivery', 'Orders of $200 or more. Fee: 10% of your food, never more than $50.'], ['pickup', 'Pickup', 'Any order size. No fee.']].map(function (o) {
+      [['delivery', 'Delivery', 'Orders of $200 or more. Fee: $35, free from $650 of food. North York and Toronto.'], ['pickup', 'Pickup', 'Any order size. No fee.']].map(function (o) {
         return '<label class="opt"><span class="flex items-center gap-3"><input type="radio" name="fulfil" value="' + o[0] + '" ' + (cur === o[0] ? 'checked' : '') + ' class="accent-[#9C7424] w-5 h-5"> <span><span class="font-medium block">' + o[1] + '</span><span class="text-xs text-mute">' + o[2] + '</span></span></span></label>';
       }).join('') + '</fieldset>';
   };

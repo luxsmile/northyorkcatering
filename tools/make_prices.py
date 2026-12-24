@@ -63,8 +63,8 @@ def setting(name):
 prices = {
     'hst': setting('HST'),
     'deliveryMin': setting('DELIVERY_MIN'),
-    'deliveryRate': setting('DELIVERY_RATE'),
-    'deliveryMax': setting('DELIVERY_MAX'),
+    'deliveryFee': setting('DELIVERY_FEE'),
+    'deliveryFreeFrom': setting('DELIVERY_FREE_FROM'),
     'noticeHours': setting('NYC.NOTICE_HOURS'),
     'addons': addons,
     'items': items,
