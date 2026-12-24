@@ -32,7 +32,17 @@ const PASTA = one('Tray', 'Serves 10 people', 99.99);
 
 // Things the guest picks for an item, at no extra charge (paid extras go in ADDONS). "max" is how many they may tick.
 const PIZZA_CHOICES = [
-  { title: 'Choose your toppings', hint: 'up to 3', label: 'Toppings', max: 3,
+  // "one: true" means the guest picks exactly one; the first is picked to begin with
+  { title: 'Choose your pizza', label: 'Pizza', one: true, options: [
+    { name: 'Make your own', desc: 'Pick up to 3 toppings below' },
+    { name: 'Asiago Chicken', desc: 'Grilled chicken, asiago, mozzarella and red onions' },
+    { name: 'Pepperoni', desc: 'Pepperoni and mozzarella' },
+    { name: 'Margherita', desc: 'Tomato, mozzarella and fresh basil' },
+    { name: 'Meat Lovers', desc: 'Pepperoni, Italian sausage, bacon and ham' },
+    { name: 'Vegetarian', desc: 'Mushrooms, green peppers, red onions, black olives and tomatoes' },
+    { name: 'Hawaiian', desc: 'Ham, pineapple and mozzarella' }
+  ] },
+  { title: 'Choose your toppings', hint: 'up to 3', label: 'Toppings', max: 3, onlyFor: 'Make your own',
     options: ['Pepperoni', 'Grilled chicken', 'Mushrooms', 'Green peppers', 'Red peppers', 'Red onions', 'Italian sausage', 'Bacon', 'Black olives', 'Ham', 'Pineapple', 'Extra cheese'] }
 ];
 
@@ -140,7 +150,7 @@ const ITEMS = [
   item('chicken-parm', 'Chicken Parmigiana', 'hot', 'italian', 'item-chicken-parm.jpg', 'A tray of breaded chicken baked with tomato sauce and cheese. Serves 10 people.', { sizes: one('Tray', 'Serves 10 people', 199.90), addons: ['cutlery'] }),
   item('quiche', 'Quiche', 'hot', 'french', 'item-quiche-v3.jpg', 'Quiche for 10 people.', { sizes: one('Tray', 'Serves 10 people', 99.99), addons: ['cutlery'] }),
   item('falafel', 'Falafel Platter', 'hot', 'med', 'item-falafel.jpg', 'A platter of falafel with sides. Serves 10 people.', { sizes: one('Tray', 'Serves 10 people', 94.99), addons: ['cutlery'] }),
-  item('pizza', '18-Inch Party Pizza', 'hot', 'party', 'pizza.jpg', 'An 18-inch pizza with your choice of up to 3 toppings.', { sizes: one('18-inch', 'One 18-inch pizza', 40), choices: PIZZA_CHOICES, popular: true, addons: ['cheddar', 'garlicdip', 'cutlery'] }),
+  item('pizza', '18-Inch Party Pizza', 'hot', 'party', 'pizza.jpg', 'An 18-inch pizza. Choose one of our favourites, or make your own with up to 3 toppings.', { sizes: one('18-inch', 'One 18-inch pizza', 40), choices: PIZZA_CHOICES, popular: true, addons: ['cheddar', 'garlicdip', 'cutlery'] }),
   item('wings', 'Tray of Wings', 'hot', 'party', 'wings.jpg', 'A tray of wings that serves 10 people.', { sizes: one('Tray', 'Serves 10 people', 99.99), popular: true, addons: ['cutlery'] }),
   item('burgers', 'Burgers & Fries', 'hot', 'party', 'burgers.jpg', 'Juicy burgers with all the toppings, served with fries.', { sizes: perPerson(14.99), popular: true, addons: ['cutlery'], includes: ['Burgers with toppings', 'Fries'] }),
 

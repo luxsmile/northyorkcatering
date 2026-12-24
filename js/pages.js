@@ -157,6 +157,7 @@
     if (!it) { app.innerHTML = '<section class="max-w-3xl mx-auto px-6 py-20 text-center"><h1 class="font-head uppercase text-4xl">We could not find that item</h1><a class="btn btn-coral mt-6" href="catering.html">Back to Catering</a></section>'; return; }
     if (mode === 'lunch' && !it.lunch) mode = 'catering';
     var cat = NYC.category(it.cat), sizes = NYC.sizesFor(it, mode);
+    var steps = (it.choices || []).filter(function (c) { return !c.onlyFor; }).length;
     var badge = function (t) { return '<span class="text-xs font-semibold uppercase tracking-wider bg-mint text-branddk rounded-full px-3 py-1">' + t + '</span>'; };
     var acc = function (title, body, open) { return '<details ' + (open ? 'open' : '') + ' class="group border-b-2 border-line py-4"><summary class="cursor-pointer font-head uppercase font-semibold text-xl tracking-wide flex justify-between items-center">' + title + ' <span class="text-coral text-2xl group-open:rotate-45 transition">+</span></summary><div class="mt-3 text-mute text-sm leading-relaxed">' + body + '</div></details>'; };
     var dietBody = (it.tags.length ? '<div class="flex flex-wrap gap-2 mb-3">' + it.tags.map(badge).join('') + '</div><p class="mb-3">Labels are a guide only. Please confirm with us if you have a strict dietary need.</p>' : '<p class="mb-3">This item has no dietary labels. Ask us about adjustments for your guests.</p>') + '<p>' + CATALOG.allergenNote + '</p>';
@@ -173,13 +174,14 @@
           '<p class="text-mute mt-4 text-lg">' + it.desc + '</p></div>' +
           '<div><h2 class="font-head uppercase font-semibold text-xl tracking-wide mb-3">1. Select your size</h2><div class="space-y-2" id="sizes">' +
             sizes.map(function (s, n) { return '<label class="opt"><span class="flex items-center gap-3"><input type="radio" name="size" value="' + n + '" ' + (n === 0 ? 'checked' : '') + ' class="accent-[#9C7424] w-5 h-5"><span><span class="font-medium block">' + s.name + '</span><span class="text-xs text-mute">' + s.note + '</span></span></span><span class="font-head font-semibold text-xl text-coral">' + money(s.price) + '</span></label>'; }).join('') + '</div></div>' +
-          '<div class="' + (it.addons.length ? '' : 'hidden') + '"><h2 class="font-head uppercase font-semibold text-xl tracking-wide mb-3">2. Add extras <span class="text-sm text-mute normal-case tracking-normal font-sans">(optional)</span></h2><div class="space-y-2" id="addons">' +
-            it.addons.map(function (a) { var ad = CATALOG.addons[a]; return '<label class="opt"><span class="flex items-center gap-3"><input type="checkbox" value="' + a + '" class="accent-[#9C7424] w-5 h-5"><span class="font-medium">' + ad.name + '</span></span><span data-extra="' + a + '" class="font-head font-semibold text-xl text-coral">' + (ad.price === 0 ? '' : '+ ' + money(ad.price)) + '</span></label>'; }).join('') + '</div></div>' +
           (it.choices || []).map(function (c, g) {
-            return '<div data-choice="' + g + '"><h2 class="font-head uppercase font-semibold text-xl tracking-wide mb-3">' + (g + (it.addons.length ? 3 : 2)) + '. ' + c.title + ' <span class="text-sm text-mute normal-case tracking-normal font-sans">(' + c.hint + ')</span></h2><div class="grid sm:grid-cols-2 gap-2">' +
-              c.options.map(function (o) { return '<label class="opt"><span class="flex items-center gap-3"><input type="checkbox" value="' + o + '" class="accent-[#9C7424] w-5 h-5"><span class="font-medium">' + o + '</span></span></label>'; }).join('') + '</div></div>';
+            var num = 2 + it.choices.slice(0, g).filter(function (x) { return !x.onlyFor; }).length;
+            return '<div data-choice="' + g + '"><h2 class="font-head uppercase font-semibold text-xl tracking-wide mb-3">' + (c.onlyFor ? '' : num + '. ') + c.title + (c.hint ? ' <span class="text-sm text-mute normal-case tracking-normal font-sans">(' + c.hint + ')</span>' : '') + '</h2><div class="grid sm:grid-cols-2 gap-2">' +
+              c.options.map(function (o, k) { var name = o.name || o; return '<label class="opt"><span class="flex items-center gap-3"><input type="' + (c.one ? 'radio' : 'checkbox') + '" name="choice' + g + '" value="' + name + '"' + (c.one && k === 0 ? ' checked' : '') + ' class="accent-[#9C7424] w-5 h-5"><span><span class="font-medium block">' + name + '</span>' + (o.desc ? '<span class="text-xs text-mute">' + o.desc + '</span>' : '') + '</span></span></label>'; }).join('') + '</div></div>';
           }).join('') +
-          '<div><h2 class="font-head uppercase font-semibold text-xl tracking-wide mb-3">' + ((it.choices || []).length + (it.addons.length ? 3 : 2)) + '. Special requests</h2><textarea id="note" rows="3" class="field" placeholder="Dietary needs, labels with names, or anything we should know."></textarea></div>' +
+          '<div class="' + (it.addons.length ? '' : 'hidden') + '"><h2 class="font-head uppercase font-semibold text-xl tracking-wide mb-3">' + (2 + steps) + '. Add extras <span class="text-sm text-mute normal-case tracking-normal font-sans">(optional)</span></h2><div class="space-y-2" id="addons">' +
+            it.addons.map(function (a) { var ad = CATALOG.addons[a]; return '<label class="opt"><span class="flex items-center gap-3"><input type="checkbox" value="' + a + '" class="accent-[#9C7424] w-5 h-5"><span class="font-medium">' + ad.name + '</span></span><span data-extra="' + a + '" class="font-head font-semibold text-xl text-coral">' + (ad.price === 0 ? '' : '+ ' + money(ad.price)) + '</span></label>'; }).join('') + '</div></div>' +
+          '<div><h2 class="font-head uppercase font-semibold text-xl tracking-wide mb-3">' + (steps + (it.addons.length ? 3 : 2)) + '. Special requests</h2><textarea id="note" rows="3" class="field" placeholder="Dietary needs, labels with names, or anything we should know."></textarea></div>' +
           '<div class="flex flex-wrap items-center gap-4 border-t-2 border-line pt-6"><div class="flex items-center border-2 border-line rounded-full bg-white"><button type="button" id="minus" class="w-11 h-11 text-2xl font-bold" aria-label="Fewer">&minus;</button><input id="qty" type="number" min="1" value="1" class="w-14 text-center font-semibold outline-none bg-transparent" aria-label="Quantity"><button type="button" id="plus" class="w-11 h-11 text-2xl font-bold" aria-label="More">+</button></div>' +
             '<button class="btn btn-coral flex-1 min-w-[220px]" type="submit">Add to cart &nbsp;·&nbsp; <span id="lineTotal">$</span></button></div>' +
           '<p class="text-xs text-mute">Prices, taxes and delivery are confirmed on your order.</p>' + NYC.help() + '</form></section>' +
@@ -205,12 +207,19 @@
     minimum(); calc();
     // stop at the allowed number of picks in each choice list
     function limit() {
+      var picked = Array.prototype.map.call(document.querySelectorAll('[data-choice] input[type=radio]:checked'), function (x) { return x.value; });
       document.querySelectorAll('[data-choice]').forEach(function (box) {
-        var full = box.querySelectorAll('input:checked').length >= it.choices[+box.dataset.choice].max;
+        var c = it.choices[+box.dataset.choice];
+        if (c.one) return;
+        // some lists only apply to one of the picks above (toppings: only for "Make your own")
+        var off = c.onlyFor && picked.indexOf(c.onlyFor) === -1;
+        box.classList.toggle('hidden', !!off);
+        if (off) box.querySelectorAll('input').forEach(function (x) { x.checked = false; });
+        var full = box.querySelectorAll('input:checked').length >= c.max;
         box.querySelectorAll('input').forEach(function (x) { x.disabled = full && !x.checked; x.closest('label').style.opacity = x.disabled ? '.45' : ''; });
       });
     }
-    $('#pf').addEventListener('change', limit);
+    $('#pf').addEventListener('change', limit); limit();
     // what was picked, written into the order note so it reaches the kitchen
     function picks() {
       return (it.choices || []).map(function (c, g) {
