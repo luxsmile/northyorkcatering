@@ -56,7 +56,7 @@
   }
   function collapseOnPhones() { var d = document.getElementById('fpanel'); if (d && window.innerWidth < 1024) d.removeAttribute('open'); }
   function count(n) { return n + ' item' + (n === 1 ? '' : 's'); }
-  function empty() { return '<div class="bg-white rounded-2xl p-10 text-center text-mute">No items match those filters. <button type="button" class="text-coral underline" data-clear>Clear filters</button>, or <a class="text-coral underline" href="build.html">ask us to create it for you</a>.</div>'; }
+  function empty() { return '<div class="bg-white rounded-2xl p-10 text-center text-mute">No items match those filters. <button type="button" class="text-coral underline" data-clear>Clear filters</button>, or <a class="text-coral underline" href="tel:+16472133355">call us</a>.</div>'; }
 
   function shop() {
     var mode = document.body.getAttribute('data-mode');
@@ -77,7 +77,7 @@
         }).join('') + '</div></section>' +
       '<section id="all" class="bg-white border-y border-line"><div class="max-w-7xl mx-auto px-6 py-12"><h2 class="font-head uppercase font-semibold text-3xl tracking-wide mb-6">The full collection</h2>' +
         '<div class="grid lg:grid-cols-[260px_1fr] gap-8"><div id="side"></div><div id="results"></div></div></div></section>' +
-      '<section class="max-w-4xl mx-auto px-6 py-14 text-center"><h2 class="font-head uppercase font-semibold text-3xl tracking-wide">Dreaming of something else?</h2><p class="text-mute mt-3 mb-6">Compose your own menu, dish by dish, or call us and we will create it for you.</p><a href="build.html" class="btn btn-coral">Build Your Own Menu</a></section>'; }
+      '<section class="max-w-4xl mx-auto px-6 py-14 text-center"><h2 class="font-head uppercase font-semibold text-3xl tracking-wide">Dreaming of something else?</h2><p class="text-mute mt-3 mb-6">Call us and we will create it for you.</p><a href="tel:+16472133355" class="btn btn-coral">Call (647) 213-3355</a></section>'; }
 
     function drawSide() {
       var sel = selectedDiets();
@@ -119,7 +119,7 @@
       var res = CATALOG.items.filter(function (i) { return (i.name + ' ' + i.desc + ' ' + i.tags.join(' ') + ' ' + i.includes.join(' ')).toLowerCase().indexOf(q) !== -1; });
       app.innerHTML = banner('Search results', res.length + ' result' + (res.length === 1 ? '' : 's') + ' for &ldquo;' + q.replace(/</g, '') + '&rdquo;') +
         '<section class="max-w-7xl mx-auto px-6 py-10">' + (res.length ? '<div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">' + res.map(function (i) { return NYC.card(i, 'catering'); }).join('') + '</div>' :
-          '<p class="text-mute">Nothing matched. Try another word, or <a class="text-coral underline" href="build.html">tell us what you would like</a> and we will make it.</p>') + '</section>';
+          '<p class="text-mute">Nothing matched. Try another word, or <a class="text-coral underline" href="tel:+16472133355">tell us what you would like</a> and we will make it.</p>') + '</section>';
       return;
     }
     var cat = NYC.category(params.get('c')) || CATALOG.categories[0];

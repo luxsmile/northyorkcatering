@@ -192,7 +192,7 @@
         ['Delivered to your door', 'We deliver to your office or venue across North York and Toronto. Ask us about options for larger events.']
       ],
       notes: ['Standing weekly arrangements are available. Just ask.', 'A tasting beforehand can be arranged for special events.', 'Dietary needs are always welcome.'],
-      cta: [['Explore Catering', 'catering.html', 'btn-coral'], ['Build Your Menu', 'build.html', 'btn-line']]
+      cta: [['Explore Catering', 'catering.html', 'btn-coral'], ['Call (647) 213-3355', 'tel:+16472133355', 'btn-line']]
     },
     lunch: {
       kicker: 'For intimate gatherings', title: 'The Signature Lunch Experience', image: 'images/slide-lunch.jpg',
