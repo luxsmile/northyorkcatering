@@ -49,3 +49,4 @@ They are placeholders and should be replaced with North York Catering's own food
 - images/sal-beet-goat.jpg: https://www.pexels.com/photo/10165790/
 - images/sal-lentil.jpg: https://www.pexels.com/photo/35763746/
 - images/sal-kale-tomato-v2.jpg: https://www.pexels.com/photo/4051645/
+- images/item-chicken-pesto.jpg: https://www.pexels.com/photo/10095837/ (cropped, side chips removed)
