@@ -46,3 +46,4 @@ They are placeholders and should be replaced with North York Catering's own food
 - images/item-bacon-cheese-croissant-v3.jpg: https://www.pexels.com/photo/33654347/
 - images/item-gf-veg-wrap.jpg: https://www.pexels.com/photo/11136408/
 - images/item-juice-bottle-v2.jpg: https://www.pexels.com/photo/5946781/
+- images/sal-beet-goat.jpg: https://www.pexels.com/photo/10165790/
