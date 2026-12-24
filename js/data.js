@@ -95,8 +95,6 @@ const ITEMS = [
   item('garden', 'Garden Harvest Salad', 'salads', 'classic', 'sal-garden.jpg', 'Mixed greens with colourful vegetables and a light vinaigrette.', { sizes: SALAD, diet: ['vegan', 'gluten-free', 'dairy-free', 'nut-free'], addons: ['chicken', 'salmonadd', 'dressing', 'cutlery'] }),
   item('kale-beet', 'Kale, Beet & Roasted Walnut Salad', 'salads', 'signature', 'sal-berry.jpg', 'Kale with beets and roasted walnuts.', { sizes: SALAD, popular: true, addons: ['chicken', 'salmonadd', 'dressing', 'cutlery'] }),
   item('pasta-pesto-salad', 'Pasta, Kale & Pesto Salad', 'salads', 'signature', 'sal-grain.jpg', 'Pasta tossed with kale and pesto.', { sizes: SALAD, addons: ['chicken', 'salmonadd', 'dressing', 'cutlery'] }),
-  item('pizza-salad', 'Pizza Salad', 'salads', 'signature', 'sal-caprese.jpg', 'Our pizza salad.', { sizes: SALAD, addons: ['chicken', 'salmonadd', 'dressing', 'cutlery'] }),
-  item('thai-salad', 'Thai Salad', 'salads', 'signature', 'sal-rainbow.jpg', 'Our Thai salad.', { sizes: SALAD, addons: ['chicken', 'salmonadd', 'dressing', 'cutlery'] }),
   item('coleslaw', 'Coleslaw Salad', 'salads', 'signature', 'item-coleslaw.jpg', 'Crisp, creamy coleslaw.', { sizes: SALAD, addons: ['chicken', 'salmonadd', 'dressing', 'cutlery'] }),
   item('potato-egg', 'Potato & Egg Salad', 'salads', 'signature', 'item-potato-egg.jpg', 'A hearty potato and egg salad.', { sizes: SALAD, addons: ['chicken', 'salmonadd', 'dressing', 'cutlery'] }),
 
