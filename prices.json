@@ -1,0 +1,1162 @@
+{
+ "hst": 0.13,
+ "deliveryMin": 200.0,
+ "deliveryRate": 0.1,
+ "deliveryMax": 50.0,
+ "noticeHours": 24.0,
+ "addons": {
+  "chicken": {
+   "name": "Add grilled chicken",
+   "price": null
+  },
+  "salmonadd": {
+   "name": "Add grilled salmon",
+   "price": null
+  },
+  "dressing": {
+   "name": "Extra dressing on the side",
+   "price": null
+  },
+  "cutlery": {
+   "name": "Plates, cutlery and napkins (free)",
+   "price": 0.0
+  }
+ },
+ "items": {
+  "egg-salad-wrap": {
+   "name": "Egg Salad Wrap",
+   "sizes": [
+    {
+     "name": "Each",
+     "price": 9.99,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Each",
+     "price": 9.99,
+     "kind": "single",
+     "min": 1
+    }
+   ],
+   "addons": [
+    "cutlery"
+   ]
+  },
+  "ham-muffin": {
+   "name": "Ham English Muffin",
+   "sizes": [
+    {
+     "name": "Each",
+     "price": 7.99,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Each",
+     "price": 7.99,
+     "kind": "single",
+     "min": 1
+    }
+   ],
+   "addons": [
+    "cutlery"
+   ]
+  },
+  "ham-cheese-croissant": {
+   "name": "Ham & Cheese Omelette Croissant",
+   "sizes": [
+    {
+     "name": "Each",
+     "price": 9.99,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Each",
+     "price": 9.99,
+     "kind": "single",
+     "min": 1
+    }
+   ],
+   "addons": [
+    "cutlery"
+   ]
+  },
+  "bacon-cheese-croissant": {
+   "name": "Bacon & Cheese Omelette Croissant",
+   "sizes": [
+    {
+     "name": "Each",
+     "price": 9.99,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Each",
+     "price": 9.99,
+     "kind": "single",
+     "min": 1
+    }
+   ],
+   "addons": [
+    "cutlery"
+   ]
+  },
+  "spinach-croissant": {
+   "name": "Spinach Omelette Croissant",
+   "sizes": [
+    {
+     "name": "Each",
+     "price": 9.99,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Each",
+     "price": 9.99,
+     "kind": "single",
+     "min": 1
+    }
+   ],
+   "addons": [
+    "cutlery"
+   ]
+  },
+  "cheese-croissant": {
+   "name": "Cheese Omelette Croissant",
+   "sizes": [
+    {
+     "name": "Each",
+     "price": 9.99,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Each",
+     "price": 9.99,
+     "kind": "single",
+     "min": 1
+    }
+   ],
+   "addons": [
+    "cutlery"
+   ]
+  },
+  "salmon-danish": {
+   "name": "Smoked Salmon Multigrain Danish",
+   "sizes": [
+    {
+     "name": "Each",
+     "price": 11.99,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Each",
+     "price": 11.99,
+     "kind": "single",
+     "min": 1
+    }
+   ],
+   "addons": [
+    "cutlery"
+   ]
+  },
+  "bagel-box": {
+   "name": "Assorted Bagels",
+   "sizes": [
+    {
+     "name": "Each",
+     "price": 4.99,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Each",
+     "price": 4.99,
+     "kind": "single",
+     "min": 1
+    }
+   ],
+   "addons": [
+    "cutlery"
+   ]
+  },
+  "pastry-box": {
+   "name": "Assorted Fresh-Baked Pastries",
+   "sizes": [
+    {
+     "name": "Each",
+     "price": 4.99,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Each",
+     "price": 4.99,
+     "kind": "single",
+     "min": 1
+    }
+   ],
+   "addons": [
+    "cutlery"
+   ]
+  },
+  "caesar": {
+   "name": "Classic Caesar Salad",
+   "sizes": [
+    {
+     "name": "Individual container",
+     "price": 5.99,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Salad bowl for 10",
+     "price": 59.99,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Salad bowl for 15",
+     "price": 89.99,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Salad bowl for 20",
+     "price": 115.99,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Individual container",
+     "price": 5.99,
+     "kind": "single",
+     "min": 1
+    }
+   ],
+   "addons": [
+    "chicken",
+    "salmonadd",
+    "dressing",
+    "cutlery"
+   ]
+  },
+  "greek": {
+   "name": "Mediterranean Greek Salad",
+   "sizes": [
+    {
+     "name": "Individual container",
+     "price": 5.99,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Salad bowl for 10",
+     "price": 59.99,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Salad bowl for 15",
+     "price": 89.99,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Salad bowl for 20",
+     "price": 115.99,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Individual container",
+     "price": 5.99,
+     "kind": "single",
+     "min": 1
+    }
+   ],
+   "addons": [
+    "chicken",
+    "salmonadd",
+    "dressing",
+    "cutlery"
+   ]
+  },
+  "garden": {
+   "name": "Garden Harvest Salad",
+   "sizes": [
+    {
+     "name": "Individual container",
+     "price": 5.99,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Salad bowl for 10",
+     "price": 59.99,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Salad bowl for 15",
+     "price": 89.99,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Salad bowl for 20",
+     "price": 115.99,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Individual container",
+     "price": 5.99,
+     "kind": "single",
+     "min": 1
+    }
+   ],
+   "addons": [
+    "chicken",
+    "salmonadd",
+    "dressing",
+    "cutlery"
+   ]
+  },
+  "kale-beet": {
+   "name": "Kale, Beet & Roasted Walnut Salad",
+   "sizes": [
+    {
+     "name": "Individual container",
+     "price": 5.99,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Salad bowl for 10",
+     "price": 59.99,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Salad bowl for 15",
+     "price": 89.99,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Salad bowl for 20",
+     "price": 115.99,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Individual container",
+     "price": 5.99,
+     "kind": "single",
+     "min": 1
+    }
+   ],
+   "addons": [
+    "chicken",
+    "salmonadd",
+    "dressing",
+    "cutlery"
+   ]
+  },
+  "pasta-pesto-salad": {
+   "name": "Pasta, Kale & Pesto Salad",
+   "sizes": [
+    {
+     "name": "Individual container",
+     "price": 5.99,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Salad bowl for 10",
+     "price": 59.99,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Salad bowl for 15",
+     "price": 89.99,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Salad bowl for 20",
+     "price": 115.99,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Individual container",
+     "price": 5.99,
+     "kind": "single",
+     "min": 1
+    }
+   ],
+   "addons": [
+    "chicken",
+    "salmonadd",
+    "dressing",
+    "cutlery"
+   ]
+  },
+  "pizza-salad": {
+   "name": "Pizza Salad",
+   "sizes": [
+    {
+     "name": "Individual container",
+     "price": 5.99,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Salad bowl for 10",
+     "price": 59.99,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Salad bowl for 15",
+     "price": 89.99,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Salad bowl for 20",
+     "price": 115.99,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Individual container",
+     "price": 5.99,
+     "kind": "single",
+     "min": 1
+    }
+   ],
+   "addons": [
+    "chicken",
+    "salmonadd",
+    "dressing",
+    "cutlery"
+   ]
+  },
+  "thai-salad": {
+   "name": "Thai Salad",
+   "sizes": [
+    {
+     "name": "Individual container",
+     "price": 5.99,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Salad bowl for 10",
+     "price": 59.99,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Salad bowl for 15",
+     "price": 89.99,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Salad bowl for 20",
+     "price": 115.99,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Individual container",
+     "price": 5.99,
+     "kind": "single",
+     "min": 1
+    }
+   ],
+   "addons": [
+    "chicken",
+    "salmonadd",
+    "dressing",
+    "cutlery"
+   ]
+  },
+  "coleslaw": {
+   "name": "Coleslaw Salad",
+   "sizes": [
+    {
+     "name": "Individual container",
+     "price": 5.99,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Salad bowl for 10",
+     "price": 59.99,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Salad bowl for 15",
+     "price": 89.99,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Salad bowl for 20",
+     "price": 115.99,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Individual container",
+     "price": 5.99,
+     "kind": "single",
+     "min": 1
+    }
+   ],
+   "addons": [
+    "chicken",
+    "salmonadd",
+    "dressing",
+    "cutlery"
+   ]
+  },
+  "potato-egg": {
+   "name": "Potato & Egg Salad",
+   "sizes": [
+    {
+     "name": "Individual container",
+     "price": 5.99,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Salad bowl for 10",
+     "price": 59.99,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Salad bowl for 15",
+     "price": 89.99,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Salad bowl for 20",
+     "price": 115.99,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Individual container",
+     "price": 5.99,
+     "kind": "single",
+     "min": 1
+    }
+   ],
+   "addons": [
+    "chicken",
+    "salmonadd",
+    "dressing",
+    "cutlery"
+   ]
+  },
+  "chicken-pesto": {
+   "name": "Chicken Pesto Sandwich",
+   "sizes": [
+    {
+     "name": "Each",
+     "price": 13.99,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Each",
+     "price": 13.99,
+     "kind": "single",
+     "min": 1
+    }
+   ],
+   "addons": [
+    "cutlery"
+   ]
+  },
+  "spicy-chicken": {
+   "name": "Spicy Chicken Sandwich",
+   "sizes": [
+    {
+     "name": "Each",
+     "price": 13.99,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Each",
+     "price": 13.99,
+     "kind": "single",
+     "min": 1
+    }
+   ],
+   "addons": [
+    "cutlery"
+   ]
+  },
+  "ham-brie": {
+   "name": "Ham & Brie Sandwich",
+   "sizes": [
+    {
+     "name": "Each",
+     "price": 13.99,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Each",
+     "price": 13.99,
+     "kind": "single",
+     "min": 1
+    }
+   ],
+   "addons": [
+    "cutlery"
+   ]
+  },
+  "turkey-swiss": {
+   "name": "Turkey & Swiss Sandwich",
+   "sizes": [
+    {
+     "name": "Each",
+     "price": 13.99,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Each",
+     "price": 13.99,
+     "kind": "single",
+     "min": 1
+    }
+   ],
+   "addons": [
+    "cutlery"
+   ]
+  },
+  "chicken-avocado": {
+   "name": "Chicken & Avocado Sandwich",
+   "sizes": [
+    {
+     "name": "Each",
+     "price": 13.99,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Each",
+     "price": 13.99,
+     "kind": "single",
+     "min": 1
+    }
+   ],
+   "addons": [
+    "cutlery"
+   ]
+  },
+  "chicken-bacon": {
+   "name": "Chicken & Bacon Sandwich",
+   "sizes": [
+    {
+     "name": "Each",
+     "price": 13.99,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Each",
+     "price": 13.99,
+     "kind": "single",
+     "min": 1
+    }
+   ],
+   "addons": [
+    "cutlery"
+   ]
+  },
+  "tuna-salad-sandwich": {
+   "name": "Tuna Salad Sandwich",
+   "sizes": [
+    {
+     "name": "Each",
+     "price": 13.99,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Each",
+     "price": 13.99,
+     "kind": "single",
+     "min": 1
+    }
+   ],
+   "addons": [
+    "cutlery"
+   ]
+  },
+  "beef-pepper": {
+   "name": "Roast Beef & Grilled Pepper Sandwich",
+   "sizes": [
+    {
+     "name": "Each",
+     "price": 13.99,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Each",
+     "price": 13.99,
+     "kind": "single",
+     "min": 1
+    }
+   ],
+   "addons": [
+    "cutlery"
+   ]
+  },
+  "tomato-bocconcini": {
+   "name": "Tomato Bocconcini Sandwich",
+   "sizes": [
+    {
+     "name": "Each",
+     "price": 13.99,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Each",
+     "price": 13.99,
+     "kind": "single",
+     "min": 1
+    }
+   ],
+   "addons": [
+    "cutlery"
+   ]
+  },
+  "asian-chicken": {
+   "name": "Asian Chicken Sandwich",
+   "sizes": [
+    {
+     "name": "Each",
+     "price": 13.99,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Each",
+     "price": 13.99,
+     "kind": "single",
+     "min": 1
+    }
+   ],
+   "addons": [
+    "cutlery"
+   ]
+  },
+  "chicken-salad-wrap": {
+   "name": "Chicken Salad Wrap",
+   "sizes": [
+    {
+     "name": "Each",
+     "price": 13.99,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Each",
+     "price": 13.99,
+     "kind": "single",
+     "min": 1
+    }
+   ],
+   "addons": [
+    "cutlery"
+   ]
+  },
+  "chicken-caesar-wrap": {
+   "name": "Chicken Caesar Wrap",
+   "sizes": [
+    {
+     "name": "Each",
+     "price": 13.99,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Each",
+     "price": 13.99,
+     "kind": "single",
+     "min": 1
+    }
+   ],
+   "addons": [
+    "cutlery"
+   ]
+  },
+  "chicken-avocado-wrap": {
+   "name": "Chicken & Avocado Wrap",
+   "sizes": [
+    {
+     "name": "Each",
+     "price": 13.99,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Each",
+     "price": 13.99,
+     "kind": "single",
+     "min": 1
+    }
+   ],
+   "addons": [
+    "cutlery"
+   ]
+  },
+  "salmon": {
+   "name": "Grilled Salmon & Vegetables",
+   "sizes": [
+    {
+     "name": "Per person",
+     "price": 15.99,
+     "kind": "group",
+     "min": 1
+    }
+   ],
+   "addons": [
+    "cutlery"
+   ]
+  },
+  "pasta-meatball": {
+   "name": "Spaghetti & Meatballs",
+   "sizes": [
+    {
+     "name": "Tray",
+     "price": null,
+     "kind": "group",
+     "min": 1
+    }
+   ],
+   "addons": [
+    "cutlery"
+   ]
+  },
+  "pasta-ravioli": {
+   "name": "Ravioli",
+   "sizes": [
+    {
+     "name": "Tray",
+     "price": null,
+     "kind": "group",
+     "min": 1
+    }
+   ],
+   "addons": [
+    "cutlery"
+   ]
+  },
+  "pasta-tortellini": {
+   "name": "Tortellini",
+   "sizes": [
+    {
+     "name": "Tray",
+     "price": null,
+     "kind": "group",
+     "min": 1
+    }
+   ],
+   "addons": [
+    "cutlery"
+   ]
+  },
+  "lasagna": {
+   "name": "Lasagna",
+   "sizes": [
+    {
+     "name": "Tray",
+     "price": null,
+     "kind": "group",
+     "min": 1
+    }
+   ],
+   "addons": [
+    "cutlery"
+   ]
+  },
+  "mac-cheese": {
+   "name": "Mac & Cheese",
+   "sizes": [
+    {
+     "name": "Tray",
+     "price": null,
+     "kind": "group",
+     "min": 1
+    }
+   ],
+   "addons": [
+    "cutlery"
+   ]
+  },
+  "chicken-parm": {
+   "name": "Chicken Parmigiana",
+   "sizes": [
+    {
+     "name": "Tray",
+     "price": null,
+     "kind": "group",
+     "min": 1
+    }
+   ],
+   "addons": [
+    "cutlery"
+   ]
+  },
+  "quiche": {
+   "name": "Quiche",
+   "sizes": [
+    {
+     "name": "Tray",
+     "price": null,
+     "kind": "group",
+     "min": 1
+    }
+   ],
+   "addons": [
+    "cutlery"
+   ]
+  },
+  "falafel": {
+   "name": "Falafel Platter",
+   "sizes": [
+    {
+     "name": "Tray",
+     "price": null,
+     "kind": "group",
+     "min": 1
+    }
+   ],
+   "addons": [
+    "cutlery"
+   ]
+  },
+  "pizza": {
+   "name": "Party-Size Pizza",
+   "sizes": [
+    {
+     "name": "Party size",
+     "price": 40.0,
+     "kind": "group",
+     "min": 1
+    }
+   ],
+   "addons": [
+    "cutlery"
+   ]
+  },
+  "wings": {
+   "name": "Tray of Wings",
+   "sizes": [
+    {
+     "name": "Tray",
+     "price": 49.99,
+     "kind": "group",
+     "min": 1
+    }
+   ],
+   "addons": [
+    "cutlery"
+   ]
+  },
+  "burgers": {
+   "name": "Burgers & Fries",
+   "sizes": [
+    {
+     "name": "Per person",
+     "price": null,
+     "kind": "group",
+     "min": 1
+    }
+   ],
+   "addons": [
+    "cutlery"
+   ]
+  },
+  "cheese": {
+   "name": "Fine Cheese Platter",
+   "sizes": [
+    {
+     "name": "Per person",
+     "price": 6.99,
+     "kind": "group",
+     "min": 1
+    }
+   ],
+   "addons": [
+    "cutlery"
+   ]
+  },
+  "charcuterie": {
+   "name": "Cheese & Charcuterie Board",
+   "sizes": [
+    {
+     "name": "Per person",
+     "price": 7.99,
+     "kind": "group",
+     "min": 1
+    }
+   ],
+   "addons": [
+    "cutlery"
+   ]
+  },
+  "cheese-fruit": {
+   "name": "Cheese & Fruit Platter",
+   "sizes": [
+    {
+     "name": "Per person",
+     "price": 7.99,
+     "kind": "group",
+     "min": 1
+    }
+   ],
+   "addons": [
+    "cutlery"
+   ]
+  },
+  "fruit-p": {
+   "name": "Fruit Platter",
+   "sizes": [
+    {
+     "name": "Per person",
+     "price": 6.49,
+     "kind": "group",
+     "min": 1
+    }
+   ],
+   "addons": [
+    "cutlery"
+   ]
+  },
+  "coffee-carafe": {
+   "name": "Carafe of Coffee",
+   "sizes": [
+    {
+     "name": "Carafe",
+     "price": 25.99,
+     "kind": "group",
+     "min": 1
+    }
+   ],
+   "addons": []
+  },
+  "tea-carafe": {
+   "name": "Carafe of Tea",
+   "sizes": [
+    {
+     "name": "Carafe",
+     "price": 27.99,
+     "kind": "group",
+     "min": 1
+    }
+   ],
+   "addons": []
+  },
+  "coffee-thermos": {
+   "name": "Catering Coffee Thermos",
+   "sizes": [
+    {
+     "name": "Per person",
+     "price": 3.5,
+     "kind": "group",
+     "min": 20
+    }
+   ],
+   "addons": []
+  },
+  "juice": {
+   "name": "House Blend Juice",
+   "sizes": [
+    {
+     "name": "Bottle",
+     "price": 3.5,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Bottle",
+     "price": 3.5,
+     "kind": "single",
+     "min": 1
+    }
+   ],
+   "addons": []
+  },
+  "water": {
+   "name": "Bottled Water",
+   "sizes": [
+    {
+     "name": "Bottle",
+     "price": 2.49,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Bottle",
+     "price": 2.49,
+     "kind": "single",
+     "min": 1
+    }
+   ],
+   "addons": []
+  },
+  "pop": {
+   "name": "Bottled Pop",
+   "sizes": [
+    {
+     "name": "Bottle",
+     "price": 2.49,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Bottle",
+     "price": 2.49,
+     "kind": "single",
+     "min": 1
+    }
+   ],
+   "addons": []
+  },
+  "lemonade": {
+   "name": "Basil Lemonade",
+   "sizes": [
+    {
+     "name": "Per person",
+     "price": 3.99,
+     "kind": "group",
+     "min": 1
+    }
+   ],
+   "addons": []
+  }
+ }
+}
