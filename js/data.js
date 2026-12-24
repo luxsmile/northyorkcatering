@@ -33,7 +33,7 @@ const PASTA = one('Tray', 'Serves 10 people', 99.99);
 // Things the guest picks for an item, at no extra charge (paid extras go in ADDONS). "max" is how many they may tick.
 const PIZZA_CHOICES = [
   { title: 'Choose your toppings', hint: 'up to 3', label: 'Toppings', max: 3,
-    options: ['Pepperoni', 'Grilled chicken', 'Mushrooms', 'Green peppers', 'Red onions', 'Italian sausage', 'Bacon', 'Black olives', 'Ham', 'Pineapple', 'Extra cheese'] }
+    options: ['Pepperoni', 'Grilled chicken', 'Mushrooms', 'Green peppers', 'Red peppers', 'Red onions', 'Italian sausage', 'Bacon', 'Black olives', 'Ham', 'Pineapple', 'Extra cheese'] }
 ];
 
 // Dietary labels (used for the filters and the little badges).
