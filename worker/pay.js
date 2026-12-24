@@ -130,7 +130,7 @@ export default {
 
       const list = await fetch(SITE + '/prices.json', { cf: { cacheTtl: 60 } });
       if (!list.ok) throw new Error('price list ' + list.status);
-      const { order, summary, email } = buildOrder(body, await list.json(), new Date());
+      const { order, summary } = buildOrder(body, await list.json(), new Date());
       order.location_id = env.SQUARE_LOCATION_ID;
 
       const host = env.SQUARE_ENV === 'production' ? 'https://connect.squareup.com' : 'https://connect.squareupsandbox.com';
@@ -141,7 +141,6 @@ export default {
           idempotency_key: crypto.randomUUID(),
           order,
           payment_note: summary,
-          pre_populated_data: { buyer_email: email },
           checkout_options: { redirect_url: SITE + '/thanks.html' }
         })
       });
