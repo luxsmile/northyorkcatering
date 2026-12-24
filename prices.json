@@ -12,7 +12,17 @@
   },
   "salmonadd": {
    "name": "Add grilled salmon",
-   "price": null,
+   "price": 8.99,
+   "perPerson": true
+  },
+  "cheddar": {
+   "name": "Cheddar dipping sauce",
+   "price": 1.99,
+   "perPerson": false
+  },
+  "garlicdip": {
+   "name": "Creamy garlic dipping sauce",
+   "price": 1.99,
    "perPerson": false
   },
   "dressing": {
@@ -1082,6 +1092,8 @@
     }
    ],
    "addons": [
+    "cheddar",
+    "garlicdip",
     "cutlery"
    ]
   },

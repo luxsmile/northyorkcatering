@@ -30,11 +30,10 @@ const SALAD = [
 ];
 const PASTA = one('Tray', 'Serves 10 people', 99.99);
 
-// Things the guest picks for an item, at no extra charge. "max" is how many they may tick.
+// Things the guest picks for an item, at no extra charge (paid extras go in ADDONS). "max" is how many they may tick.
 const PIZZA_CHOICES = [
   { title: 'Choose your toppings', hint: 'up to 3', label: 'Toppings', max: 3,
-    options: ['Pepperoni', 'Italian sausage', 'Bacon', 'Ham', 'Grilled chicken', 'Mushrooms', 'Green peppers', 'Red onions', 'Black olives', 'Tomatoes', 'Spinach', 'Pineapple', 'Jalapeño peppers', 'Feta cheese', 'Extra cheese'] },
-  { title: 'Dipping sauce', hint: 'optional', label: 'Dipping sauce', max: 2, options: ['Cheddar', 'Creamy garlic'] }
+    options: ['Pepperoni', 'Italian sausage', 'Bacon', 'Ham', 'Grilled chicken', 'Mushrooms', 'Green peppers', 'Red onions', 'Black olives', 'Tomatoes', 'Spinach', 'Pineapple', 'Jalapeño peppers', 'Feta cheese', 'Extra cheese'] }
 ];
 
 // Dietary labels (used for the filters and the little badges).
@@ -50,7 +49,9 @@ const ALLERGEN_NOTE = 'Our food is prepared in a kitchen that also handles commo
 // Extras guests can add to an order.
 const ADDONS = {
   chicken:   { name: 'Add grilled chicken',         price: 3.99, perPerson: true },
-  salmonadd: { name: 'Add grilled salmon',          price: null },
+  salmonadd: { name: 'Add grilled salmon',          price: 8.99, perPerson: true },
+  cheddar:   { name: 'Cheddar dipping sauce',       price: 1.99 },
+  garlicdip: { name: 'Creamy garlic dipping sauce', price: 1.99 },
   dressing:  { name: 'Extra dressing on the side',  price: 19.99 },
   cutlery:   { name: 'Plates, cutlery and napkins (free)', price: 0 }
 };
@@ -139,7 +140,7 @@ const ITEMS = [
   item('chicken-parm', 'Chicken Parmigiana', 'hot', 'italian', 'item-chicken-parm.jpg', 'A tray of breaded chicken baked with tomato sauce and cheese. Serves 10 people.', { sizes: one('Tray', 'Serves 10 people', 185.00), addons: ['cutlery'] }),
   item('quiche', 'Quiche', 'hot', 'french', 'item-quiche-v3.jpg', 'Quiche for 10 people.', { sizes: one('Tray', 'Serves 10 people', 99.99), addons: ['cutlery'] }),
   item('falafel', 'Falafel Platter', 'hot', 'med', 'item-falafel.jpg', 'A platter of falafel with sides. Serves 10 people.', { sizes: one('Tray', 'Serves 10 people', 94.99), addons: ['cutlery'] }),
-  item('pizza', '18-Inch Party Pizza', 'hot', 'party', 'pizza.jpg', 'An 18-inch pizza with your choice of up to 3 toppings.', { sizes: one('18-inch', 'One 18-inch pizza', 40), choices: PIZZA_CHOICES, popular: true, addons: ['cutlery'] }),
+  item('pizza', '18-Inch Party Pizza', 'hot', 'party', 'pizza.jpg', 'An 18-inch pizza with your choice of up to 3 toppings.', { sizes: one('18-inch', 'One 18-inch pizza', 40), choices: PIZZA_CHOICES, popular: true, addons: ['cheddar', 'garlicdip', 'cutlery'] }),
   item('wings', 'Tray of Wings', 'hot', 'party', 'wings.jpg', 'A tray of wings that serves 10 people.', { sizes: one('Tray', 'Serves 10 people', 99.99), popular: true, addons: ['cutlery'] }),
   item('burgers', 'Burgers & Fries', 'hot', 'party', 'burgers.jpg', 'Juicy burgers with all the toppings, served with fries.', { sizes: perPerson(14.99), popular: true, addons: ['cutlery'], includes: ['Burgers with toppings', 'Fries'] }),
 
