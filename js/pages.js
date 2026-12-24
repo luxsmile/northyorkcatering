@@ -261,7 +261,10 @@
       app.innerHTML = banner('Checkout', 'Your cart is empty.') + '<section class="max-w-3xl mx-auto px-6 py-16 text-center"><a href="catering.html" class="btn btn-coral">Shop Catering</a></section>'; return;
     }
     // 24 hours notice: find the first date that still has a time window far enough ahead
-    var WINDOWS = [['7:30 am to 9:00 am', 7.5], ['9:00 am to 11:00 am', 9], ['11:00 am to 12:30 pm', 11], ['12:30 pm to 2:00 pm', 12.5], ['2:00 pm to 4:00 pm', 14]];
+    // 15-minute windows from 7:30 am to 4:00 pm; each is [label, start hour]
+    var clock = function (h) { var m = Math.round(h * 60), hh = Math.floor(m / 60); return (hh % 12 || 12) + ':' + ('0' + (m % 60)).slice(-2) + (hh < 12 ? ' am' : ' pm'); };
+    var WINDOWS = [];
+    for (var h = 7.5; h < 16; h += 0.25) WINDOWS.push([clock(h) + ' to ' + clock(h + 0.25), h]);
     var soonest = new Date(Date.now() + NYC.NOTICE_HOURS * 3600000);
     var ymd = function (d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); };
     var soonestHour = soonest.getHours() + soonest.getMinutes() / 60;
