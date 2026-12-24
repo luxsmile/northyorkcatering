@@ -23,7 +23,7 @@ function perPerson(price, min) { return [size('Per person', min ? 'Price per per
 function one(name, note, price, min) { return [size(name, note, price, 'group', min)]; }
 const SALAD = [
   size('Individual container', 'Serves 1 person', 5.99),
-  size('Salad bowl for 10', 'Serves 10 people', 59.99),
+  size('Salad bowl for 10', 'Serves 10 people', 59.90),
   size('Salad bowl for 15', 'Serves 15 people', 89.99),
   size('Salad bowl for 20', 'Serves 20 people', 115.99),
   size('Individual container', 'Serves 1 person', 5.99, 'single')
