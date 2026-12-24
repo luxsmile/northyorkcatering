@@ -167,7 +167,7 @@
           '<div class="mt-6">' + acc('What’s included', it.includes.length ? '<ul class="list-disc pl-5 space-y-1">' + it.includes.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : 'Ask us for details.', true) +
             acc('Dietary &amp; allergens', dietBody) +
             acc('Serving guide', '<table class="w-full text-left"><tbody>' + sizes.map(function (s) { return '<tr class="border-b border-line"><td class="py-2 font-semibold text-ink">' + s.name + '</td><td class="py-2">' + (s.note || 'Ask us') + '</td></tr>'; }).join('') + '</tbody></table><p class="mt-2">Serving sizes are a guide. If your guests have big appetites, choose the next size up.</p>') +
-            acc('Good to know', '<ul class="list-disc pl-5 space-y-1"><li>Please order at least 24 hours ahead.</li><li>Delivery: order at least $150 of food. The delivery fee is $35, and delivery is free when your food comes to $650 or more before HST. We deliver in North York and Toronto. Pickup: any order size, with no fee.</li><li>' + NYC.CANCEL + '</li><li>Served fresh. Plates, cutlery and napkins are free: just tick the box.</li><li>Prices, taxes and delivery are confirmed on your order.</li></ul>') + '</div></div>' +
+            acc('Good to know', '<ul class="list-disc pl-5 space-y-1"><li>Please order at least 48 hours ahead.</li><li>Delivery: order at least $150 of food. The delivery fee is $35, and delivery is free when your food comes to $650 or more before HST. We deliver in North York and Toronto. Pickup: any order size, with no fee.</li><li>' + NYC.CANCEL + '</li><li>Served fresh. Plates, cutlery and napkins are free: just tick the box.</li><li>Prices, taxes and delivery are confirmed on your order.</li></ul>') + '</div></div>' +
         '<form id="pf" class="space-y-7"><div><p class="label mb-2">' + cat.name + ' &nbsp;·&nbsp; ' + modeName(mode) + '</p><h1 class="font-head uppercase font-semibold text-4xl md:text-5xl tracking-wide leading-tight">' + it.name + '</h1>' +
           '<div class="mt-3 flex flex-wrap gap-2">' + it.tags.map(badge).join('') + '</div>' +
           '<p class="text-mute mt-4 text-lg">' + it.desc + '</p></div>' +
@@ -175,7 +175,11 @@
             sizes.map(function (s, n) { return '<label class="opt"><span class="flex items-center gap-3"><input type="radio" name="size" value="' + n + '" ' + (n === 0 ? 'checked' : '') + ' class="accent-[#9C7424] w-5 h-5"><span><span class="font-medium block">' + s.name + '</span><span class="text-xs text-mute">' + s.note + '</span></span></span><span class="font-head font-semibold text-xl text-coral">' + money(s.price) + '</span></label>'; }).join('') + '</div></div>' +
           '<div class="' + (it.addons.length ? '' : 'hidden') + '"><h2 class="font-head uppercase font-semibold text-xl tracking-wide mb-3">2. Add extras <span class="text-sm text-mute normal-case tracking-normal font-sans">(optional)</span></h2><div class="space-y-2" id="addons">' +
             it.addons.map(function (a) { var ad = CATALOG.addons[a]; return '<label class="opt"><span class="flex items-center gap-3"><input type="checkbox" value="' + a + '" class="accent-[#9C7424] w-5 h-5"><span class="font-medium">' + ad.name + '</span></span><span data-extra="' + a + '" class="font-head font-semibold text-xl text-coral">' + (ad.price === 0 ? '' : '+ ' + money(ad.price)) + '</span></label>'; }).join('') + '</div></div>' +
-          '<div><h2 class="font-head uppercase font-semibold text-xl tracking-wide mb-3">' + (it.addons.length ? '3' : '2') + '. Special requests</h2><textarea id="note" rows="3" class="field" placeholder="Dietary needs, labels with names, or anything we should know."></textarea></div>' +
+          (it.choices || []).map(function (c, g) {
+            return '<div data-choice="' + g + '"><h2 class="font-head uppercase font-semibold text-xl tracking-wide mb-3">' + (g + (it.addons.length ? 3 : 2)) + '. ' + c.title + ' <span class="text-sm text-mute normal-case tracking-normal font-sans">(' + c.hint + ')</span></h2><div class="grid sm:grid-cols-2 gap-2">' +
+              c.options.map(function (o) { return '<label class="opt"><span class="flex items-center gap-3"><input type="checkbox" value="' + o + '" class="accent-[#9C7424] w-5 h-5"><span class="font-medium">' + o + '</span></span></label>'; }).join('') + '</div></div>';
+          }).join('') +
+          '<div><h2 class="font-head uppercase font-semibold text-xl tracking-wide mb-3">' + ((it.choices || []).length + (it.addons.length ? 3 : 2)) + '. Special requests</h2><textarea id="note" rows="3" class="field" placeholder="Dietary needs, labels with names, or anything we should know."></textarea></div>' +
           '<div class="flex flex-wrap items-center gap-4 border-t-2 border-line pt-6"><div class="flex items-center border-2 border-line rounded-full bg-white"><button type="button" id="minus" class="w-11 h-11 text-2xl font-bold" aria-label="Fewer">&minus;</button><input id="qty" type="number" min="1" value="1" class="w-14 text-center font-semibold outline-none bg-transparent" aria-label="Quantity"><button type="button" id="plus" class="w-11 h-11 text-2xl font-bold" aria-label="More">+</button></div>' +
             '<button class="btn btn-coral flex-1 min-w-[220px]" type="submit">Add to cart &nbsp;·&nbsp; <span id="lineTotal">$</span></button></div>' +
           '<p class="text-xs text-mute">Prices, taxes and delivery are confirmed on your order.</p>' + NYC.help() + '</form></section>' +
@@ -199,9 +203,24 @@
     $('#minus').addEventListener('click', function () { $('#qty').value = Math.max(+$('#qty').min, (parseInt($('#qty').value, 10) || 1) - 1); calc(); });
     $('#plus').addEventListener('click', function () { $('#qty').value = (parseInt($('#qty').value, 10) || 1) + 1; calc(); });
     minimum(); calc();
+    // stop at the allowed number of picks in each choice list
+    function limit() {
+      document.querySelectorAll('[data-choice]').forEach(function (box) {
+        var full = box.querySelectorAll('input:checked').length >= it.choices[+box.dataset.choice].max;
+        box.querySelectorAll('input').forEach(function (x) { x.disabled = full && !x.checked; x.closest('label').style.opacity = x.disabled ? '.45' : ''; });
+      });
+    }
+    $('#pf').addEventListener('change', limit);
+    // what was picked, written into the order note so it reaches the kitchen
+    function picks() {
+      return (it.choices || []).map(function (c, g) {
+        var on = Array.prototype.map.call(document.querySelectorAll('[data-choice="' + g + '"] input:checked'), function (x) { return x.value; });
+        return on.length ? c.label + ': ' + on.join(', ') : '';
+      }).filter(Boolean);
+    }
     $('#pf').addEventListener('submit', function (e) {
       e.preventDefault(); var c = calc();
-      NYC.cart.add({ id: it.id, name: it.name, image: it.image, mode: mode, size: c.s.name, sizePrice: c.s.price, addons: c.adds, qty: c.q, min: c.s.min, note: $('#note').value.trim() });
+      NYC.cart.add({ id: it.id, name: it.name, image: it.image, mode: mode, size: c.s.name, sizePrice: c.s.price, addons: c.adds, qty: c.q, min: c.s.min, note: picks().concat($('#note').value.trim() || []).join('. ') });
       NYC.toast('<span>Added <b>' + it.name + '</b> to your cart.</span><a href="cart.html" class="btn btn-sun !py-2 !px-4 !text-xs">View cart</a>');
     });
   }
@@ -260,7 +279,7 @@
     if (!lines.length) {
       app.innerHTML = banner('Checkout', 'Your cart is empty.') + '<section class="max-w-3xl mx-auto px-6 py-16 text-center"><a href="catering.html" class="btn btn-coral">Shop Catering</a></section>'; return;
     }
-    // 24 hours notice: find the first date that still has a time window far enough ahead
+    // 48 hours notice: find the first date that still has a time window far enough ahead
     // 15-minute windows from 7:00 am to 6:30 pm; each is [label, start hour]
     var clock = function (h) { var m = Math.round(h * 60), hh = Math.floor(m / 60); return (hh % 12 || 12) + ':' + ('0' + (m % 60)).slice(-2) + (hh < 12 ? ' am' : ' pm'); };
     var WINDOWS = [];
@@ -286,7 +305,7 @@
           '<label><span class="label block mb-1">Number of guests</span><input type="number" min="1" name="guests" class="field"></label>' +
           '<label><span class="label block mb-1">Date</span><input required type="date" name="date" min="' + tomorrow + '" class="field"></label>' +
           '<label><span class="label block mb-1">Time window</span><select name="window" required class="field">' + WINDOWS.map(function (w) { return '<option' + (w[1] === 11 ? ' selected' : '') + '>' + w[0] + '</option>'; }).join('') + '</select></label>' +
-          '<p class="sm:col-span-2 text-xs text-mute">Please order at least 24 hours ahead.</p>' +
+          '<p class="sm:col-span-2 text-xs text-mute">Please order at least 48 hours ahead.</p>' +
           '<label class="sm:col-span-2"><span class="label block mb-1">Order notes</span><textarea name="notes" rows="2" class="field" placeholder="Front desk, buzzer code, who to ask for"></textarea></label></div></div>' +
         (live ? '<div class="bg-white rounded-3xl shadow-sm p-6"><h2 class="font-head uppercase text-2xl tracking-wide mb-4"><span class="text-coral">3.</span> Payment</h2><p class="text-sm">You will enter your card on Square&rsquo;s secure payment page. We never see or keep your card number.</p></div>' :
         '<div class="bg-white rounded-3xl shadow-sm p-6"><h2 class="font-head uppercase text-2xl tracking-wide mb-4"><span class="text-coral">3.</span> Payment <span class="text-xs font-sans normal-case tracking-normal bg-sun rounded-full px-2 py-1 ml-2">Demo</span></h2>' +

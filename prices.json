@@ -3,7 +3,7 @@
  "deliveryMin": 150.0,
  "deliveryFee": 35.0,
  "deliveryFreeFrom": 650.0,
- "noticeHours": 24.0,
+ "noticeHours": 48.0,
  "addons": {
   "chicken": {
    "name": "Add grilled chicken",
@@ -171,16 +171,10 @@
    "name": "Assorted Bagels",
    "sizes": [
     {
-     "name": "Each",
+     "name": "Per person",
      "price": 4.99,
      "kind": "group",
-     "min": 1
-    },
-    {
-     "name": "Each",
-     "price": 4.99,
-     "kind": "single",
-     "min": 1
+     "min": 10
     }
    ],
    "addons": [
@@ -191,16 +185,10 @@
    "name": "Assorted Fresh-Baked Pastries",
    "sizes": [
     {
-     "name": "Each",
+     "name": "Per person",
      "price": 4.99,
      "kind": "group",
-     "min": 1
-    },
-    {
-     "name": "Each",
-     "price": 4.99,
-     "kind": "single",
-     "min": 1
+     "min": 10
     }
    ],
    "addons": [
@@ -962,7 +950,7 @@
    "sizes": [
     {
      "name": "Per person",
-     "price": 15.99,
+     "price": 19.99,
      "kind": "group",
      "min": 1
     }
@@ -1046,7 +1034,7 @@
    "sizes": [
     {
      "name": "Tray",
-     "price": 149.9,
+     "price": 185.0,
      "kind": "group",
      "min": 1
     }
@@ -1074,7 +1062,7 @@
    "sizes": [
     {
      "name": "Tray",
-     "price": 59.9,
+     "price": 94.99,
      "kind": "group",
      "min": 1
     }
@@ -1084,10 +1072,10 @@
    ]
   },
   "pizza": {
-   "name": "Party-Size Pizza",
+   "name": "18-Inch Party Pizza",
    "sizes": [
     {
-     "name": "Party size",
+     "name": "18-inch",
      "price": 40.0,
      "kind": "group",
      "min": 1

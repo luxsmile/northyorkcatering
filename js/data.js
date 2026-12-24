@@ -30,6 +30,13 @@ const SALAD = [
 ];
 const PASTA = one('Tray', 'Serves 10 people', 99.99);
 
+// Things the guest picks for an item, at no extra charge. "max" is how many they may tick.
+const PIZZA_CHOICES = [
+  { title: 'Choose your toppings', hint: 'up to 3', label: 'Toppings', max: 3,
+    options: ['Pepperoni', 'Italian sausage', 'Bacon', 'Ham', 'Grilled chicken', 'Mushrooms', 'Green peppers', 'Red onions', 'Black olives', 'Tomatoes', 'Spinach', 'Pineapple', 'Jalapeño peppers', 'Feta cheese', 'Extra cheese'] },
+  { title: 'Dipping sauce', hint: 'optional', label: 'Dipping sauce', max: 2, options: ['Cheddar', 'Creamy garlic'] }
+];
+
 // Dietary labels (used for the filters and the little badges).
 const DIETS = {
   'vegan': 'Vegan',
@@ -60,6 +67,7 @@ const CATEGORIES = [
   { id: 'platters',   name: 'Platters',           image: 'platters.jpg',    blurb: 'Cheese, charcuterie and fruit, arranged with care for meetings and celebrations.',
     groups: [['cheese', 'Cheese, Charcuterie and Fruit']] },
   { id: 'hot',        name: 'Hot Food',           image: 'item-salmon-v3.jpg', blurb: 'Pizza, wings, burgers and fries, grilled salmon, pasta trays, and Italian, French and Mediterranean dishes.',
+    oneList: true,
     groups: [['party', 'Pizza, Wings, Burgers and Fries'], ['mains', 'Salmon'], ['pasta', 'Pasta Trays'], ['italian', 'Italian'], ['french', 'French'], ['med', 'Mediterranean']] },
   { id: 'drinks',     name: 'Drinks',             image: 'colddrinks.jpg',  blurb: 'Coffee, tea, juice, water, pop and basil lemonade.',
     groups: [['hotd', 'Hot Drinks'], ['cold', 'Cold Drinks']] }
@@ -74,7 +82,7 @@ function item(id, name, cat, group, image, desc, opts) {
     sizes: opts.sizes,
     addons: opts.addons || [],
     diet: diet, tags: diet.map(function (d) { return DIETS[d]; }),
-    includes: opts.includes || [], popular: !!opts.popular
+    choices: opts.choices || [], includes: opts.includes || [], popular: !!opts.popular
   };
 }
 
@@ -87,8 +95,8 @@ const ITEMS = [
   item('spinach-croissant', 'Spinach Omelette Croissant', 'breakfast', 'sandwiches', 'item-spinach-croissant-v2.jpg', 'Spinach omelette on a butter croissant.', { sizes: each(9.99), diet: ['vegetarian'], addons: ['cutlery'] }),
   item('cheese-croissant', 'Cheese Omelette Croissant', 'breakfast', 'sandwiches', 'item-cheese-croissant-v2.jpg', 'Cheese omelette on a butter croissant.', { sizes: each(9.99), diet: ['vegetarian'], addons: ['cutlery'] }),
   item('salmon-danish', 'Smoked Salmon Multigrain Danish', 'breakfast', 'sandwiches', 'item-salmon-danish.jpg', 'Smoked salmon on a multigrain danish.', { sizes: each(11.99), addons: ['cutlery'] }),
-  item('bagel-box', 'Assorted Bagels', 'breakfast', 'bakery', 'bagels.jpg', 'Assorted bagels with butter, cream cheese and jam on the side.', { sizes: each(4.99), diet: ['vegetarian'], popular: true, addons: ['cutlery'], includes: ['Assorted bagels', 'Butter, cream cheese and jam on the side'] }),
-  item('pastry-box', 'Assorted Fresh-Baked Pastries', 'breakfast', 'bakery', 'item-pastries-v3.jpg', 'Croissants, raisin and cinnamon roll danishes, and savoury bistro muffins.', { sizes: each(4.99), popular: true, addons: ['cutlery'], includes: ['Croissants', 'Raisin and cinnamon roll danishes', 'Savoury bistro muffins'] }),
+  item('bagel-box', 'Assorted Bagels', 'breakfast', 'bakery', 'bagels.jpg', 'Assorted bagels with butter, cream cheese and jam on the side.', { sizes: perPerson(4.99, 10), diet: ['vegetarian'], popular: true, addons: ['cutlery'], includes: ['Assorted bagels', 'Butter, cream cheese and jam on the side'] }),
+  item('pastry-box', 'Assorted Fresh-Baked Pastries', 'breakfast', 'bakery', 'item-pastries-v3.jpg', 'Croissants, raisin and cinnamon roll danishes, and savoury bistro muffins.', { sizes: perPerson(4.99, 10), popular: true, addons: ['cutlery'], includes: ['Croissants', 'Raisin and cinnamon roll danishes', 'Savoury bistro muffins'] }),
   item('parfait', 'Yogurt Parfait', 'breakfast', 'bakery', 'item-parfait.jpg', 'Berries at the bottom, topped with yogurt and granola, in a clear cup.', { sizes: each(5.49), diet: ['vegetarian'], addons: ['cutlery'] }),
   item('fruit-cup', 'Fruit Cup', 'breakfast', 'bakery', 'item-fruit-cup.jpg', 'Fresh fruit in a clear cup.', { sizes: each(5.49), diet: ['vegan', 'gluten-free', 'dairy-free'], addons: ['cutlery'] }),
 
@@ -122,16 +130,16 @@ const ITEMS = [
   item('gf-veg-wrap', 'Gluten-Free Grilled Vegetable Wrap', 'sandwiches', 'wraps', 'item-gf-veg-wrap.jpg', 'Grilled vegetables in a gluten-free, dairy-free wrap.', { sizes: each(13.99), diet: ['vegetarian', 'gluten-free', 'dairy-free'], addons: ['cutlery'] }),
 
   // ---- Hot food ----
-  item('salmon', 'Grilled Salmon & Vegetables', 'hot', 'mains', 'item-salmon-v3.jpg', 'Grilled salmon served with vegetables.', { sizes: perPerson(15.99), popular: true, addons: ['cutlery'], includes: ['Grilled salmon', 'Vegetables'] }),
+  item('salmon', 'Grilled Salmon & Vegetables', 'hot', 'mains', 'item-salmon-v3.jpg', 'Grilled salmon served with vegetables.', { sizes: perPerson(19.99), popular: true, addons: ['cutlery'], includes: ['Grilled salmon', 'Vegetables'] }),
   item('pasta-meatball', 'Spaghetti & Meatballs', 'hot', 'pasta', 'item-pasta-meatball-v2.jpg', 'A tray of spaghetti and meatballs that serves 10 people.', { sizes: PASTA, addons: ['cutlery'] }),
   item('pasta-ravioli', 'Ravioli', 'hot', 'pasta', 'item-pasta-ravioli-v3.jpg', 'A tray of ravioli that serves 10 people.', { sizes: PASTA, addons: ['cutlery'] }),
   item('pasta-tortellini', 'Tortellini', 'hot', 'pasta', 'item-pasta-tortellini.jpg', 'A tray of tortellini that serves 10 people.', { sizes: PASTA, addons: ['cutlery'] }),
   item('lasagna', 'Lasagna', 'hot', 'pasta', 'lasagna.jpg', 'A tray of lasagna that serves 10 people.', { sizes: PASTA, popular: true, addons: ['cutlery'] }),
   item('mac-cheese', 'Mac & Cheese', 'hot', 'pasta', 'item-mac-cheese.jpg', 'A tray of mac and cheese that serves 10 people.', { sizes: PASTA, diet: ['vegetarian'], addons: ['cutlery'] }),
-  item('chicken-parm', 'Chicken Parmigiana', 'hot', 'italian', 'item-chicken-parm.jpg', 'A tray of breaded chicken baked with tomato sauce and cheese. Serves 10 people.', { sizes: one('Tray', 'Serves 10 people', 149.90), addons: ['cutlery'] }),
+  item('chicken-parm', 'Chicken Parmigiana', 'hot', 'italian', 'item-chicken-parm.jpg', 'A tray of breaded chicken baked with tomato sauce and cheese. Serves 10 people.', { sizes: one('Tray', 'Serves 10 people', 185.00), addons: ['cutlery'] }),
   item('quiche', 'Quiche', 'hot', 'french', 'item-quiche-v3.jpg', 'Quiche for 10 people.', { sizes: one('Tray', 'Serves 10 people', 99.99), addons: ['cutlery'] }),
-  item('falafel', 'Falafel Platter', 'hot', 'med', 'item-falafel.jpg', 'A platter of falafel with sides. Serves 10 people.', { sizes: one('Tray', 'Serves 10 people', 59.90), addons: ['cutlery'] }),
-  item('pizza', 'Party-Size Pizza', 'hot', 'party', 'pizza.jpg', 'A party-size pizza, made for sharing.', { sizes: one('Party size', '', 40), popular: true, addons: ['cutlery'] }),
+  item('falafel', 'Falafel Platter', 'hot', 'med', 'item-falafel.jpg', 'A platter of falafel with sides. Serves 10 people.', { sizes: one('Tray', 'Serves 10 people', 94.99), addons: ['cutlery'] }),
+  item('pizza', '18-Inch Party Pizza', 'hot', 'party', 'pizza.jpg', 'An 18-inch pizza with your choice of up to 3 toppings.', { sizes: one('18-inch', 'One 18-inch pizza', 40), choices: PIZZA_CHOICES, popular: true, addons: ['cutlery'] }),
   item('wings', 'Tray of Wings', 'hot', 'party', 'wings.jpg', 'A tray of wings that serves 10 people.', { sizes: one('Tray', 'Serves 10 people', 99.99), popular: true, addons: ['cutlery'] }),
   item('burgers', 'Burgers & Fries', 'hot', 'party', 'burgers.jpg', 'Juicy burgers with all the toppings, served with fries.', { sizes: perPerson(14.99), popular: true, addons: ['cutlery'], includes: ['Burgers with toppings', 'Fries'] }),
 

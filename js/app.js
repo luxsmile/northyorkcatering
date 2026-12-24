@@ -95,8 +95,8 @@
   };
 
   // ---------- order rules ----------
-  NYC.CANCEL = 'Cancel 4 or more days before your order date at no charge. Cancellations within 4 days are charged 30% of the order.';
-  NYC.NOTICE_HOURS = 24;
+  NYC.CANCEL = 'Orders cannot be cancelled within 4 days of the delivery or pickup date. Cancel 4 or more days before at no charge.';
+  NYC.NOTICE_HOURS = 48;
   // Message when a delivery order is too small, otherwise an empty string.
   NYC.shortfall = function () {
     var t = NYC.cart.totals();
@@ -138,7 +138,7 @@
   NYC.help = function () {
     return '<div class="border border-line bg-peach p-4 text-sm leading-relaxed"><p class="font-head uppercase font-semibold tracking-wide text-lg">Need help?</p>' +
       '<p class="text-mute">If you need anything, just call <a href="tel:+16472133355" class="font-semibold text-ink underline">(647) 213-3355</a> or email <a href="mailto:northyorkcatering@gmail.com" class="font-semibold text-ink underline">northyorkcatering@gmail.com</a>. We are happy to help.</p>' +
-      '<p class="text-xs text-mute mt-1">Monday to Saturday, 7:00 am to 9:00 pm</p></div>';
+      '</div>';
   };
 
   // ---------- header / footer ----------
@@ -175,7 +175,7 @@
         '<p class="text-white/70 text-sm mt-5 max-w-sm">Exceptional food for offices, celebrations and private events. Thoughtfully designed around you and delivered across North York and Toronto.</p></div>' +
       '<div><p class="font-head uppercase tracking-[.15em] text-sun mb-3">Order</p><ul class="space-y-2 text-sm text-white/80"><li><a class="hover:text-sun" href="catering.html">Catering</a></li><li><a class="hover:text-sun" href="home.html">Home</a></li><li><a class="hover:text-sun" href="cart.html">Your Cart</a></li></ul></div>' +
       '<div><p class="font-head uppercase tracking-[.15em] text-sun mb-3">Help</p><ul class="space-y-2 text-sm text-white/80"><li><a class="hover:text-sun" href="locations.html">Locations &amp; Delivery</a></li><li><a class="hover:text-sun" href="home.html#faq">Questions</a></li><li><a class="hover:text-sun" href="login.html">Login</a></li><li><a class="hover:text-sun" href="home.html#space">Event Space</a></li></ul></div>' +
-      '<div><p class="font-head uppercase tracking-[.15em] text-sun mb-3">Contact</p><ul class="space-y-2 text-sm text-white/80">' +'<li><a class="hover:text-sun" href="tel:+16472133355">(647) 213-3355</a></li>' +'<li><a class="hover:text-sun" href="mailto:northyorkcatering@gmail.com">northyorkcatering@gmail.com</a></li>' +'<li>5650 Yonge Street<br>North York, Toronto, ON M2M 4G3</li>' +'<li>Monday to Saturday<br>7:00 am to 9:00 pm</li></ul></div>' +
+      '<div><p class="font-head uppercase tracking-[.15em] text-sun mb-3">Contact</p><ul class="space-y-2 text-sm text-white/80">' +'<li><a class="hover:text-sun" href="tel:+16472133355">(647) 213-3355</a></li>' +'<li><a class="hover:text-sun" href="mailto:northyorkcatering@gmail.com">northyorkcatering@gmail.com</a></li>' +'<li>5650 Yonge Street<br>North York, Toronto, ON M2M 4G3</li>' +'</ul></div>' +
     '</div><div class="relative border-t border-white/10 text-center text-xs text-white/50 py-5 px-4">&copy; 2026 North York Catering &nbsp;·&nbsp; Prices and checkout on this preview are for demonstration only.</div></div>';
   }
 

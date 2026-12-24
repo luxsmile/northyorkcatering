@@ -93,7 +93,7 @@
     state.sel = state.sel || {}; state.guests = state.guests || ''; state.date = state.date || ''; state.note = state.note || '';
     function save() { sessionStorage.setItem(KEY, JSON.stringify(state)); }
     function sizesOf(it) { return NYC.sizesFor(it, 'catering'); }
-    var tomorrow = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
+    var tomorrow = new Date(Date.now() + 2 * 86400000).toISOString().slice(0, 10);
     var total = steps.reduce(function (n, s) { return n + s.items.length; }, 0);
 
     app.innerHTML =
