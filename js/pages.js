@@ -242,9 +242,20 @@
     });
   }
 
-  // =================== CHECKOUT (demonstration) ===================
+  // Square payment. Hidden from customers until it has been tested and approved.
+  // Open checkout.html?pay=test to try it in this browser, ?pay=off to go back.
+  var PAY_URL = 'https://north-york-catering-pay.lailazarrabi.workers.dev';
+  var PAY_ON = false; // true = every customer pays through Square
+  function payMode() {
+    var v = params.get('pay');
+    if (v === 'test') localStorage.setItem('nyc_pay', 'test');
+    if (v === 'off') localStorage.removeItem('nyc_pay');
+    return PAY_ON || localStorage.getItem('nyc_pay') === 'test';
+  }
+
+  // =================== CHECKOUT ===================
   function checkout() {
-    var lines = NYC.cart.get(), t = NYC.cart.totals(), u = NYC.user.get() || {};
+    var lines = NYC.cart.get(), t = NYC.cart.totals(), u = NYC.user.get() || {}, live = payMode();
     if (!lines.length) {
       app.innerHTML = banner('Checkout', 'Your cart is empty.') + '<section class="max-w-3xl mx-auto px-6 py-16 text-center"><a href="catering.html" class="btn btn-coral">Shop Catering</a></section>'; return;
     }
@@ -256,7 +267,8 @@
     if (soonestHour > WINDOWS[WINDOWS.length - 1][1]) { soonest.setDate(soonest.getDate() + 1); soonestHour = 0; }
     var tomorrow = ymd(soonest); // earliest date that can be chosen
     app.innerHTML = banner('Checkout', 'Just a few details and your order is on its way.') +
-      '<section class="max-w-6xl mx-auto px-6 pt-8"><div class="bg-sun/30 border-2 border-sun rounded-2xl px-5 py-4 text-sm"><b>Demonstration only.</b> This checkout is a practice run. No payment is taken and nothing is sent to a bank. Please do not type real card numbers.</div></section>' +
+      (!live ? '<section class="max-w-6xl mx-auto px-6 pt-8"><div class="bg-sun/30 border-2 border-sun rounded-2xl px-5 py-4 text-sm"><b>Demonstration only.</b> This checkout is a practice run. No payment is taken and nothing is sent to a bank. Please do not type real card numbers.</div></section>'
+        : PAY_ON ? '' : '<section class="max-w-6xl mx-auto px-6 pt-8"><div class="bg-sun/30 border-2 border-sun rounded-2xl px-5 py-4 text-sm"><b>Private payment test.</b> Use a Square test card only. Never a real card.</div></section>') +
       '<section class="max-w-6xl mx-auto px-6 py-8 grid lg:grid-cols-[1fr_360px] gap-8">' +
       '<form id="cf" class="space-y-6">' +
         '<div class="bg-white rounded-3xl shadow-sm p-6"><h2 class="font-head uppercase text-2xl tracking-wide mb-4"><span class="text-coral">1.</span> Your details</h2><div class="grid sm:grid-cols-2 gap-4">' +
@@ -272,14 +284,15 @@
           '<label><span class="label block mb-1">Time window</span><select name="window" required class="field">' + WINDOWS.map(function (w) { return '<option' + (w[1] === 11 ? ' selected' : '') + '>' + w[0] + '</option>'; }).join('') + '</select></label>' +
           '<p class="sm:col-span-2 text-xs text-mute">Please order at least 24 hours ahead.</p>' +
           '<label class="sm:col-span-2"><span class="label block mb-1">Order notes</span><textarea name="notes" rows="2" class="field" placeholder="Front desk, buzzer code, who to ask for"></textarea></label></div></div>' +
+        (live ? '<div class="bg-white rounded-3xl shadow-sm p-6"><h2 class="font-head uppercase text-2xl tracking-wide mb-4"><span class="text-coral">3.</span> Payment</h2><p class="text-sm">You will enter your card on Square&rsquo;s secure payment page. We never see or keep your card number.</p></div>' :
         '<div class="bg-white rounded-3xl shadow-sm p-6"><h2 class="font-head uppercase text-2xl tracking-wide mb-4"><span class="text-coral">3.</span> Payment <span class="text-xs font-sans normal-case tracking-normal bg-sun rounded-full px-2 py-1 ml-2">Demo</span></h2>' +
           '<div class="space-y-2 mb-4"><label class="opt"><span class="flex items-center gap-3"><input type="radio" name="pay" value="Card (demo)" checked class="accent-[#0E9F6E] w-5 h-5"> Pay by card</span><span class="text-xs text-mute">Practice only</span></label>' +
           '<label class="opt"><span class="flex items-center gap-3"><input type="radio" name="pay" value="Company invoice (demo)" class="accent-[#0E9F6E] w-5 h-5"> Invoice my company</span><span class="text-xs text-mute">Practice only</span></label></div>' +
           '<div id="cardbox" class="grid sm:grid-cols-2 gap-4"><label class="sm:col-span-2"><span class="label block mb-1">Card number</span><input id="cn" class="field" placeholder="Practice only: leave blank or use 4242 4242 4242 4242" inputmode="numeric" autocomplete="off"></label>' +
-            '<label><span class="label block mb-1">Expiry</span><input class="field" placeholder="MM / YY" autocomplete="off"></label><label><span class="label block mb-1">Security code</span><input class="field" placeholder="CVC" autocomplete="off"></label></div></div>' +
+            '<label><span class="label block mb-1">Expiry</span><input class="field" placeholder="MM / YY" autocomplete="off"></label><label><span class="label block mb-1">Security code</span><input class="field" placeholder="CVC" autocomplete="off"></label></div></div>') +
         '<p class="text-sm border border-line bg-peach p-4"><b>Cancellation policy.</b> ' + NYC.CANCEL + '</p>' +
         '<p id="short" class="hidden text-sm bg-sun/30 border border-sun rounded-xl px-4 py-3"></p>' +
-        '<button class="btn btn-coral w-full text-lg" type="submit">Place order (demo)</button></form>' +
+        '<button class="btn btn-coral w-full text-lg" type="submit">' + (live ? 'Continue to payment' : 'Place order (demo)') + '</button></form>' +
       '<aside class="bg-white rounded-3xl shadow-md p-6 h-fit lg:sticky lg:top-32"><h2 class="font-head uppercase text-2xl tracking-wide mb-4">Your order</h2><ul class="divide-y divide-line text-sm">' +
         lines.map(function (l) { var un = NYC.cart.unit(l); return '<li class="py-3 flex justify-between gap-3"><span><b>' + l.qty + ' &times; ' + l.name + '</b><br><span class="text-mute">' + l.size + (l.addons.length ? ' + ' + l.addons.length + ' extra' + (l.addons.length > 1 ? 's' : '') : '') + '</span></span><span class="font-semibold">' + (un > 0 ? money(un * l.qty) : '$') + '</span></li>'; }).join('') +
         '</ul><div class="border-t-2 border-line mt-3 pt-3 space-y-1 text-sm"><div class="flex justify-between"><span>Subtotal</span><span>' + (t.priced ? money(t.sub) : '$') + '</span></div><div class="flex justify-between"><span id="sum-fee-label"></span><span id="sum-fee"></span></div><div class="flex justify-between"><span>HST (13%)</span><span id="sum-tax">' + (t.priced ? money(t.tax) : '$') + '</span></div><div class="flex justify-between font-head text-2xl pt-2"><span>Total</span><span id="sum-total" class="text-coral">' + (t.priced ? money(t.total) : '$') + '</span></div></div><a href="cart.html" class="block text-center text-sm text-coral underline mt-4">Edit cart</a><div class="mt-5">' + NYC.help() + '</div></aside></section>';
@@ -309,11 +322,33 @@
     try { var meta = JSON.parse(localStorage.getItem('nyc_meta') || 'null'); var cf0 = $('#cf');
       if (meta && cf0) { if (meta.guests) cf0.elements.guests.value = meta.guests; if (meta.date && meta.date >= tomorrow) cf0.elements.date.value = meta.date; } } catch (e) {}
     document.querySelectorAll('input[name=pay]').forEach(function (r) { r.addEventListener('change', function () { $('#cardbox').classList.toggle('hidden', r.value.indexOf('invoice') !== -1 && r.checked); }); });
+    // Send the order to the payment add-on, then go to the Square page it returns.
+    function pay(f, btn) {
+      var label = btn.textContent, problem = $('#short');
+      var back = function (message) {
+        btn.disabled = false; btn.textContent = label;
+        problem.textContent = message; problem.classList.remove('hidden');
+      };
+      btn.disabled = true; btn.textContent = 'Opening secure payment…'; problem.classList.add('hidden');
+      var sorry = 'We could not open the payment page. Please try again, or call (647) 213-3355.';
+      fetch(PAY_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+        lines: lines.map(function (l) { return { id: l.id, mode: l.mode, size: l.size, qty: l.qty, note: l.note, addons: l.addons.map(function (a) { return { id: a.id }; }) }; }),
+        contact: { name: f.get('name'), company: f.get('company'), email: f.get('email'), phone: f.get('phone') },
+        delivery: { method: NYC.fulfil.get(), address: f.get('address'), postal: f.get('postal'), date: f.get('date'), window: f.get('window'), guests: f.get('guests'), notes: f.get('notes') }
+      }) }).then(function (r) { return r.json(); }).then(function (d) {
+        if (!d.url) return back(d.error || sorry);
+        localStorage.setItem('nyc_paying', '1'); // lets the thank-you page empty the cart
+        location.href = d.url;
+      }).catch(function () { back(sorry); });
+    }
+    // coming back with the browser's Back button: make the button usable again
+    window.addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
     $('#cf').addEventListener('submit', function (e) {
       e.preventDefault();
       if (NYC.shortfall()) return;
       windows();
       var f = new FormData(e.target), btn = e.target.querySelector('button[type=submit]');
+      if (live) { pay(f, btn); return; }
       btn.disabled = true; btn.textContent = 'Processing (demo)…';
       setTimeout(function () {
         // Card details are deliberately NOT saved anywhere.
@@ -363,6 +398,17 @@
     draw(params.get('tab'));
   }
 
-  var routes = { shop: shop, category: category, product: product, cart: cart, checkout: checkout, login: login };
+  // =================== THANK YOU (after paying on Square) ===================
+  function thanks() {
+    if (localStorage.getItem('nyc_paying')) { NYC.cart.clear(); localStorage.removeItem('nyc_paying'); }
+    app.innerHTML = banner('Thank you!', 'We look forward to serving you.') +
+      '<section class="max-w-3xl mx-auto px-6 py-12"><div class="bg-white rounded-3xl shadow-md p-8 text-center">' +
+        '<p>Square emails your receipt to the address you gave at checkout.</p>' +
+        '<p class="text-mute mt-4">Questions about your order, or need to change it? Just get in touch.</p>' +
+        '<p class="mt-4 text-sm border border-line bg-peach p-4"><b>Cancellation policy.</b> ' + NYC.CANCEL + '</p>' +
+        '<div class="mt-6"><a href="catering.html" class="btn btn-coral">Back to the menu</a></div><div class="mt-6 text-left max-w-md mx-auto">' + NYC.help() + '</div></div></section>';
+  }
+
+  var routes = { shop: shop, category: category, product: product, cart: cart, checkout: checkout, login: login, thanks: thanks };
   if (routes[page]) routes[page]();
 })();
