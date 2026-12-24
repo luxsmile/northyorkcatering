@@ -209,16 +209,10 @@
    "name": "Yogurt Parfait",
    "sizes": [
     {
-     "name": "Each",
+     "name": "Per person",
      "price": 5.49,
      "kind": "group",
-     "min": 1
-    },
-    {
-     "name": "Each",
-     "price": 5.49,
-     "kind": "single",
-     "min": 1
+     "min": 5
     }
    ],
    "addons": [
@@ -229,16 +223,10 @@
    "name": "Fruit Cup",
    "sizes": [
     {
-     "name": "Each",
+     "name": "Per person",
      "price": 5.49,
      "kind": "group",
-     "min": 1
-    },
-    {
-     "name": "Each",
-     "price": 5.49,
-     "kind": "single",
-     "min": 1
+     "min": 5
     }
    ],
    "addons": [
