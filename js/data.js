@@ -113,6 +113,7 @@ const ITEMS = [
   item('chicken-bacon', 'Chicken & Bacon Sandwich', 'sandwiches', 'sand', 'item-chicken-bacon-v2.jpg', 'Freshly prepared and ready to enjoy.', { sizes: each(13.99), addons: ['cutlery'] }),
   item('tuna-salad-sandwich', 'Tuna Salad Sandwich', 'sandwiches', 'sand', 'item-tuna-v2.jpg', 'Freshly prepared and ready to enjoy.', { sizes: each(13.99), addons: ['cutlery'] }),
   item('beef-pepper', 'Roast Beef & Mushroom Grilled Cheese Sandwich', 'sandwiches', 'sand', 'item-beef-pepper.jpg', 'Roast beef, mushrooms and melted cheese, grilled.', { sizes: each(13.99), addons: ['cutlery'] }),
+  item('chicken-grilled-cheese', 'Chicken Breast & Pickled Red Onion Grilled Cheese', 'sandwiches', 'sand', 'item-chicken-grilled-cheese.jpg', 'Chicken breast, pickled red onion and melted cheese, grilled.', { sizes: each(13.99), addons: ['cutlery'] }),
   item('tomato-bocconcini', 'Tomato Bocconcini Sandwich', 'sandwiches', 'sand', 'item-tomato-bocconcini-v2.jpg', 'Freshly prepared and ready to enjoy.', { sizes: each(13.99), diet: ['vegetarian'], addons: ['cutlery'] }),
   item('asian-chicken', 'Cajun Chicken Sandwich', 'sandwiches', 'sand', 'item-cajun-chicken-v3.jpg', 'Freshly prepared and ready to enjoy.', { sizes: each(13.99), addons: ['cutlery'] }),
   item('chicken-salad-wrap', 'Chicken Salad Wrap', 'sandwiches', 'wraps', 'item-chicken-salad-wrap.jpg', 'Freshly prepared and ready to enjoy.', { sizes: each(13.99), addons: ['cutlery'] }),

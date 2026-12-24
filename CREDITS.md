@@ -54,3 +54,4 @@ They are placeholders and should be replaced with North York Catering's own food
 - images/item-tomato-bocconcini-v2.jpg: https://www.pexels.com/photo/30301906/
 - images/item-parfait.jpg: https://www.pexels.com/photo/7474043/
 - images/item-fruit-cup.jpg: https://www.pexels.com/photo/3085148/
+- images/item-chicken-grilled-cheese.jpg: https://www.pexels.com/photo/18743145/

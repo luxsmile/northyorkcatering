@@ -27,7 +27,7 @@
       blurb: 'Salads, sandwiches, wraps and hot food for the team. Choose what goes on the table.',
       steps: [
         { name: 'Salads', desc: 'Individual containers or bowls.', items: ['caesar', 'greek', 'garden', 'kale-beet', 'beet-goat', 'lentil-salad', 'kale-tomato', 'pasta-pesto-salad', 'coleslaw', 'potato-egg'] },
-        { name: 'Sandwiches and wraps', desc: 'Sandwiches and wraps.', items: ['chicken-pesto', 'spicy-chicken', 'ham-brie', 'turkey-swiss', 'chicken-avocado', 'chicken-bacon', 'tuna-salad-sandwich', 'beef-pepper', 'tomato-bocconcini', 'asian-chicken', 'chicken-salad-wrap', 'chicken-caesar-wrap', 'gf-veg-wrap'] },
+        { name: 'Sandwiches and wraps', desc: 'Sandwiches and wraps.', items: ['chicken-pesto', 'spicy-chicken', 'ham-brie', 'turkey-swiss', 'chicken-avocado', 'chicken-bacon', 'tuna-salad-sandwich', 'beef-pepper', 'chicken-grilled-cheese', 'tomato-bocconcini', 'asian-chicken', 'chicken-salad-wrap', 'chicken-caesar-wrap', 'gf-veg-wrap'] },
         { name: 'Hot food', desc: 'Pizza, wings, burgers and fries, salmon, pasta, Italian, French and Mediterranean dishes.', items: ['salmon', 'pasta-meatball', 'pasta-ravioli', 'pasta-tortellini', 'lasagna', 'mac-cheese', 'chicken-parm', 'quiche', 'falafel', 'pizza', 'wings', 'burgers'] },
         { name: 'Platters', desc: 'Cheese, charcuterie and fruit.', items: ['cheese', 'charcuterie', 'cheese-fruit', 'fruit-p'] },
         { name: 'Drinks', desc: 'Hot and cold drinks.', items: ['coffee-carafe', 'tea-carafe', 'coffee-thermos', 'juice', 'water', 'pop', 'lemonade'] }
