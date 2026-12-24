@@ -851,7 +851,7 @@
    "sizes": [
     {
      "name": "Tray",
-     "price": null,
+     "price": 99.99,
      "kind": "group",
      "min": 1
     }
@@ -865,7 +865,7 @@
    "sizes": [
     {
      "name": "Tray",
-     "price": null,
+     "price": 99.99,
      "kind": "group",
      "min": 1
     }
@@ -879,7 +879,7 @@
    "sizes": [
     {
      "name": "Tray",
-     "price": null,
+     "price": 99.99,
      "kind": "group",
      "min": 1
     }
@@ -893,7 +893,7 @@
    "sizes": [
     {
      "name": "Tray",
-     "price": null,
+     "price": 99.99,
      "kind": "group",
      "min": 1
     }
@@ -907,7 +907,7 @@
    "sizes": [
     {
      "name": "Tray",
-     "price": null,
+     "price": 99.99,
      "kind": "group",
      "min": 1
     }
@@ -921,7 +921,7 @@
    "sizes": [
     {
      "name": "Tray",
-     "price": null,
+     "price": 99.99,
      "kind": "group",
      "min": 1
     }
@@ -935,7 +935,7 @@
    "sizes": [
     {
      "name": "Tray",
-     "price": null,
+     "price": 99.99,
      "kind": "group",
      "min": 1
     }
@@ -949,7 +949,7 @@
    "sizes": [
     {
      "name": "Tray",
-     "price": null,
+     "price": 99.99,
      "kind": "group",
      "min": 1
     }

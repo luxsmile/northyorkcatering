@@ -28,7 +28,7 @@ const SALAD = [
   size('Salad bowl for 20', 'Serves 20 people', 115.99),
   size('Individual container', 'Serves 1 person', 5.99, 'single')
 ];
-const PASTA = one('Tray', 'Serves 10 people', null); // tray price still to be confirmed
+const PASTA = one('Tray', 'Serves 10 people', 99.99);
 
 // Dietary labels (used for the filters and the little badges).
 const DIETS = {
