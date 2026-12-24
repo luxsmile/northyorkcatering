@@ -115,7 +115,7 @@ const ITEMS = [
   item('chicken-salad-wrap', 'Chicken Salad Wrap', 'sandwiches', 'wraps', 'item-chicken-salad-wrap.jpg', 'Freshly prepared and ready to enjoy.', { sizes: each(13.99), addons: ['cutlery'] }),
   item('chicken-caesar-wrap', 'Chicken Caesar Wrap', 'sandwiches', 'wraps', 'wraps.jpg', 'Freshly prepared and ready to enjoy.', { sizes: each(13.99), popular: true, addons: ['cutlery'] }),
   item('chicken-avocado-wrap', 'Chicken & Avocado Wrap', 'sandwiches', 'wraps', 'item-chicken-avocado-v3.jpg', 'Freshly prepared and ready to enjoy.', { sizes: each(13.99), addons: ['cutlery'] }),
-  item('gf-veg-wrap', 'Gluten-Free Grilled Vegetable Wrap', 'sandwiches', 'wraps', 'item-gf-veg-wrap.jpg', 'Grilled vegetables in a gluten-free wrap.', { sizes: each(13.99), diet: ['vegetarian', 'gluten-free'], addons: ['cutlery'] }),
+  item('gf-veg-wrap', 'Gluten-Free Grilled Vegetable Wrap', 'sandwiches', 'wraps', 'item-gf-veg-wrap.jpg', 'Grilled vegetables in a gluten-free, dairy-free wrap.', { sizes: each(13.99), diet: ['vegetarian', 'gluten-free', 'dairy-free'], addons: ['cutlery'] }),
 
   // ---- Hot food ----
   item('salmon', 'Grilled Salmon & Vegetables', 'hot', 'mains', 'item-salmon-v3.jpg', 'Grilled salmon served with vegetables.', { sizes: perPerson(15.99), popular: true, addons: ['cutlery'], includes: ['Grilled salmon', 'Vegetables'] }),
