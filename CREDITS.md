@@ -51,3 +51,4 @@ They are placeholders and should be replaced with North York Catering's own food
 - images/item-turkey-swiss-v2.jpg: https://www.pexels.com/photo/17498983/
 - images/item-chicken-bacon-v2.jpg: https://www.pexels.com/photo/4117205/ (cropped and straightened)
 - images/item-tuna-v2.jpg: https://www.pexels.com/photo/30301904/ (cropped and straightened)
+- images/item-tomato-bocconcini-v2.jpg: https://www.pexels.com/photo/30301906/
