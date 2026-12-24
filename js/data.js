@@ -96,7 +96,7 @@ const ITEMS = [
   item('kale-beet', 'Kale, Beet & Roasted Walnut Salad', 'salads', 'signature', 'sal-berry.jpg', 'Kale with beets and roasted walnuts.', { sizes: SALAD, popular: true, addons: ['chicken', 'salmonadd', 'dressing', 'cutlery'] }),
   item('beet-goat', 'Beet, Arugula & Goat Cheese Salad', 'salads', 'signature', 'sal-beet-goat.jpg', 'Beets and arugula with goat cheese.', { sizes: SALAD, diet: ['vegetarian'], addons: ['chicken', 'salmonadd', 'dressing', 'cutlery'] }),
   item('lentil-salad', 'Lentil Salad', 'salads', 'signature', 'sal-lentil.jpg', 'A hearty lentil salad.', { sizes: SALAD, addons: ['chicken', 'salmonadd', 'dressing', 'cutlery'] }),
-  item('kale-tomato', 'Kale Tomato Salad', 'salads', 'signature', 'sal-kale-tomato.jpg', 'Fresh kale and tomato salad.', { sizes: SALAD, addons: ['chicken', 'salmonadd', 'dressing', 'cutlery'] }),
+  item('kale-tomato', 'Kale Tomato Salad', 'salads', 'signature', 'sal-kale-tomato.jpg', 'Kale, cherry tomatoes and sunflower seeds.', { sizes: SALAD, addons: ['chicken', 'salmonadd', 'dressing', 'cutlery'] }),
   item('pasta-pesto-salad', 'Pasta, Kale & Pesto Salad', 'salads', 'signature', 'sal-grain.jpg', 'Pasta tossed with kale and pesto.', { sizes: SALAD, addons: ['chicken', 'salmonadd', 'dressing', 'cutlery'] }),
   item('coleslaw', 'Coleslaw Salad', 'salads', 'signature', 'item-coleslaw.jpg', 'Crisp, creamy coleslaw.', { sizes: SALAD, addons: ['chicken', 'salmonadd', 'dressing', 'cutlery'] }),
   item('potato-egg', 'Potato & Egg Salad', 'salads', 'signature', 'item-potato-egg.jpg', 'A hearty potato and egg salad.', { sizes: SALAD, addons: ['chicken', 'salmonadd', 'dressing', 'cutlery'] }),
