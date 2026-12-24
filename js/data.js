@@ -19,7 +19,7 @@ function size(name, note, price, kind, min) {
 // Sold one at a time, in both Catering and Signature Lunch.
 function each(price) { return [size('Each', 'Price for one', price), size('Each', 'Price for one', price, 'single')]; }
 function bottle(price) { return [size('Bottle', 'Price per bottle', price), size('Bottle', 'Price per bottle', price, 'single')]; }
-function perPerson(price, min) { return [size('Per person', min ? 'Tray, minimum ' + min + ' people' : 'Price per person', price, 'group', min)]; }
+function perPerson(price, min) { return [size('Per person', min ? 'Price per person (minimum ' + min + ' persons required)' : 'Price per person', price, 'group', min)]; }
 function one(name, note, price, min) { return [size(name, note, price, 'group', min)]; }
 const SALAD = [
   size('Individual container', 'Serves 1 person', 5.99),
