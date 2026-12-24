@@ -137,7 +137,7 @@ const ITEMS = [
   item('pasta-tortellini', 'Tortellini', 'hot', 'pasta', 'item-pasta-tortellini.jpg', 'A tray of tortellini that serves 10 people.', { sizes: PASTA, addons: ['cutlery'] }),
   item('lasagna', 'Lasagna', 'hot', 'pasta', 'lasagna.jpg', 'A tray of lasagna that serves 10 people.', { sizes: PASTA, popular: true, addons: ['cutlery'] }),
   item('mac-cheese', 'Mac & Cheese', 'hot', 'pasta', 'item-mac-cheese.jpg', 'A tray of mac and cheese that serves 10 people.', { sizes: PASTA, diet: ['vegetarian'], addons: ['cutlery'] }),
-  item('chicken-parm', 'Chicken Parmigiana', 'hot', 'italian', 'item-chicken-parm.jpg', 'A tray of breaded chicken baked with tomato sauce and cheese. Serves 10 people.', { sizes: one('Tray', 'Serves 10 people', 185.00), addons: ['cutlery'] }),
+  item('chicken-parm', 'Chicken Parmigiana', 'hot', 'italian', 'item-chicken-parm.jpg', 'A tray of breaded chicken baked with tomato sauce and cheese. Serves 10 people.', { sizes: one('Tray', 'Serves 10 people', 199.90), addons: ['cutlery'] }),
   item('quiche', 'Quiche', 'hot', 'french', 'item-quiche-v3.jpg', 'Quiche for 10 people.', { sizes: one('Tray', 'Serves 10 people', 99.99), addons: ['cutlery'] }),
   item('falafel', 'Falafel Platter', 'hot', 'med', 'item-falafel.jpg', 'A platter of falafel with sides. Serves 10 people.', { sizes: one('Tray', 'Serves 10 people', 94.99), addons: ['cutlery'] }),
   item('pizza', '18-Inch Party Pizza', 'hot', 'party', 'pizza.jpg', 'An 18-inch pizza with your choice of up to 3 toppings.', { sizes: one('18-inch', 'One 18-inch pizza', 40), choices: PIZZA_CHOICES, popular: true, addons: ['cheddar', 'garlicdip', 'cutlery'] }),
