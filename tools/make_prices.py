@@ -31,7 +31,8 @@ def parse_sizes(expr):
     if fn == 'bottle':
         return [size('Bottle', '', num(args)), size('Bottle', '', num(args), 'single')]
     if fn == 'perPerson':
-        return [size('Per person', '', num(args))]
+        price, _, least = args.partition(',')
+        return [size('Per person', '', num(price.strip()), 'group', int(least or 1))]
     if fn == 'one':
         m = re.fullmatch(STR + r',\s*' + STR + r',\s*(null|[\d.]+)(?:,\s*(\d+))?', args)
         return [size(m[1], m[2], num(m[3]), 'group', int(m[4] or 1))]

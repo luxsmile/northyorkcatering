@@ -19,7 +19,7 @@ function size(name, note, price, kind, min) {
 // Sold one at a time, in both Catering and Signature Lunch.
 function each(price) { return [size('Each', 'Price for one', price), size('Each', 'Price for one', price, 'single')]; }
 function bottle(price) { return [size('Bottle', 'Price per bottle', price), size('Bottle', 'Price per bottle', price, 'single')]; }
-function perPerson(price) { return [size('Per person', 'Price per person', price)]; }
+function perPerson(price, min) { return [size('Per person', min ? 'Tray, minimum ' + min + ' people' : 'Price per person', price, 'group', min)]; }
 function one(name, note, price, min) { return [size(name, note, price, 'group', min)]; }
 const SALAD = [
   size('Individual container', 'Serves 1 person', 5.99),
@@ -130,10 +130,10 @@ const ITEMS = [
   item('burgers', 'Burgers & Fries', 'hot', 'party', 'burgers.jpg', 'Juicy burgers with all the toppings, served with fries.', { sizes: perPerson(14.99), popular: true, addons: ['cutlery'], includes: ['Burgers with toppings', 'Fries'] }),
 
   // ---- Platters ----
-  item('cheese', 'Fine Cheese Platter', 'platters', 'cheese', 'cheese.jpg', 'A selection of fine cheeses, beautifully arranged.', { sizes: perPerson(6.99), popular: true, addons: ['cutlery'] }),
-  item('charcuterie', 'Cheese & Charcuterie Board', 'platters', 'cheese', 'charcuterie.jpg', 'Cheeses and cured meats on a board.', { sizes: perPerson(7.99), popular: true, addons: ['cutlery'] }),
-  item('cheese-fruit', 'Cheese & Fruit Platter', 'platters', 'cheese', 'cheese-fruit.jpg', 'Cheeses with fresh fruit.', { sizes: perPerson(7.99), diet: ['vegetarian'], addons: ['cutlery'] }),
-  item('fruit-p', 'Fruit Platter', 'platters', 'cheese', 'fruit.jpg', 'Fresh fruit, cut and arranged.', { sizes: perPerson(6.49), diet: ['vegan', 'gluten-free', 'dairy-free', 'nut-free'], popular: true, addons: ['cutlery'] }),
+  item('cheese', 'Fine Cheese Platter', 'platters', 'cheese', 'cheese.jpg', 'A selection of fine cheeses, beautifully arranged.', { sizes: perPerson(6.99, 10), popular: true, addons: ['cutlery'] }),
+  item('charcuterie', 'Cheese & Charcuterie Board', 'platters', 'cheese', 'charcuterie.jpg', 'Cheeses and cured meats on a board.', { sizes: perPerson(7.99, 10), popular: true, addons: ['cutlery'] }),
+  item('cheese-fruit', 'Cheese & Fruit Platter', 'platters', 'cheese', 'cheese-fruit.jpg', 'Cheeses with fresh fruit.', { sizes: perPerson(7.99, 10), diet: ['vegetarian'], addons: ['cutlery'] }),
+  item('fruit-p', 'Fruit Platter', 'platters', 'cheese', 'fruit.jpg', 'Fresh fruit, cut and arranged.', { sizes: perPerson(6.49, 10), diet: ['vegan', 'gluten-free', 'dairy-free', 'nut-free'], popular: true, addons: ['cutlery'] }),
 
   // ---- Drinks ----
   item('coffee-carafe', 'Carafe of Coffee', 'drinks', 'hotd', 'hotdrinks.jpg', 'A carafe of fresh coffee.', { sizes: one('Carafe', '', 25.99), addons: [] }),

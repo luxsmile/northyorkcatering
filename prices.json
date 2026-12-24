@@ -1011,7 +1011,7 @@
      "name": "Per person",
      "price": 6.99,
      "kind": "group",
-     "min": 1
+     "min": 10
     }
    ],
    "addons": [
@@ -1025,7 +1025,7 @@
      "name": "Per person",
      "price": 7.99,
      "kind": "group",
-     "min": 1
+     "min": 10
     }
    ],
    "addons": [
@@ -1039,7 +1039,7 @@
      "name": "Per person",
      "price": 7.99,
      "kind": "group",
-     "min": 1
+     "min": 10
     }
    ],
    "addons": [
@@ -1053,7 +1053,7 @@
      "name": "Per person",
      "price": 6.49,
      "kind": "group",
-     "min": 1
+     "min": 10
     }
    ],
    "addons": [

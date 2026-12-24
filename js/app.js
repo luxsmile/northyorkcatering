@@ -62,7 +62,7 @@
       return read(KEYS.cart, []).filter(function (l) {
         var it = NYC.item(l.id); if (!it) return false;
         var size = NYC.sizesFor(it, l.mode).filter(function (s) { return s.name === l.size; })[0]; if (!size) return false;
-        l.sizePrice = size.price;
+        l.sizePrice = size.price; l.min = size.min; l.qty = Math.max(l.qty, size.min);
         l.addons = (l.addons || []).filter(function (a) { return CATALOG.addons[a.id]; });
         l.addons.forEach(function (a) { a.price = NYC.addonPrice(a.id, l.size); });
         return true;
