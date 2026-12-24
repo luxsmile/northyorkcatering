@@ -103,7 +103,7 @@ const ITEMS = [
 
   // ---- Sandwiches and wraps ----
   item('chicken-pesto', 'Chicken Pesto Sandwich', 'sandwiches', 'sand', 'item-chicken-pesto.jpg', 'Freshly prepared and ready to enjoy.', { sizes: each(13.99), popular: true, addons: ['cutlery'] }),
-  item('spicy-chicken', 'Spicy Chicken Sandwich', 'sandwiches', 'sand', 'item-spicy-chicken.jpg', 'Freshly prepared and ready to enjoy.', { sizes: each(13.99), addons: ['cutlery'] }),
+  item('spicy-chicken', 'Spicy Chicken Sandwich', 'sandwiches', 'sand', 'item-spicy-chicken-v2.jpg', 'Freshly prepared and ready to enjoy.', { sizes: each(13.99), addons: ['cutlery'] }),
   item('ham-brie', 'Ham & Brie Sandwich', 'sandwiches', 'sand', 'item-ham-brie.jpg', 'Freshly prepared and ready to enjoy.', { sizes: each(13.99), addons: ['cutlery'] }),
   item('turkey-swiss', 'Turkey & Swiss Sandwich', 'sandwiches', 'sand', 'item-turkey-swiss.jpg', 'Freshly prepared and ready to enjoy.', { sizes: each(13.99), addons: ['cutlery'] }),
   item('chicken-avocado', 'Chicken & Avocado Sandwich', 'sandwiches', 'sand', 'item-chicken-avocado-v4.jpg', 'Freshly prepared and ready to enjoy.', { sizes: each(13.99), popular: true, addons: ['cutlery'] }),

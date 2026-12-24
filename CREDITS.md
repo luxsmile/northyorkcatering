@@ -8,7 +8,6 @@ They are placeholders and should be replaced with North York Catering's own food
 - images/item-chicken-salad-wrap.jpg: https://images.unsplash.com/photo-1666819615040-eff5e52c778a
 - images/item-salmon-danish.jpg: https://images.unsplash.com/photo-1676798088371-858393f11f88
 - images/item-coleslaw.jpg: https://images.unsplash.com/photo-1573403707491-38a4ea19edc1
-- images/item-spicy-chicken.jpg: https://images.unsplash.com/photo-1700768400970-428c50bffc11
 - images/item-ham-brie.jpg: https://images.unsplash.com/photo-1741414203946-9d8e45350f04
 - images/item-turkey-swiss.jpg: https://images.unsplash.com/photo-1553909489-cd47e0907980
 - images/item-chicken-avocado.jpg: https://images.unsplash.com/photo-1712746784291-e29d5d2694d4
@@ -50,3 +49,4 @@ They are placeholders and should be replaced with North York Catering's own food
 - images/sal-lentil.jpg: https://www.pexels.com/photo/35763746/
 - images/sal-kale-tomato-v2.jpg: https://www.pexels.com/photo/4051645/
 - images/item-chicken-pesto.jpg: https://www.pexels.com/photo/10095837/ (cropped, side chips removed)
+- images/item-spicy-chicken-v2.jpg: https://www.pexels.com/photo/8946505/
