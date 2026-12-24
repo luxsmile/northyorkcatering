@@ -207,6 +207,26 @@
     "cutlery"
    ]
   },
+  "parfait": {
+   "name": "Yogurt Parfait",
+   "sizes": [
+    {
+     "name": "Each",
+     "price": 5.49,
+     "kind": "group",
+     "min": 1
+    },
+    {
+     "name": "Each",
+     "price": 5.49,
+     "kind": "single",
+     "min": 1
+    }
+   ],
+   "addons": [
+    "cutlery"
+   ]
+  },
   "caesar": {
    "name": "Classic Caesar Salad",
    "sizes": [
