@@ -37,6 +37,7 @@ const PIZZA_CHOICES = [
     { name: 'Make your own', desc: 'Pick up to 3 toppings below', size: 1 },
     { name: 'Cheese', desc: 'Tomato sauce and mozzarella', size: 0 },
     { name: 'Asiago Chicken', desc: 'Grilled chicken, asiago, mozzarella and red onions', size: 1 },
+    { name: 'Chicken & Mushroom', desc: 'Grilled chicken, mushrooms and mozzarella', size: 1 },
     { name: 'Pepperoni', desc: 'Pepperoni and mozzarella', size: 0 },
     { name: 'Margherita', desc: 'Tomato, mozzarella and fresh basil', size: 1 },
     { name: 'Meat Lovers', desc: 'Pepperoni, Italian sausage, bacon and ham', size: 1 },
