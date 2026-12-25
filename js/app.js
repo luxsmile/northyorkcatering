@@ -28,7 +28,7 @@
   // Short line shown on menu cards, e.g. "Serves 1 to 20 people" or "Price per bottle".
   NYC.serves = function (it, mode) {
     var sizes = NYC.sizesFor(it, mode);
-    if (sizes.length === 1) return sizes[0].note;
+    if (sizes.every(function (s) { return s.note === sizes[0].note; })) return sizes[0].note;
     var nums = sizes.map(function (s) { return (s.note.match(/\d+/g) || []).map(Number); }).reduce(function (a, b) { return a.concat(b); }, []);
     return nums.length ? 'Serves ' + Math.min.apply(null, nums) + ' to ' + Math.max.apply(null, nums) + ' people' : '';
   };

@@ -42,6 +42,7 @@ def parse_sizes(expr):
 salad = re.search(r'const SALAD = \[(.*?)\];', data, re.S)[1]
 named = {'SALAD': [size(m[1], m[2], num(m[3]), m[4] or 'group')
                    for m in re.finditer(r'size\(' + STR + r',\s*' + STR + r",\s*(null|[\d.]+)(?:,\s*'(\w+)')?\)", salad)]}
+named['PIZZA'] = [size(x[1], x[2], num(x[3]), 'group') for x in re.finditer(r'size\(' + STR + r',\s*' + STR + r',\s*([\d.]+)\)', re.search(r'const PIZZA = \[(.*?)\];', data, re.S)[1])]
 named['PASTA'] = parse_sizes(re.search(r'const PASTA = (.*?);', data)[1])
 
 addons = {m[1]: {'name': m[2], 'price': num(m[3]), 'perPerson': bool(m[4])}
@@ -51,7 +52,7 @@ items = {}
 lines = [l for l in data.splitlines() if l.startswith("  item('")]
 for line in lines:
     head = re.match(r"\s*item\(" + STR + r',\s*' + STR, line)
-    sizes = re.search(r'sizes: (SALAD|PASTA|\w+\([^()]*\))', line)
+    sizes = re.search(r'sizes: (SALAD|PASTA|PIZZA|\w+\([^()]*\))', line)
     extra = re.search(r'addons: \[([^\]]*)\]', line)
     items[head[1]] = {'name': head[2], 'sizes': parse_sizes(sizes[1]),
                       'addons': re.findall(r"'(\w+)'", extra[1]) if extra else []}

@@ -1077,6 +1077,12 @@
      "price": 40.0,
      "kind": "group",
      "min": 1
+    },
+    {
+     "name": "18-inch specialty",
+     "price": 44.0,
+     "kind": "group",
+     "min": 1
     }
    ],
    "addons": [

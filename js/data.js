@@ -34,16 +34,23 @@ const PASTA = one('Tray', 'Serves 10 people', 99.99);
 const PIZZA_CHOICES = [
   // "one: true" means the guest picks exactly one; the first is picked to begin with
   { title: 'Choose your pizza', label: 'Pizza', one: true, options: [
-    { name: 'Make your own', desc: 'Pick up to 3 toppings below' },
-    { name: 'Asiago Chicken', desc: 'Grilled chicken, asiago, mozzarella and red onions' },
-    { name: 'Pepperoni', desc: 'Pepperoni and mozzarella' },
-    { name: 'Margherita', desc: 'Tomato, mozzarella and fresh basil' },
-    { name: 'Meat Lovers', desc: 'Pepperoni, Italian sausage, bacon and ham' },
-    { name: 'Vegetarian', desc: 'Mushrooms, green peppers, red onions, black olives and tomatoes' },
-    { name: 'Hawaiian', desc: 'Ham, pineapple and mozzarella' }
+    { name: 'Make your own', desc: 'Pick up to 3 toppings below', size: 1 },
+    { name: 'Cheese', desc: 'Tomato sauce and mozzarella', size: 0 },
+    { name: 'Asiago Chicken', desc: 'Grilled chicken, asiago, mozzarella and red onions', size: 1 },
+    { name: 'Pepperoni', desc: 'Pepperoni and mozzarella', size: 0 },
+    { name: 'Margherita', desc: 'Tomato, mozzarella and fresh basil', size: 1 },
+    { name: 'Meat Lovers', desc: 'Pepperoni, Italian sausage, bacon and ham', size: 1 },
+    { name: 'Vegetarian', desc: 'Mushrooms, green peppers, red onions, black olives and tomatoes', size: 1 },
+    { name: 'Hawaiian', desc: 'Ham, pineapple and mozzarella', size: 1 }
   ] },
   { title: 'Choose your toppings', hint: 'up to 3', label: 'Toppings', max: 3, onlyFor: 'Make your own',
     options: ['Pepperoni', 'Grilled chicken', 'Mushrooms', 'Green peppers', 'Red peppers', 'Red onions', 'Italian sausage', 'Bacon', 'Black olives', 'Ham', 'Pineapple', 'Extra cheese'] }
+];
+
+// Pizza prices. In PIZZA_CHOICES, "size" says which of these each pizza uses (0 = first).
+const PIZZA = [
+  size('18-inch', 'One 18-inch pizza', 40),
+  size('18-inch specialty', 'One 18-inch pizza', 44)
 ];
 
 // Dietary labels (used for the filters and the little badges).
@@ -150,7 +157,7 @@ const ITEMS = [
   item('chicken-parm', 'Chicken Parmigiana', 'hot', 'italian', 'item-chicken-parm.jpg', 'A tray of breaded chicken baked with tomato sauce and cheese. Serves 10 people.', { sizes: one('Tray', 'Serves 10 people', 199.90), addons: ['cutlery'] }),
   item('quiche', 'Quiche', 'hot', 'french', 'item-quiche-v3.jpg', 'Quiche for 10 people.', { sizes: one('Tray', 'Serves 10 people', 99.99), addons: ['cutlery'] }),
   item('falafel', 'Falafel Platter', 'hot', 'med', 'item-falafel.jpg', 'A platter of falafel with sides. Serves 10 people.', { sizes: one('Tray', 'Serves 10 people', 94.99), addons: ['cutlery'] }),
-  item('pizza', '18-Inch Party Pizza', 'hot', 'party', 'pizza.jpg', 'An 18-inch pizza. Choose one of our favourites, or make your own with up to 3 toppings.', { sizes: one('18-inch', 'One 18-inch pizza', 40), choices: PIZZA_CHOICES, popular: true, addons: ['cheddar', 'garlicdip', 'cutlery'] }),
+  item('pizza', '18-Inch Party Pizza', 'hot', 'party', 'pizza.jpg', 'An 18-inch pizza. Choose one of our favourites, or make your own with up to 3 toppings.', { sizes: PIZZA, choices: PIZZA_CHOICES, popular: true, addons: ['cheddar', 'garlicdip', 'cutlery'] }),
   item('wings', 'Tray of Wings', 'hot', 'party', 'wings.jpg', 'A tray of wings that serves 10 people.', { sizes: one('Tray', 'Serves 10 people', 99.99), popular: true, addons: ['cutlery'] }),
   item('burgers', 'Burgers & Fries', 'hot', 'party', 'burgers.jpg', 'Juicy burgers with all the toppings, served with fries.', { sizes: perPerson(14.99), popular: true, addons: ['cutlery'], includes: ['Burgers with toppings', 'Fries'] }),
 
